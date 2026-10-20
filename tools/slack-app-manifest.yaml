@@ -5,7 +5,7 @@
 # HOW TO USE TODAY:
 #   1. Open https://api.slack.com/apps?new_app=1
 #   2. Click "From a manifest"
-#   3. Pick the workspace `autometa-pilot1`
+#   3. Pick your Slack workspace
 #   4. Pick YAML format
 #   5. Paste this entire file (after the comment block)
 #   6. Review → Create
@@ -29,7 +29,7 @@
 #   4. Suggested icons (NOT trademarked WhatsApp clones — see notes below):
 #      - Generic green chat bubble (download from Heroicons, Phosphor, Lucide)
 #      - A green square with "wOS" or "AM" lettermark (make in Canva)
-#      - Your existing Autometa AI brand logo (recolored if desired)
+#      - Your brand logo
 #
 # DAY 4 ADDITIONS (engineer task, AFTER Railway gives a public URL):
 #   Same as before — Event Subscriptions, Interactivity, and Slash Commands
@@ -41,7 +41,7 @@ display_information:
   description: AI lead concierge for Dubai real-estate brokerages. Confirms viewings, posts daily reports, alerts on escalations.
   background_color: "#25D366"
   long_description: |
-    whatsappOS is the agent-confirmation interface for the Autometa AI WhatsApp Lead OS.
+    whatsappOS is the agent-confirmation interface for the Thretrix whatsappOS lead concierge.
     It handles three jobs:
     1. Sends DMs to human agents when a lead requests a viewing, with Confirm / Suggest different time / Reject buttons.
     2. Posts daily 5pm summary reports to the #leads channel.

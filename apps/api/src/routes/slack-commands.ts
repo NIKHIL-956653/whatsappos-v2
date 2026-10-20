@@ -11,9 +11,9 @@ export interface SlackCommandsRouteDeps {
 
 /**
  * Slack slash commands per product-design.md §2:
- *   /autometa-pause   — pause AI for the current brokerage
- *   /autometa-resume  — resume AI
- *   /autometa-status  — show current pause state + key metrics
+ *   /wos-pause   — pause AI for the current brokerage
+ *   /wos-resume  — resume AI
+ *   /wos-status  — show current pause state + key metrics
  *
  * Routed via POST /slack/commands. Payload is application/x-www-form-urlencoded
  * with fields: command, text, user_id, user_name, channel_id, etc. We verify
@@ -48,7 +48,7 @@ export function createSlackCommandsRoute(deps: SlackCommandsRouteDeps): Hono {
     const userId = params.get("user_id") ?? "unknown";
     const brokerageId = deps.brokerageId ?? env.DEMO_BROKERAGE_ID;
 
-    if (command === "/autometa-pause") {
+    if (command === "/wos-pause") {
       await deps.db
         .update(brokerages)
         .set({
@@ -64,11 +64,11 @@ export function createSlackCommandsRoute(deps: SlackCommandsRouteDeps): Hono {
       );
       return c.json({
         response_type: "ephemeral",
-        text: ":pause_button: AI paused for the brokerage. New leads will get a static welcome and a human will need to take over. Run `/autometa-resume` to turn AI back on.",
+        text: ":pause_button: AI paused for the brokerage. New leads will get a static welcome and a human will need to take over. Run `/wos-resume` to turn AI back on.",
       });
     }
 
-    if (command === "/autometa-resume") {
+    if (command === "/wos-resume") {
       await deps.db
         .update(brokerages)
         .set({ aiPaused: false, aiPausedReason: null, aiPausedAt: null })
@@ -84,7 +84,7 @@ export function createSlackCommandsRoute(deps: SlackCommandsRouteDeps): Hono {
       });
     }
 
-    if (command === "/autometa-status") {
+    if (command === "/wos-status") {
       const rows = (await deps.db.execute<{
         ai_paused: boolean;
         ai_paused_reason: string | null;
@@ -118,7 +118,7 @@ export function createSlackCommandsRoute(deps: SlackCommandsRouteDeps): Hono {
         : ":green_circle: ACTIVE";
       return c.json({
         response_type: "ephemeral",
-        text: `*Autometa AI status*\n${status}\nLeads today: ${row.leads_today}\nViewings today: ${row.viewings_today}`,
+        text: `*whatsappOS status*\n${status}\nLeads today: ${row.leads_today}\nViewings today: ${row.viewings_today}`,
       });
     }
 

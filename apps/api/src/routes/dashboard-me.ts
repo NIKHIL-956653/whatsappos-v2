@@ -192,7 +192,7 @@ function mePage(
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>My day · ${escapeHtml(user.brokerageName)} · Autometa</title>
+  <title>My day · ${escapeHtml(user.brokerageName)} · Thretrix</title>
   <style>
     :root { --brand:#0B4A3A; --brand-soft:#cfe0d9; --brand-tint:#e8efeb; --accent:#D4623E;
       --bg:#f7f5f0; --card:#fff; --line:#e3ddd0; --fg:#1f2a26; --fg-soft:#3a4842; --muted:#6a7570;

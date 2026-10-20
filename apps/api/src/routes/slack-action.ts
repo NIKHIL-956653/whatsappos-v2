@@ -170,7 +170,7 @@ export function createSlackActionRoute(deps: SlackActionRouteDeps): Hono {
       // Stage 3 simplification: reschedule = decline + agent will coordinate
       // a new time directly with the lead via WhatsApp. The dropdown picker
       // / Haiku natural-language reschedule lands in stage 5 alongside
-      // /autometa-* slash commands.
+      // /wos-* slash commands.
       await deps.db.transaction(async (tx) => {
         await tx
           .update(viewings)

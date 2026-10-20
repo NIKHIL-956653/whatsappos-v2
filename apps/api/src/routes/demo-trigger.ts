@@ -210,7 +210,7 @@ function demoPage(_baseUrl: string): string {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Autometa demo trigger</title>
+<title>Thretrix demo trigger</title>
 <style>
   :root { --bg: #fafafa; --fg: #111; --muted: #6b7280; --card: #fff; --line: #e5e7eb; --brand: #25d366; }
   @media (prefers-color-scheme: dark) {
@@ -231,7 +231,7 @@ function demoPage(_baseUrl: string): string {
 </head>
 <body>
 <div class="container">
-<h1>Autometa demo trigger</h1>
+<h1>Thretrix demo trigger</h1>
 <p class="lede">Pick a scenario and tap Fire. Inbound messages are sent to /twilio/inbound with a valid signature, so the bot reacts as if it were real WhatsApp traffic.</p>
 <div class="card">
 <form method="POST" action="/demo/fire">

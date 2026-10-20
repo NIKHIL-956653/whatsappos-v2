@@ -292,7 +292,7 @@ const templates: ContentTemplate[] = [
       "1": "Ahmed", // lead name
       "2": "+971501234567", // lead phone
       "3": "negotiation", // reason
-      "4": "https://autometa-whatsappos.up.railway.app/dashboard/dubai-sky-realty/leads/abc",
+      "4": "https://example.com/dashboard/dubai-sky-realty/leads/abc",
     },
     types: {
       "twilio/call-to-action": {
@@ -325,7 +325,7 @@ const templates: ContentTemplate[] = [
     variables: {
       "1": "Cost spike", // alert title
       "2": "Yesterday's Anthropic spend was $42.18, 4.1x the 7-day average ($10.34/day).", // alert body
-      "3": "https://autometa-whatsappos.up.railway.app/dashboard/dubai-sky-realty", // dashboard URL
+      "3": "https://example.com/dashboard/dubai-sky-realty", // dashboard URL
     },
     types: {
       "twilio/call-to-action": {

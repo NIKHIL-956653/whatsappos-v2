@@ -31,10 +31,10 @@ gh auth status   # should show you logged in
 
 Ask Sai (in `#dev-general`) to add you to:
 
-- [ ] GitHub `Autometa-AI` org with Write access to `whatsappOS`
-- [ ] Slack workspace `autometa-pilot1` (he'll send an invite link)
-- [ ] 1Password shared vault `Autometa pilot1` (read access to team secrets)
-- [ ] Supabase project `autometa-pilot-demo` (member access)
+- [ ] GitHub access to this repo
+- [ ] Slack workspace (optional — operator notifications default to WhatsApp)
+- [ ] Shared password-manager vault for team secrets
+- [ ] Supabase project (member access)
 - [ ] Railway project `whatsappOS` (Developer access)
 - [ ] Sentry project `whatsappOS` (Member access)
 
@@ -63,7 +63,7 @@ cp .env.example .env
 Now open `.env` in your editor. For each variable:
 
 1. Read the comment block above it (tells you where to find the value).
-2. Look up the value in 1Password (shared vault `Autometa pilot1`) OR your personal vault (for Anthropic + OpenAI).
+2. Look up the value in the shared vault, or your personal vault (for Anthropic + OpenAI).
 3. Paste it in. Save.
 
 When done, run:

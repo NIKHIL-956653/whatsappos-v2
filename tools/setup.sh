@@ -29,7 +29,7 @@ SKIPS=0
 # ---------- 0. Verify .env exists ----------
 echo
 echo "============================================================"
-echo "  Autometa AI WhatsApp Lead OS — Credential Validator"
+echo "  whatsappOS V2 (Thretrix) — Credential Validator"
 echo "============================================================"
 echo
 
@@ -37,7 +37,7 @@ if [ ! -f "$ENV_FILE" ]; then
   fail "No .env file found at $ENV_FILE"
   echo
   echo "  Run: cp .env.example .env"
-  echo "  Then fill in values from 1Password vault 'Autometa pilot1'."
+  echo "  Then fill in values from your password manager."
   exit 1
 fi
 
