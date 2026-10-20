@@ -443,10 +443,10 @@
       <ul class="checks">
         <li class="done"><span class="box"></span><div><strong>Tag <code>baseline-v1</code></strong><small>immutable "before" reference for every eval delta</small></div></li>
         <li class="done"><span class="box"></span><div><strong>Rebrand to Thretrix; remove pilot sales docs; proprietary LICENSE</strong><small>code, config, tests, status pages</small></div></li>
-        <li class="todo"><span class="box"></span><div><strong>Write <code>messages.language_detected</code> on every inbound</strong><small>column exists, never populated — no per-language metric is computable until this lands</small></div></li>
-        <li class="todo"><span class="box"></span><div><strong>Record cache-read / cache-write tokens and classifier spend</strong><small>cost caps currently run on under-counted numbers</small></div></li>
-        <li class="todo"><span class="box"></span><div><strong>Per-stage latency spans</strong><small>normalize · classifiers · agent loop · post-check · send</small></div></li>
-        <li class="todo"><span class="box"></span><div><strong>Eval harness skeleton</strong><small>stubbed Twilio, injectable clock, seeded-DB restore, cassette record/replay; <code>eval_*</code> tables; one replayed conversation per language producing an <code>eval_runs</code> row</small></div></li>
+        <li class="done"><span class="box"></span><div><strong>Write <code>messages.language_detected</code> on every inbound</strong><small>column exists, never populated — no per-language metric is computable until this lands</small></div></li>
+        <li class="done"><span class="box"></span><div><strong>Record cache-read / cache-write tokens and classifier spend</strong><small>cost caps currently run on under-counted numbers</small></div></li>
+        <li class="done"><span class="box"></span><div><strong>Per-stage latency spans</strong><small>one <code>turn timing</code> log line per turn + <code>agent_action_json.timing</code>: load · normalize · pre-checks · caps · prompt · agent loop (model/tool ms) · post-check · send</small></div></li>
+        <li class="done"><span class="box"></span><div><strong>Eval harness skeleton</strong><small><code>tools/eval</code>: stubbed Twilio, pinned clock, per-case lead reseed, cassette record/replay; <code>eval_runs</code> + <code>eval_turn_results</code> (migration 0013); one case per language — baseline recording pending a dev database</small></div></li>
       </ul>
     </div>
   </section>

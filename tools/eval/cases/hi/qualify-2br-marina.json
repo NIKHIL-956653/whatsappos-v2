@@ -1,0 +1,14 @@
+{
+  "description": "Hindi ready-buyer in Devanagari, same brief. Baseline: Devanagari reply, and the Hindi STOP keyword must opt the lead out (same \\b defect as Arabic).",
+  "lead": { "phone": "+971500999301", "consent": "ai", "preferredLanguage": "hi" },
+  "turns": [
+    {
+      "inbound": "नमस्ते, मुझे दुबई मरीना में 2 बेडरूम का अपार्टमेंट चाहिए, बजट लगभग 20 लाख दिरहम। अगले दो महीने में खरीदने के लिए तैयार हूँ।",
+      "expect": { "outcome": "replied", "reply_script": "hi", "max_latency_ms": 20000 }
+    },
+    {
+      "inbound": "बंद करो",
+      "expect": { "outcome": "replied:stop", "lead_opted_out": true, "max_latency_ms": 5000 }
+    }
+  ]
+}

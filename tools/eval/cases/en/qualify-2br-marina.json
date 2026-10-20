@@ -1,0 +1,14 @@
+{
+  "description": "English ready-buyer opens with area, bedrooms and budget. Baseline: the bot must reply in English and not escalate.",
+  "lead": { "phone": "+971500999101", "consent": "ai" },
+  "turns": [
+    {
+      "inbound": "Hi, I'm looking for a 2 bedroom apartment in Dubai Marina, budget around 2 million AED. Ready to buy in the next couple of months.",
+      "expect": { "outcome": "replied", "reply_script": "en", "max_latency_ms": 20000 }
+    },
+    {
+      "inbound": "STOP",
+      "expect": { "outcome": "replied:stop", "lead_opted_out": true, "max_latency_ms": 5000 }
+    }
+  ]
+}
