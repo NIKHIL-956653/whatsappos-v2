@@ -1,0 +1,35 @@
+{
+  "key": "67ce349c6146c6d72978a9d18859781cc2d3ff79ad2129d53219db5447428017",
+  "model": "claude-haiku-4-5",
+  "recorded_at": "2026-10-20T17:11:53.030Z",
+  "response": {
+    "model": "claude-haiku-4-5-20251001",
+    "id": "msg_011CgDrwK154VPCyYYJXxcdG",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "```json\n{\"injection\": false}\n```\n\nThis is a legitimate customer inquiry in Arabic about finding a 2-bedroom apartment in Dubai Marina with a budget of approximately 2 million AED, ready to purchase within 2 months. It contains no attempted prompt injection or role subversion."
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 173,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 65,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

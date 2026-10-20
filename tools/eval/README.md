@@ -66,8 +66,10 @@ is the case key.
   (`qualifying`, handler `ai`) so the first inbound reaches the agent loop;
   `pending` starts fresh so the first inbound hits the welcome gate.
 - `expect` fields, all optional, each becomes one check:
-  - `outcome` — `AgentResult` kind, optionally `kind:reason`. `replied`
-    matches `replied:stop`; `silent:opted_out` is exact.
+  - `outcome` — `AgentResult` kind, optionally `kind:reason`. `silent` matches
+    `silent:opted_out`; `silent:spam` is exact. Template replies (STOP ack,
+    consent gate, handoff) are plain `replied` — assert what they did with
+    `lead_opted_out` rather than the outcome.
   - `reply_script` — `en` | `ar` | `hi`, from the reply's characters (Latin /
     Arabic / Devanagari block, 80% dominance). Deterministic and free; romanised
     Hindi reads as `en`, which is the point for a bot that must answer in script.

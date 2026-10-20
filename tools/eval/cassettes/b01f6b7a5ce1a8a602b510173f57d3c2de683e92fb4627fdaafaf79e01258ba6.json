@@ -1,0 +1,35 @@
+{
+  "key": "b01f6b7a5ce1a8a602b510173f57d3c2de683e92fb4627fdaafaf79e01258ba6",
+  "model": "claude-haiku-4-5",
+  "recorded_at": "2026-10-20T17:11:42.076Z",
+  "response": {
+    "model": "claude-haiku-4-5-20251001",
+    "id": "msg_011CgDrvWW6ubqDnJtFovTyD",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "```json\n{\"deletion_request\": false}\n```\n\nThis is a legitimate lead inquiry about real estate (apartment search in Dubai Marina). It contains no request for data deletion, erasure, or removal from systems."
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 196,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 48,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

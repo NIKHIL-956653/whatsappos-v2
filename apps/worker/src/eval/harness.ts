@@ -261,13 +261,17 @@ async function runTurn(args: RunTurnArgs): Promise<TurnSummary> {
   // The reply is the newest outbound written since the inbound row (sent_at
   // defaults to now() on insert for both). Template short-circuits (STOP,
   // consent gate, fallback) land here too; a silent outcome leaves it null.
+  // The timestamp goes in as an ISO string: Drizzle's postgres-js driver
+  // installs a transparent serializer for timestamptz, so a raw Date inside
+  // a sql`` template reaches postgres-js unformatted and throws.
+  const since = (inboundRow.sentAt ?? new Date(0)).toISOString();
   const replyRows = await db
     .select({ body: messages.body, agentActionJson: messages.agentActionJson })
     .from(messages)
     .where(
       sql`${messages.conversationId} = ${conversationId}
         AND ${messages.direction} = 'outbound'
-        AND ${messages.sentAt} >= ${inboundRow.sentAt ?? new Date(0)}`,
+        AND ${messages.sentAt} >= ${since}::timestamptz`,
     )
     .orderBy(sql`${messages.sentAt} DESC`)
     .limit(1);
