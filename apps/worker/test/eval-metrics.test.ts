@@ -13,6 +13,7 @@ function turn(partial: Partial<CaseSummary["turns"][number]>): CaseSummary["turn
     modelCalls: 1,
     costUsd: 0.01,
     checks: [],
+    guard: null,
     ...partial,
   };
 }

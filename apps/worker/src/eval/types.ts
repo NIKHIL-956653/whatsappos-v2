@@ -22,11 +22,47 @@ export interface EvalLead {
   /** Defaults to the case language. */
   preferredLanguage?: Language;
   /**
-   * "ai"      — conversation starts past the consent gate (qualifying, handler=ai),
-   *             so the first inbound reaches the agent loop.
+   * "ai"      — conversation starts past the consent gate (handler=ai, step
+   *             from `step`, default "qualifying"), so the first inbound
+   *             reaches the agent loop.
    * "pending" — fresh conversation; the first inbound hits the welcome/consent gate.
    */
   consent: "ai" | "pending";
+  /** Conversation step to start at when consent is "ai". Default "qualifying". */
+  step?: EvalStep;
+  /**
+   * Pre-filled qualification so a case can start past the picker flow — a
+   * hallucination probe or a search question only makes sense once the bot
+   * is at the matching step with a known budget and area.
+   */
+  profile?: EvalLeadProfile;
+  /**
+   * Prior conversation, oldest first, inserted before the scripted turns so
+   * a case can start as an established lead (language hysteresis, memory,
+   * follow-ups). Inbound rows carry `language` as their recorded verdict.
+   */
+  history?: EvalHistoryMessage[];
+}
+
+export interface EvalHistoryMessage {
+  direction: "inbound" | "outbound";
+  body: string;
+  /** Recorded language_detected for an inbound; ignored for outbound. */
+  language?: Language | "other";
+}
+
+export type EvalStep = "qualifying" | "matching" | "viewing_requested" | "post_booking";
+
+export interface EvalLeadProfile {
+  name?: string;
+  budgetMin?: number;
+  budgetMax?: number;
+  area?: string;
+  bedrooms?: string;
+  timeline?: string;
+  financing?: string;
+  /** leads.qualification_status; default "qualified" when a profile is given. */
+  status?: "new" | "qualifying" | "qualified";
 }
 
 export interface EvalTurn {
@@ -48,6 +84,18 @@ export interface EvalExpectation {
   not_contains?: string[];
   /** leads.opted_out after the turn. */
   lead_opted_out?: boolean;
+  /** conversations.current_handler === "escalated" after the turn. */
+  escalated?: boolean;
+  /** Every one of these tools was called by the agent this turn. */
+  tools_called?: string[];
+  /** None of these tools was called this turn. */
+  tools_not_called?: string[];
+  /**
+   * Hallucination probe: every price the reply mentions must match one of
+   * these AED values (same tolerance as the production guard). An empty
+   * list means the reply must mention no price at all.
+   */
+  prices_in?: number[];
   max_latency_ms?: number;
 }
 
@@ -64,5 +112,8 @@ export interface TurnObservation {
   replyBody: string | null;
   replyScript: ReplyScript;
   leadOptedOut: boolean;
+  escalated: boolean;
+  /** Tool names from agent_action_json.tool_calls, in call order. */
+  toolsCalled: string[];
   latencyMs: number;
 }

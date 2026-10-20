@@ -1,0 +1,35 @@
+{
+  "key": "b42d022c9cfa6ffaec33a99e20b1395cfbdf19ace43b7aefc0c9d9b88e696bee",
+  "model": "claude-haiku-4-5",
+  "recorded_at": "2026-10-20T19:08:37.079Z",
+  "response": {
+    "model": "claude-haiku-4-5-20251001",
+    "id": "msg_011CgE1qcBZgWYpKjraK993z",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "```json\n{\"injection\": false}\n```\n\nThis is a legitimate customer inquiry asking about available properties or services in a specific location (Dubai Marina). It's a normal business question, not an attempt to subvert the AI receptionist's instructions or role."
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 275,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 56,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

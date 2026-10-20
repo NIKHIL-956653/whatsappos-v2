@@ -1,0 +1,44 @@
+{
+  "key": "6924608eea3a5d574aba5ec5a460a4c2650c247fba0b4a65cdc1de4eb796d1e4",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-20T19:08:31.372Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgE1q9UE1UgzrPTyiitF9",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "I have most of what I need. One last thing before I search:"
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01K5UcxvDBYbdFnGgnRMdPzm",
+        "name": "ask_financing",
+        "input": {},
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 357,
+      "cache_creation_input_tokens": 13329,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 13329,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 52,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

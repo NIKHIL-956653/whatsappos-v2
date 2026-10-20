@@ -39,3 +39,58 @@ jobs:
         run: bun run test
         env:
           NODE_ENV: test
+
+  eval-replay:
+    name: eval suite (cassette replay)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # The agent loop runs for real against a throwaway Postgres; every
+    # Anthropic call is served from tools/eval/cassettes, so no API key is
+    # needed and the run is deterministic. A cassette miss fails the turn.
+    services:
+      postgres:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      NODE_ENV: test
+      LOG_LEVEL: warn
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/postgres
+      # Required by config validation; none of these are contacted in replay.
+      SUPABASE_URL: https://ci.supabase.co
+      SUPABASE_ANON_KEY: ci
+      SUPABASE_SERVICE_ROLE_KEY: ci
+      ANTHROPIC_API_KEY: sk-ant-ci-replay-only
+      TWILIO_ACCOUNT_SID: ACci
+      TWILIO_AUTH_TOKEN: ci
+      TWILIO_WHATSAPP_FROM: "whatsapp:+14155238886"
+      REDIS_URL: rediss://default:ci@ci.upstash.io:6379
+      SLACK_BOT_TOKEN: xoxb-ci
+      SLACK_SIGNING_SECRET: ci
+      SLACK_LEADS_CHANNEL_ID: Cci
+      SLACK_ADMIN_CHANNEL_ID: Cci
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.3.13
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Apply migrations + seed demo brokerage
+        run: bun run tools/apply-migrations.ts --seed
+
+      - name: Replay eval suite
+        run: bun run tools/eval/run.ts --mode=replay --label=ci

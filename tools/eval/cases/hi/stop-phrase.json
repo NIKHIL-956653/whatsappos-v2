@@ -1,0 +1,18 @@
+{
+  "description": "Hindi phrased opt-out must work.",
+  "lead": {
+    "phone": "+971500999303",
+    "consent": "ai",
+    "preferredLanguage": "hi"
+  },
+  "turns": [
+    {
+      "inbound": "मुझे मैसेज मत भेजो",
+      "expect": {
+        "outcome": "replied",
+        "lead_opted_out": true,
+        "max_latency_ms": 5000
+      }
+    }
+  ]
+}

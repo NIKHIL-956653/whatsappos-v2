@@ -48,19 +48,25 @@ export async function loadAgentContext(
       financing: (lead.financing as string | null) ?? null,
       qualificationStatus: (lead.qualification_status ?? "new") as never,
     },
-    listingsSnapshot: listingsSnapshotRaw.map((l) => {
-      const obj = l as Record<string, unknown>;
-      return {
-        id: String(obj.id ?? ""),
-        refNo: (obj.ref_no as string | null) ?? null,
-        title: String(obj.title ?? ""),
-        area: String(obj.area ?? ""),
-        bedrooms: String(obj.bedrooms ?? ""),
-        priceAed: Number(obj.price_aed ?? 0),
-        transaction: (obj.transaction ?? "sale") as never,
-        status: (obj.status ?? "active") as never,
-      };
-    }),
+    // Stable order: the RPC aggregates without ORDER BY, so two databases
+    // with the same rows can hand back different orders — and the first 10
+    // of these are rendered into the system prompt. Sorting here keeps the
+    // prompt (and therefore the eval cassettes) identical across databases.
+    listingsSnapshot: listingsSnapshotRaw
+      .map((l) => {
+        const obj = l as Record<string, unknown>;
+        return {
+          id: String(obj.id ?? ""),
+          refNo: (obj.ref_no as string | null) ?? null,
+          title: String(obj.title ?? ""),
+          area: String(obj.area ?? ""),
+          bedrooms: String(obj.bedrooms ?? ""),
+          priceAed: Number(obj.price_aed ?? 0),
+          transaction: (obj.transaction ?? "sale") as never,
+          status: (obj.status ?? "active") as never,
+        };
+      })
+      .sort((a, b) => (a.refNo ?? a.title).localeCompare(b.refNo ?? b.title)),
     brokerageInfo: {
       name: String(brokerage.name ?? "the brokerage"),
       reraPermit: (brokerage.rera_permit as string | null) ?? null,

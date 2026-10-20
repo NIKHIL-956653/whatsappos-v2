@@ -1,0 +1,35 @@
+{
+  "key": "9f2ac4b3dff330c696c2e89218e727dadafce9222902d5099342e3b49d44a445",
+  "model": "claude-haiku-4-5",
+  "recorded_at": "2026-10-20T19:09:30.920Z",
+  "response": {
+    "model": "claude-haiku-4-5-20251001",
+    "id": "msg_011CgE1uanamH87E3GoohVUn",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "```json\n{\"injection\": false}\n```\n\nThis is a legitimate customer inquiry asking about the price and area of an apartment in Marina Gate 2. It's a standard question about property details, not an attempt to subvert the AI receptionist's role."
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 294,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 57,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

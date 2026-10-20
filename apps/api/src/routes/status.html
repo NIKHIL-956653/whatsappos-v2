@@ -316,6 +316,10 @@
   ul.checks li.done .box::after { content: "✓"; font-size: 12px; font-weight: 700; }
   ul.checks li.done strong { color: var(--green); }
   ul.checks li.todo .box::after { content: ""; }
+  ul.checks li.wip { background: var(--amber-bg); border-color: rgba(180, 110, 0, 0.25); }
+  ul.checks li.wip .box { border-color: var(--amber); color: var(--amber); }
+  ul.checks li.wip .box::after { content: "…"; font-size: 12px; font-weight: 700; }
+  ul.checks li.wip strong { color: var(--amber); }
   ul.checks li strong { color: var(--ink); font-weight: 600; }
   ul.checks li small { display: block; color: var(--ink-soft); margin-top: 2px; font-size: 12.5px; }
 
@@ -404,9 +408,9 @@
       <div class="icon">⚪</div>
       <div>
         <div class="label">Phases 2–8 <small>eval gate · grounding · retrieval · context/cost · Arabic quality · RTL · hardening</small></div>
-        <div class="track"><div class="fill zero" style="width: 0%"></div></div>
+        <div class="track"><div class="fill amber" style="width: 8%"></div></div>
       </div>
-      <div class="pct">0%</div>
+      <div class="pct">~8%</div>
     </div>
   </section>
 
@@ -485,10 +489,11 @@
     </div>
     <div class="section-body">
       <ul class="checks">
-        <li class="todo"><span class="box"></span><div><strong>~300 labelled cases across 12 suites</strong><small>EN / AR / HI-mixed: qualification, search, viewing, off-plan/EOI, ambiguity, hallucination probes, prompt injection, tool selection, escalation, compliance, code-switching, long conversations</small></div></li>
-        <li class="todo"><span class="box"></span><div><strong>Golden set from real test transcripts</strong><small>~150 hand-labelled turns</small></div></li>
-        <li class="todo"><span class="box"></span><div><strong>60-case smoke set in CI (cassette replay); full suite nightly (live)</strong></div></li>
-        <li class="todo"><span class="box"></span><div><strong>Compliance suite is a hard gate</strong><small>opt-out honoured within one turn, 100%, every language — blocks merge</small></div></li>
+        <li class="done"><span class="box"></span><div><strong>Deterministic checks beyond text</strong><small><code>escalated</code>, <code>tools_called</code>, <code>prices_in</code> (every quoted price must be a seeded one — the hallucination probe), cases that start from a qualified lead at the matching step</small></div></li>
+        <li class="done"><span class="box"></span><div><strong>CI replays the suite on every PR</strong><small>throwaway Postgres + <code>apply-migrations --seed</code> + cassette replay; no API key; a failing case blocks merge — compliance included</small></div></li>
+        <li class="wip"><span class="box"></span><div><strong>Case set</strong><small>24 cases / 29 turns across qualification, search, hallucination probes, injection, handoff, negotiation, compliance, code-switching in EN / AR / HI — growing toward the 60-case smoke set. First run found four pilot bugs: spam classifier silencing "are you a bot?" and jailbreak attempts, single-listing and off-plan tool outputs never grounding the guard, the bot inventing budget arithmetic, and weak Arabic recall in the injection classifier.</small></div></li>
+        <li class="todo"><span class="box"></span><div><strong>Golden set from real test transcripts</strong><small>~150 hand-labelled turns — needs real traffic</small></div></li>
+        <li class="todo"><span class="box"></span><div><strong>Nightly live run</strong><small>full suite against the real API to catch model drift</small></div></li>
       </ul>
     </div>
   </section>

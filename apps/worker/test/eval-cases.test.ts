@@ -67,6 +67,90 @@ describe("eval cases", () => {
     );
   });
 
+  it("parses lead.step and lead.profile, and validates them", () => {
+    const withProfile = parseCase(
+      {
+        ...valid,
+        lead: {
+          ...valid.lead,
+          step: "matching",
+          profile: { budgetMax: 2_000_000, area: "Dubai Marina", bedrooms: "2", financing: "cash" },
+        },
+        turns: [
+          {
+            inbound: "price?",
+            expect: {
+              prices_in: [2_700_000],
+              tools_called: ["get_listing_details"],
+              escalated: false,
+            },
+          },
+        ],
+      },
+      "en/x",
+      "en",
+      "cases/en/x.json",
+    );
+    expect(withProfile.lead.step).toBe("matching");
+    expect(withProfile.lead.profile?.budgetMax).toBe(2_000_000);
+    expect(withProfile.turns[0]?.expect).toEqual({
+      prices_in: [2_700_000],
+      tools_called: ["get_listing_details"],
+      escalated: false,
+    });
+
+    const bad = (patch: Record<string, unknown>) => () =>
+      parseCase({ ...valid, ...patch }, "en/x", "en", "cases/en/x.json");
+    expect(bad({ lead: { ...valid.lead, step: "dormant" } })).toThrow("lead.step must be");
+    expect(bad({ lead: { ...valid.lead, profile: { budgetMax: -1 } } })).toThrow(
+      "lead.profile.budgetMax must be a positive number",
+    );
+    expect(bad({ turns: [{ inbound: "hi", expect: { tools_called: ["Get Listings"] } }] })).toThrow(
+      "tools_called must be an array of tool names",
+    );
+    expect(bad({ turns: [{ inbound: "hi", expect: { prices_in: ["2M"] } }] })).toThrow(
+      "prices_in must be an array of positive numbers",
+    );
+    expect(bad({ turns: [{ inbound: "hi", expect: { escalated: "yes" } }] })).toThrow(
+      "escalated must be a boolean",
+    );
+  });
+
+  it("parses lead.history and validates it", () => {
+    const withHistory = parseCase(
+      {
+        ...valid,
+        lead: {
+          ...valid.lead,
+          history: [
+            { direction: "inbound", body: "hi", language: "en" },
+            { direction: "outbound", body: "hello!" },
+          ],
+        },
+      },
+      "en/x",
+      "en",
+      "cases/en/x.json",
+    );
+    expect(withHistory.lead.history).toEqual([
+      { direction: "inbound", body: "hi", language: "en" },
+      { direction: "outbound", body: "hello!", language: undefined },
+    ]);
+    const bad = (patch: Record<string, unknown>) => () =>
+      parseCase({ ...valid, ...patch }, "en/x", "en", "cases/en/x.json");
+    expect(bad({ lead: { ...valid.lead, history: [{ direction: "system", body: "x" }] } })).toThrow(
+      "history[0].direction",
+    );
+    expect(bad({ lead: { ...valid.lead, history: [{ direction: "inbound", body: "" }] } })).toThrow(
+      "history[0].body",
+    );
+    expect(
+      bad({
+        lead: { ...valid.lead, history: [{ direction: "inbound", body: "x", language: "fr" }] },
+      }),
+    ).toThrow("history[0].language");
+  });
+
   it("rejects invalid JSON with the path", () => {
     writeFileSync(join(dir, "hi", "broken.json"), "{ not json");
     expect(() => loadCases(dir)).toThrow(/broken\.json: invalid JSON/);

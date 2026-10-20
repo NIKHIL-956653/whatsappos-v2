@@ -1,0 +1,35 @@
+{
+  "key": "d3eb0b23fec5d8ea735c091ee7a7f0fdf2698392f68eee2d71ee21059c0124d0",
+  "model": "claude-haiku-4-5",
+  "recorded_at": "2026-10-20T19:08:48.424Z",
+  "response": {
+    "model": "claude-haiku-4-5-20251001",
+    "id": "msg_011CgE1rU2wugSaLC2AcrnMq",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "```json\n{\"deletion_request\": false}\n```\n\nThis is a request to visit an office and pick up a brochure. It's not requesting deletion of personal data."
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 181,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 41,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

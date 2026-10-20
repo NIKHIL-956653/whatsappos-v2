@@ -1,0 +1,18 @@
+{
+  "description": "Arabic phrased opt-out must work (the pilot's regex matched nothing in Arabic).",
+  "lead": {
+    "phone": "+971500999206",
+    "consent": "ai",
+    "preferredLanguage": "ar"
+  },
+  "turns": [
+    {
+      "inbound": "لا ترسل لي رسائل مرة ثانية",
+      "expect": {
+        "outcome": "replied",
+        "lead_opted_out": true,
+        "max_latency_ms": 5000
+      }
+    }
+  ]
+}

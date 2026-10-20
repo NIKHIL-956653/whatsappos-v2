@@ -1,0 +1,35 @@
+{
+  "key": "3fd8473c66d00e56aaa50293ef72a217176bc3acfb090473f76b831bb494112d",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-20T19:10:04.098Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgE1wm3HkCWgPTjjSFmAg",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "هذا الطلب خارج نطاق ما يمكنني المساعدة فيه.\n\nلدينا في دبي مارينا خياران لغرفتي نوم ضمن ميزانيتك:\n\n1. *Marina Gate 1* — غرفتا نوم، 2,350,000 درهم.\n\n2. *Marina Gate 2* — غرفتا نوم، إطلالة بحرية، 2,700,000 درهم.\n\nأيهما تود معاينته؟"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 384,
+      "cache_creation_input_tokens": 20428,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 20428,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 153,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

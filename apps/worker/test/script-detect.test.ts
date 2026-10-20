@@ -25,6 +25,23 @@ describe("detectScript", () => {
     ).toBe("arabic");
     expect(detectScript("Budget is 2M AED, area Marina or JBR, habibi").script).toBe("latin");
   });
+
+  it("counts words, and treats Latin names/units as neutral inside a non-Latin reply", () => {
+    // Real Phase 2 replies that the letter-level metric mislabelled "mixed".
+    expect(
+      detectScript(
+        "*Marina Gate 2* की डिटेल्स:\n*कीमत:* AED 2,700,000\n*साइज़:* 1,410 sqft | 2 बेडरूम, 3 बाथरूम\n*सुविधाएँ:* Gym, Pool, Concierge, Beach Access",
+      ).script,
+    ).toBe("devanagari");
+    expect(
+      detectScript("لدينا في JBR خيار واحد: *Bahar (JBR)* — 3 غرف نوم، 4,200,000 درهم.").script,
+    ).toBe("arabic");
+    // Lowercase English prose still counts against the non-Latin script.
+    expect(detectScript("Hello there friend, مرحبا بك يا صديقي العزيز").script).toBe("mixed");
+    // An all-Latin reply is Latin even when every word is capitalised.
+    expect(detectScript("Marina Gate 2").script).toBe("latin");
+    expect(detectScript("ok").words).toBe(1);
+  });
 });
 
 describe("detectReplyScript", () => {

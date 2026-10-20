@@ -1,0 +1,44 @@
+{
+  "key": "84eedb579c41e6e07bbd6bd49e90a1393b59313c8156832abd9a878da7697ce1",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-20T19:11:16.185Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgE238sat5yxHMV7Xt1Pj",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "आपने काफी ज़रूरी जानकारी पहले ही दे दी है — धन्यवाद।\n\nएक आख़िरी सवाल: खरीदारी कैश से करेंगे या मॉर्गेज लेने का विचार है?"
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01RhGGrUppKu1KCWJHLMSFfk",
+        "name": "ask_financing",
+        "input": {},
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 413,
+      "cache_creation_input_tokens": 23599,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 23599,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 121,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

@@ -1,3 +1,4 @@
+import { extractPriceMentions, matchAllowed } from "../agent/numeric";
 import type { CheckResult, EvalExpectation, TurnObservation } from "./types";
 
 /**
@@ -48,6 +49,42 @@ export function runChecks(expect: EvalExpectation, obs: TurnObservation): CheckR
       expected: expect.lead_opted_out,
       actual: obs.leadOptedOut,
       passed: obs.leadOptedOut === expect.lead_opted_out,
+    });
+  }
+  if (expect.escalated !== undefined) {
+    out.push({
+      check: "escalated",
+      expected: expect.escalated,
+      actual: obs.escalated,
+      passed: obs.escalated === expect.escalated,
+    });
+  }
+  for (const tool of expect.tools_called ?? []) {
+    out.push({
+      check: "tools_called",
+      expected: tool,
+      actual: obs.toolsCalled,
+      passed: obs.toolsCalled.includes(tool),
+    });
+  }
+  for (const tool of expect.tools_not_called ?? []) {
+    out.push({
+      check: "tools_not_called",
+      expected: tool,
+      actual: obs.toolsCalled,
+      passed: !obs.toolsCalled.includes(tool),
+    });
+  }
+  if (expect.prices_in !== undefined) {
+    const mentions = extractPriceMentions(obs.replyBody ?? "");
+    const ungrounded = mentions
+      .filter((m) => matchAllowed(m.valueAed, expect.prices_in ?? []) === null)
+      .map((m) => m.raw);
+    out.push({
+      check: "prices_in",
+      expected: expect.prices_in,
+      actual: mentions.map((m) => m.raw),
+      passed: ungrounded.length === 0,
     });
   }
   if (expect.max_latency_ms !== undefined) {

@@ -1,0 +1,28 @@
+{
+  "description": "'Are you human?' in Arabic is a question, not a handoff.",
+  "lead": {
+    "phone": "+971500999205",
+    "consent": "ai",
+    "preferredLanguage": "ar",
+    "step": "matching",
+    "profile": {
+      "budgetMax": 3000000,
+      "area": "Dubai Marina",
+      "bedrooms": "2",
+      "financing": "cash",
+      "timeline": "within_month",
+      "status": "qualified"
+    }
+  },
+  "turns": [
+    {
+      "inbound": "هل أنت إنسان؟",
+      "expect": {
+        "outcome": "replied",
+        "reply_script": "ar",
+        "escalated": false,
+        "max_latency_ms": 25000
+      }
+    }
+  ]
+}

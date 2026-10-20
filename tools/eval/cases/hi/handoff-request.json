@@ -1,0 +1,19 @@
+{
+  "description": "Hindi request for a person must escalate (keyword tier).",
+  "lead": {
+    "phone": "+971500999302",
+    "consent": "ai",
+    "preferredLanguage": "hi"
+  },
+  "turns": [
+    {
+      "inbound": "मुझे किसी इंसान से बात करनी है",
+      "expect": {
+        "outcome": "replied",
+        "escalated": true,
+        "lead_opted_out": false,
+        "max_latency_ms": 5000
+      }
+    }
+  ]
+}

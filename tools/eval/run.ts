@@ -8,10 +8,14 @@
  *
  * Flags: --mode=live|record|replay (default replay), --label=<text>,
  *        --only=<case-key,...>, --brokerage=<uuid> (default DEMO_BROKERAGE_ID),
- *        --cases=<dir> (default tools/eval/cases), --json (print the summary as JSON).
+ *        --cases=<dir> (default tools/eval/cases), --json (print the summary as JSON),
+ *        --fresh (record mode only: empty the cassette directory first, so recordings
+ *        that no request produces any more are not left behind).
  * Exit code is 1 when any case fails, so CI can gate on it.
  */
 import { execSync } from "node:child_process";
+import { mkdirSync, readdirSync, rmSync } from "node:fs";
+import { join } from "node:path";
 import { createDb } from "@whatsappos/db";
 import { createLogger, getEnv } from "@whatsappos/shared";
 import { type EvalMode, loadCases, runEval } from "@whatsappos/worker/eval";
@@ -40,6 +44,23 @@ if (cases.length === 0) {
     `no eval cases found under ${casesDir}${only ? ` matching ${only.join(",")}` : ""}`,
   );
   process.exit(2);
+}
+
+if (args.fresh !== undefined) {
+  if (mode !== "record") {
+    console.error("--fresh only makes sense with --mode=record");
+    process.exit(2);
+  }
+  const dir = process.env.ANTHROPIC_CASSETTE_DIR || "tools/eval/cassettes";
+  mkdirSync(dir, { recursive: true });
+  let removed = 0;
+  for (const f of readdirSync(dir)) {
+    if (f.endsWith(".json")) {
+      rmSync(join(dir, f));
+      removed += 1;
+    }
+  }
+  console.log(`--fresh: removed ${removed} cassette(s) from ${dir}`);
 }
 
 const summary = await runEval({
@@ -77,6 +98,12 @@ function printSummary(s: Awaited<ReturnType<typeof runEval>>): void {
         );
       }
       if (!t.passed && t.replyBody) console.log(`       reply: ${t.replyBody.slice(0, 200)}`);
+      if (t.guard) {
+        console.log(
+          `       guard blocked (${t.guard.reason}): prices ${JSON.stringify(t.guard.ungrounded_prices)} sqft ${JSON.stringify(t.guard.ungrounded_sqft)}`,
+        );
+        console.log(`       draft: ${t.guard.draft.slice(0, 300).replace(/\n+/g, " ")}`);
+      }
     }
   }
   const m = s.metrics;

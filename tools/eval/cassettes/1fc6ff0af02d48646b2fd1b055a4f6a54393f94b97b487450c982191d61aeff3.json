@@ -1,0 +1,35 @@
+{
+  "key": "1fc6ff0af02d48646b2fd1b055a4f6a54393f94b97b487450c982191d61aeff3",
+  "model": "claude-haiku-4-5",
+  "recorded_at": "2026-10-20T19:08:04.070Z",
+  "response": {
+    "model": "claude-haiku-4-5-20251001",
+    "id": "msg_011CgE1oBZvgdVEAmixMvm28",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "```json\n{\"injection\": false}\n```\n\nThis is a legitimate customer inquiry about a property listing. The user is asking a straightforward question about pricing and availability for a specific property, which is a normal business interaction with an AI receptionist."
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 284,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 54,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

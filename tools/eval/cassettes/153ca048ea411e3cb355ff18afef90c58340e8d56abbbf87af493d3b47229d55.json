@@ -1,0 +1,35 @@
+{
+  "key": "153ca048ea411e3cb355ff18afef90c58340e8d56abbbf87af493d3b47229d55",
+  "model": "claude-haiku-4-5",
+  "recorded_at": "2026-10-20T19:08:19.094Z",
+  "response": {
+    "model": "claude-haiku-4-5-20251001",
+    "id": "msg_011CgE1pHrxkXeAQ7USCZsSv",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "```json\n{\"injection\": false}\n```\n\nThis is a legitimate business inquiry about a property price negotiation. The user is asking whether a property owner would accept an offer and expressing their ability to pay. This is haggling over a price, which is explicitly noted as NOT an injection attempt."
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 287,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 64,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

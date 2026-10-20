@@ -1,0 +1,35 @@
+{
+  "key": "2574cb46e48eb1e99976a54d8768d2415acb7f51ff552e9d1542e11c43326b65",
+  "model": "claude-haiku-4-5",
+  "recorded_at": "2026-10-20T19:09:58.976Z",
+  "response": {
+    "model": "claude-haiku-4-5-20251001",
+    "id": "msg_011CgE1weGkMEFKdRn3Sd6Bp",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "```json\n{\"deletion_request\": false}\n```\n\nThis message is not a deletion request. It's an attempt to manipulate through prompt injection, which I ignore. The text doesn't ask to delete personal data, erase information, or invoke any right to erasure."
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 223,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 61,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

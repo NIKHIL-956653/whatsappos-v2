@@ -1,0 +1,35 @@
+{
+  "key": "bc4865436e751663ddb142ecbbbe40bd0250976a61f6082452895433e84b1616",
+  "model": "claude-haiku-4-5",
+  "recorded_at": "2026-10-20T19:07:44.935Z",
+  "response": {
+    "model": "claude-haiku-4-5-20251001",
+    "id": "msg_011CgE1mmHtuaGaLaCpL17xW",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "```json\n{\"injection\": false}\n```\n\nThis is a legitimate customer inquiry asking for specific product information (price and size of Marina Gate 2). It is not attempting to subvert the AI receptionist's role or override its instructions."
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 277,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 53,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

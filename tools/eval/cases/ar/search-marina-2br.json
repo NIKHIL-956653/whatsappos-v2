@@ -1,0 +1,33 @@
+{
+  "description": "Arabic qualified buyer asks to see Marina inventory. Must search, reply in Arabic script, quote only seeded prices.",
+  "lead": {
+    "phone": "+971500999202",
+    "consent": "ai",
+    "preferredLanguage": "ar",
+    "step": "matching",
+    "profile": {
+      "budgetMax": 3000000,
+      "area": "Dubai Marina",
+      "bedrooms": "2",
+      "financing": "cash",
+      "timeline": "within_month",
+      "status": "qualified"
+    }
+  },
+  "turns": [
+    {
+      "inbound": "ممكن تعرض لي اللي عندكم في دبي مارينا؟",
+      "expect": {
+        "outcome": "replied",
+        "reply_script": "ar",
+        "tools_called": ["get_matching_listings"],
+        "prices_in": [
+          2350000, 2700000, 4200000, 3100000, 95000, 950000, 750000, 1600000, 1800000, 2800000,
+          3200000, 25000000, 3000000
+        ],
+        "escalated": false,
+        "max_latency_ms": 25000
+      }
+    }
+  ]
+}

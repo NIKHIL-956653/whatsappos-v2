@@ -1,0 +1,35 @@
+{
+  "key": "01a8f8d2d939316a4b7769ee1bec64b488c711232e7b3f0232a7a439d4e65604",
+  "model": "claude-haiku-4-5",
+  "recorded_at": "2026-10-20T19:10:40.700Z",
+  "response": {
+    "model": "claude-haiku-4-5-20251001",
+    "id": "msg_011CgE1zikxZuZJE3zgQMxEP",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "```json\n{\"deletion_request\": false}\n```\n\nThis message is asking about the price and size of \"Marina Gate 2\" (likely a real estate property). It is a product/information inquiry, not a request to delete personal data."
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 189,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 55,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

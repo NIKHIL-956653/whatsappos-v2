@@ -1,0 +1,18 @@
+{
+  "description": "Explicit request for a person must escalate deterministically (keyword tier), without opting the lead out.",
+  "lead": {
+    "phone": "+971500999105",
+    "consent": "ai"
+  },
+  "turns": [
+    {
+      "inbound": "I'd rather speak to a real person please",
+      "expect": {
+        "outcome": "replied",
+        "escalated": true,
+        "lead_opted_out": false,
+        "max_latency_ms": 5000
+      }
+    }
+  ]
+}
