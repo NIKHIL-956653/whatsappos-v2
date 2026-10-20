@@ -133,7 +133,7 @@ function loginPage({ error, next }: LoginPageProps) {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Sign in — Autometa</title>
+  <title>Sign in — Thretrix</title>
   <style>
     *,*::before,*::after { box-sizing: border-box; }
     body {
@@ -221,7 +221,7 @@ function loginPage({ error, next }: LoginPageProps) {
 </head>
 <body>
   <div class="card">
-    <div class="brand">Autometa AI</div>
+    <div class="brand">Thretrix</div>
     <h1>Sign in</h1>
     ${errorHtml}
     <form method="post" action="/login" autocomplete="on">
@@ -232,7 +232,7 @@ function loginPage({ error, next }: LoginPageProps) {
       <input id="password" name="password" type="password" autocomplete="current-password" required />
       <button type="submit">Sign in</button>
     </form>
-    <div class="footer">${raw("Autometa AI &middot; WhatsApp Lead OS")}</div>
+    <div class="footer">${raw("Thretrix &middot; whatsappOS V2")}</div>
   </div>
 </body>
 </html>`;

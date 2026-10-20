@@ -1,6 +1,6 @@
 -- Portal email-bridge ingestion (Phase 1 of broker-fit "portal lead ingestion"
 -- gap). Brokers auto-forward Bayut / Property Finder / Dubizzle lead emails to
--- a per-brokerage inbound address (`leads-<slug>@in.autometa-ai.com`); our
+-- a per-brokerage inbound address (`leads-<slug>@<your-inbound-domain>`); our
 -- /portal-inbound route ingests, parses, creates a lead, and fires the
 -- WhatsApp auto-response. Phase 2 (post-Dubai) replaces the email-bridge with
 -- direct portal API partnerships.

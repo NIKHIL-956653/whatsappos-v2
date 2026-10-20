@@ -138,7 +138,7 @@ function forbiddenPage(user: BrokerageMembership, allowed: Role[]): string {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Not allowed — Autometa</title>
+  <title>Not allowed — Thretrix</title>
   <style>
     body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #f7f5f0; color: #1f2a26; padding: 24px; }

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
 <meta name="theme-color" content="#0B4A3A">
-<title>WhatsApp OS — Project Status</title>
+<title>whatsappOS V2 — Project Status</title>
 <style>
   :root {
     --green: #0B4A3A;
@@ -358,20 +358,19 @@
 <div class="container">
 
   <header class="hero">
-    <h1>WhatsApp <span class="accent">OS</span> — Project Status</h1>
-    <p>What's done, what's left, what's blocking the next milestone. Dateless by design — work moves dynamically with Dubai agent feedback.</p>
+    <h1>whatsappOS <span class="accent">V2</span> — Project Status</h1>
+    <p>V2 by Thretrix, built on the whatsappOS pilot (tagged <code>baseline-v1</code>). Eight phases; every phase measured against the baseline by the eval harness. Dateless by design.</p>
     <div class="cta-row">
       <a href="/status/project-explainer" class="cta">
         <span class="cta-icon">📊</span>
         Project Explainer
-        <span style="opacity:0.7;font-weight:400;">— diagram + 8-stage walkthrough</span>
+        <span style="opacity:0.7;font-weight:400;">— architecture diagram + walkthrough</span>
       </a>
     </div>
     <div class="meta">
-      <a href="https://github.com/Autometa-AI/whatsappOS" target="_blank">↗ GitHub repo</a>
-      <a href="https://github.com/Autometa-AI/whatsappOS/blob/main/STATUS.md" target="_blank">↗ STATUS.md (source)</a>
-      <a href="https://github.com/Autometa-AI/whatsappOS/blob/main/ARCHITECTURE.md" target="_blank">↗ Architecture</a>
-      <a href="https://github.com/Autometa-AI/handbook" target="_blank">↗ Handbook</a>
+      <a href="https://github.com/NIKHIL-956653/whatsappos-v2" target="_blank">↗ GitHub repo</a>
+      <a href="https://github.com/NIKHIL-956653/whatsappos-v2/blob/main/ARCHITECTURE.md" target="_blank">↗ Architecture (as-built, pilot)</a>
+      <a href="https://github.com/NIKHIL-956653/whatsappos-v2/blob/main/CLAUDE.md" target="_blank">↗ Engineering rules</a>
     </div>
   </header>
 
@@ -380,47 +379,31 @@
     <div class="bar-row">
       <div class="icon">✅</div>
       <div>
-        <div class="label">Build (Pilot 1 features) <small>20/20 acceptance tests pass</small></div>
+        <div class="label">Inherited from pilot <small>webhook + idempotency, two-phase send, 21 tools, consent gate, calendar, off-plan/EOI, dashboard — all working</small></div>
         <div class="track"><div class="fill" style="width: 100%"></div></div>
       </div>
       <div class="pct">100%</div>
     </div>
     <div class="bar-row">
-      <div class="icon">✅</div>
+      <div class="icon">🟡</div>
       <div>
-        <div class="label">Demo-ready <small>End-to-end demo runs on a real phone via Twilio sandbox</small></div>
-        <div class="track"><div class="fill" style="width: 100%"></div></div>
+        <div class="label">Phase 0 — Baseline &amp; instrumentation <small>rename · per-message language · cache + classifier cost accounting · eval harness skeleton</small></div>
+        <div class="track"><div class="fill amber" style="width: 20%"></div></div>
       </div>
-      <div class="pct">100%</div>
+      <div class="pct">~20%</div>
     </div>
     <div class="bar-row">
       <div class="icon">🔴</div>
       <div>
-        <div class="label">Broker-fit (first paying broker) <small>portal email-bridge Day 3+ (blocked on Sai's Postmark + sample emails)</small></div>
+        <div class="label">Phase 1 — Multilingual correctness <small>Arabic/Hindi opt-out and hallucination guard are currently fail-open</small></div>
         <div class="track"><div class="fill red zero" style="width: 0%"></div></div>
       </div>
       <div class="pct">0%</div>
     </div>
     <div class="bar-row">
-      <div class="icon">🟡</div>
-      <div>
-        <div class="label">Founder action queue (Sai owns) <small>Twilio approvals · Postmark · DNS · validators · partner intros — not code</small></div>
-        <div class="track"><div class="fill amber" style="width: 10%"></div></div>
-      </div>
-      <div class="pct">~10%</div>
-    </div>
-    <div class="bar-row">
       <div class="icon">⚪</div>
       <div>
-        <div class="label">Multi-tenant (post-5-clients) <small>Deferred per locked design decision #7 — deploy-per-client through ~5 clients, then re-evaluate</small></div>
-        <div class="track"><div class="fill zero" style="width: 0%"></div></div>
-      </div>
-      <div class="pct">defer</div>
-    </div>
-    <div class="bar-row">
-      <div class="icon">⚪</div>
-      <div>
-        <div class="label">Pilot 3+ (future verticals) <small>New verticals + deferred advanced features</small></div>
+        <div class="label">Phases 2–8 <small>eval gate · grounding · retrieval · context/cost · Arabic quality · RTL · hardening</small></div>
         <div class="track"><div class="fill zero" style="width: 0%"></div></div>
       </div>
       <div class="pct">0%</div>
@@ -428,267 +411,19 @@
   </section>
 
   <section class="pillars">
-    <h2>Rollout pillars</h2>
+    <h2>Phase flow</h2>
     <div class="pillar-flow">
-      <div class="pillar done">✅ Pilot 1 Build<small>feature-complete</small></div>
+      <div class="pillar done">✅ Baseline<small>tag baseline-v1</small></div>
       <div class="arrow">→</div>
-      <div class="pillar done">✅ Railway deployed<small>live on api domain</small></div>
+      <div class="pillar wip">P0 Instrument<small>measure first</small></div>
       <div class="arrow">→</div>
-      <div class="pillar blocker">🔴 Broker-fit gaps<small>portal email-bridge Day 3+ (last gap, blocked on Sai)</small></div>
+      <div class="pillar blocker">🔴 P1 Safety<small>fail-open fixes</small></div>
       <div class="arrow">→</div>
-      <div class="pillar wip">First paying broker</div>
+      <div class="pillar wip">P2 Eval gate<small>CI blocks regressions</small></div>
       <div class="arrow">→</div>
-      <div class="pillar wip">Clients #2–#5<small>deploy-per-client</small></div>
+      <div class="pillar future">P3–P5<small>grounding · retrieval · cost</small></div>
       <div class="arrow">→</div>
-      <div class="pillar future">⚪ Multi-tenant<small>deferred until profitable</small></div>
-      <div class="arrow">→</div>
-      <div class="pillar future">Pilot 3+<small>new verticals</small></div>
-    </div>
-  </section>
-
-  <!-- ============================================================ -->
-  <section class="section red open">
-    <div class="section-head" onclick="this.parentElement.classList.toggle('open')">
-      <div class="section-title">
-        <span>🎯 Broker-fit gaps — must-ship for first paying customer</span>
-        <span class="badge">10</span>
-      </div>
-      <span class="chev">▶</span>
-    </div>
-    <div class="section-body">
-      <p style="margin: 0 0 14px; color: var(--ink-soft); font-size: 13.5px;">
-        From the strategic evaluation (2026-05-14). Pilot 1 is feature-complete but currently slots in only as a <em>response engine</em> — not where Dubai broker leads actually originate. Closing these gaps takes the product from "interesting feature" to "I need this."
-      </p>
-
-      <div class="subgroup">
-        <h3>🔴 MUST — deal-breaker objections in any broker sales conversation</h3>
-        <ul class="checks">
-          <li class="todo"><span class="box"></span><div><strong>Portal lead ingestion via email-bridge (Bayut + PF + Dubizzle + future portals)</strong><small>Dubai broker leads originate on Bayut / PF / Dubizzle, not on WhatsApp. <strong>Phase 1 (now, pre-Dubai):</strong> broker auto-forwards every portal email to <code>leads-&lt;slug&gt;@in.autometa-ai.com</code> → we parse it (per-portal parsers + Haiku universal fallback) → create lead + conversation → fire WA auto-response within 30s. One pipe for all portals. <strong>Phase 2 (post-Dubai):</strong> pursue direct portal API partnership with Bayut + PF for "official integration" credibility. Without this, pricing power capped at ~AED 200-400/agent/month vs ~AED 800-1500. <strong>1–2 weeks. Biggest adoption blocker.</strong></small></div></li>
-          <li class="todo"><span class="box"></span><div><strong>Listing bulk edit</strong><small>Multi-select rows → bulk action (off_market, reassign agent). Day-2 ops smoothness. CSV import (the bigger half) is now ✅ — see Completed.</small></div></li>
-        </ul>
-      </div>
-
-      <div class="subgroup">
-        <h3>🟡 SHOULD — broker will sign without these but will churn within 1–2 quarters</h3>
-        <ul class="checks">
-          <li style="display: block; text-align: center; padding: 1.5rem 1rem; color: var(--ink-soft); list-style: none; background: var(--bg); border: 1px dashed var(--line); border-radius: 8px;">All four SHOULD gaps shipped 2026-05-15 — see <strong>SHOULD-tier polish</strong> in Completed below for the per-feature checklist.</li>
-        </ul>
-      </div>
-
-      <div class="subgroup">
-        <h3>⚪ NICE-TO-HAVE — build after first 1–2 paying customers, informed by usage</h3>
-        <ul class="checks">
-          <li class="todo"><span class="box"></span><div><strong>Lead-source dedup + attribution dashboard</strong><small>Leads contact 3-5 brokerages in parallel. Detect duplicate phones across sources. Show owner-broker which source converts at what rate. <strong>1 day.</strong></small></div></li>
-          <li class="todo"><span class="box"></span><div><strong>Post-viewing follow-up flow</strong><small>Distinct from silent-lead follow-up. "How did the viewing go? Want to offer / see similar / close file?" 24h after viewing. <strong>0.5 days.</strong></small></div></li>
-          <li class="todo"><span class="box"></span><div><strong>Per-agent performance dashboard</strong><small>Sales-director view: per-agent leads → qualified → viewings → closures. <strong>1–2 days.</strong></small></div></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================ -->
-  <section class="section green open">
-    <div class="section-head" onclick="this.parentElement.classList.toggle('open')">
-      <div class="section-title">
-        <span>✅ Completed</span>
-        <span class="badge">65+</span>
-      </div>
-      <span class="chev">▶</span>
-    </div>
-    <div class="section-body">
-
-      <div class="subgroup">
-        <h3>Auth &amp; deployment</h3>
-        <ul class="checks">
-          <li class="done"><span class="box"></span><div><strong>Supabase Auth</strong><small>email + password, HttpOnly cookie sessions</small></div></li>
-          <li class="done"><span class="box"></span><div><strong><code>brokerage_members</code> table</strong><small>maps auth.users.id → brokerage_id + role (admin / agent / observer)</small></div></li>
-          <li class="done"><span class="box"></span><div><strong><code>agents.user_id</code> FK</strong><small>nullable; links existing agents to login accounts</small></div></li>
-          <li class="done"><span class="box"></span><div><strong>Cookie-based sessions</strong><small>dashboardAuth middleware gates /dashboard/*</small></div></li>
-          <li class="done"><span class="box"></span><div><strong>Login page at /login</strong><small>server-rendered email + password form</small></div></li>
-          <li class="done"><span class="box"></span><div><strong>Members admin (/dashboard/members)</strong><small>admin-only invite + role management</small></div></li>
-          <li class="done"><span class="box"></span><div><strong>Per-agent home view (/dashboard/me)</strong><small>scoped view for the logged-in agent</small></div></li>
-          <li class="done"><span class="box"></span><div><strong><code>requireRole()</code> middleware</strong><small>per-route role gates; used in 23+ call sites across the api</small></div></li>
-          <li class="done"><span class="box"></span><div><strong>Railway deployment</strong><small>live at autometa-whatsappos.up.railway.app · GitHub auto-deploy on push to main</small></div></li>
-        </ul>
-      </div>
-
-      <div class="subgroup">
-        <h3>SHOULD-tier polish <small style="font-weight: 400; opacity: 0.8;">(broker churn risk reducers)</small></h3>
-        <ul class="checks">
-          <li class="done"><span class="box"></span><div><strong>Per-listing RERA Trakheesi permit</strong><small><code>listings.trakheesi_permit</code> column + edit form field + CSV import column + system prompt rule (3 langs) to include the permit number when describing a specific listing. Graceful degradation when permit is null.</small></div></li>
-          <li class="done"><span class="box"></span><div><strong>Viewing reconfirmation crons (24h + 2h)</strong><small><code>viewings.reminder_24h_sent_at</code> + <code>_2h_sent_at</code> + <code>leads.no_show_count</code> columns; new viewing-reconfirmation.ts cron firing every 5 min; 2 new Twilio Content templates; 2 partial indexes for cheap SELECT; idempotent (timestamp set after successful send).</small></div></li>
-          <li class="done"><span class="box"></span><div><strong>Investor vs end-user qualification branch</strong><small><code>leads.intent</code> column (invest / live_in / flip / unspecified); new <code>ask_intent</code> 3-button picker (buy-ready flow only); <code>mark_qualified</code> extended to optionally accept intent; system prompts (3 langs) extended with branching guidance per intent (investors: yield %, payback years; end-users: commute, schools, lifestyle; flippers: launch resale, distressed sales).</small></div></li>
-          <li class="done"><span class="box"></span><div><strong>Mortgage advisor handoff</strong><small>3 nullable <code>brokerages.mortgage_partner_*</code> columns; new <code>escalate_to_mortgage_advisor</code> tool with no_mortgage_partner fallback; <code>audit_log.event_type</code> widened with <code>mortgage_handoff</code>; settings UI section; system prompts (3 langs) instructed to prefer this tool over generic escalate when financing='mortgage' or 'both'.</small></div></li>
-        </ul>
-      </div>
-
-      <div class="subgroup">
-        <h3>EOI capture <small style="font-weight: 400; opacity: 0.8;">(off-plan flow extension)</small></h3>
-        <ul class="checks">
-          <li class="done"><span class="box"></span><div><strong><code>expressions_of_interest</code> table</strong><small>migration 0007, full schema (status enum, lifecycle timestamps, captured fields, agent-collected booleans), 3 indexes for admin list / lead detail / project reporting</small></div></li>
-          <li class="done"><span class="box"></span><div><strong>2 new bot tools</strong><small><code>ask_eoi_interest</code> (3-button quick-reply picker via <code>eoi_interest_picker</code> Twilio Content template) + <code>capture_eoi</code> (DB-write; pre-fills full_name + phone + budget_max from leads; verifies project belongs to brokerage)</small></div></li>
-          <li class="done"><span class="box"></span><div><strong>System prompt extension</strong><small>off-plan flow Steps 7, 7a, 7b, 7c in EN + AR + HI. Defines the 3-branch outcome (eoi_yes → 4 questions → capture → escalate / eoi_more → re-prompt / eoi_no → escalate without EOI)</small></div></li>
-          <li class="done"><span class="box"></span><div><strong><code>off_plan_eoi</code> escalation reason</strong><small>added to escalate_to_human enum</small></div></li>
-          <li class="done"><span class="box"></span><div><strong>Admin EOI dashboard</strong><small><code>/dashboard/&lt;slug&gt;/eois</code> with status filter tabs (badge counts), inline edit popover (status + emirates_id_collected + passport_collected + notes), <code>submitted_at</code> set on first flip to status='submitted'</small></div></li>
-          <li class="done"><span class="box"></span><div><strong>CSV export</strong><small>includes brokerage's RERA permit + all fields, ready to hand to developer's launch team. Status filter applies to export.</small></div></li>
-          <li class="done"><span class="box"></span><div><strong>Sidebar "EOIs" link</strong><small>added to admin nav under Off-plan</small></div></li>
-          <li class="done"><span class="box"></span><div><strong>9 unit tests</strong><small>capture_eoi input validation gates + DB integration with mocked db; all green</small></div></li>
-          <li class="done"><span class="box"></span><div><strong>ARCHITECTURE.md § EOI capture</strong><small>flow diagram + schema + hard punts + tools + dashboard + files</small></div></li>
-        </ul>
-      </div>
-
-      <div class="subgroup">
-        <h3>Multi-language <small style="font-weight: 400; opacity: 0.8;">(EN · AR · HI)</small></h3>
-        <ul class="checks">
-          <li class="done"><span class="box"></span><div><strong><code>system-ar.md</code></strong><small>Modern Standard Arabic system prompt, structurally identical to EN (240 lines, all sections, all tools, all <code>{{variables}}</code> preserved). Auto-translated by Claude; HTML header notes native Dubai validator review required before pilot 1 production.</small></div></li>
-          <li class="done"><span class="box"></span><div><strong><code>system-hi.md</code></strong><small>Clean Hindi (Devanagari) system prompt, same structure. Same translation status caveat in header.</small></div></li>
-          <li class="done"><span class="box"></span><div><strong><code>SYSTEM_PROMPTS</code> registry</strong><small>in <code>packages/prompts/src/index.ts</code> now imports the 3 files properly (no more EN fallback for AR/HI)</small></div></li>
-          <li class="done"><span class="box"></span><div><strong>13 message templates × 3 languages = 39 rows</strong><small>seeded by <code>tools/seed-demo.ts</code> for the demo brokerage (welcome_consent_gate, opt_out_ack, viewing_proposed/confirmed/cancelled, listing_status_changed, ai_outage_fallback, after_hours_stamp, followup_24h/48h, etc.)</small></div></li>
-          <li class="done"><span class="box"></span><div><strong>ARCHITECTURE.md § Multi-language</strong><small>routing flow + translation status + hard rules (tool names always EN; placeholders preserved; numbers Latin) + native-validator checklist</small></div></li>
-        </ul>
-      </div>
-
-      <div class="subgroup">
-        <h3>Listing CSV import <small style="font-weight: 400; opacity: 0.8;">(broker onboarding unblocker)</small></h3>
-        <ul class="checks">
-          <li class="done"><span class="box"></span><div><strong>Pure-TS RFC 4180 CSV parser</strong><small>handles quoted fields, escaped quotes, BOM, CRLF/LF — no external dep</small></div></li>
-          <li class="done"><span class="box"></span><div><strong>Validation + agent resolution + dedup</strong><small>required-field checks, agent_email/phone → agent_id mapping, skip-with-warning on existing matches (idempotent re-uploads)</small></div></li>
-          <li class="done"><span class="box"></span><div><strong>3 routes in dashboard</strong><small><code>GET /listings/import</code> (form) · <code>POST /listings/import</code> (parse + dry-run + optional commit) · <code>GET /listings/import-template.csv</code> (sample download)</small></div></li>
-          <li class="done"><span class="box"></span><div><strong>"Import CSV" button</strong><small>added to listings page header alongside "+ Add listing"</small></div></li>
-          <li class="done"><span class="box"></span><div><strong>Sample CSV template</strong><small>all headers documented + 5 example rows; downloadable from the import form</small></div></li>
-          <li class="done"><span class="box"></span><div><strong>Dry-run preview</strong><small>shows valid rows · warnings · errors with CSV line numbers before commit</small></div></li>
-          <li class="done"><span class="box"></span><div><strong>17 unit tests</strong><small>parser + record mapping; all green</small></div></li>
-          <li class="done"><span class="box"></span><div><strong>ARCHITECTURE.md § Listing CSV import</strong><small>flow + CSV format spec + constraints + files</small></div></li>
-        </ul>
-      </div>
-
-      <div class="subgroup">
-        <h3>Client onboarding playbook</h3>
-        <ul class="checks">
-          <li class="done"><span class="box"></span><div><strong><code>CLIENT_ONBOARDING.md</code></strong><small>Step-by-step deploy-a-new-client playbook. 4 phases: Phase 0 (broker-side intake checklist covering brokerage identity, operations, agents, inventory, lead sourcing, off-plan, calendar, mortgage advisor, compliance), Phase 1 (Autometa-side provisioning — Railway clone, Supabase project, Twilio number/templates, Postmark, calendar OAuth, brokerage row + agents + listings CSV import, portal email-bridge wiring, end-to-end test on real phone, hand-off), Phase 2 (pilot 1 watch), troubleshooting matrix for 8 common symptoms. Per locked decision #7, each client = one fresh deploy through ~5 clients then re-evaluate.</small></div></li>
-        </ul>
-      </div>
-
-      <div class="subgroup">
-        <h3>Slack → WhatsApp transition <small style="font-weight: 400; opacity: 0.8;">(locked design decision #8)</small></h3>
-        <ul class="checks">
-          <li class="done"><span class="box"></span><div><strong><code>brokerages.notification_channel</code> enum</strong><small>slack | whatsapp | both | none. Migration sets existing brokerages to 'slack' for back-compat; new brokerages default to 'whatsapp'.</small></div></li>
-          <li class="done"><span class="box"></span><div><strong><code>notifications.ts</code> abstraction</strong><small>5 functions (notifyAgentViewingRequest · notifyLeadEscalation · notifyPiiDeletionRequest · notifyOperationalAlert · notifyAgentViewingCancelled) routing per brokerage's channel</small></div></li>
-          <li class="done"><span class="box"></span><div><strong>All 11 Slack call sites refactored</strong><small>through the abstraction (tool-handlers.ts, pre-checks.ts, run.ts, viewing-timeout.ts, cost-alert.ts, daily-report.ts)</small></div></li>
-          <li class="done"><span class="box"></span><div><strong>4 Twilio Content templates defined</strong><small>agent_viewing_confirm · lead_escalation_alert · pii_deletion_approval · broker_admin_alert. <em>Runtime activation pending Sai running setup script + Meta approval (~24-48h per template) + writing returned SIDs into Railway env.</em></small></div></li>
-          <li class="done"><span class="box"></span><div><strong>Agent-side inbound routing</strong><small>twilio-inbound.ts detects agent vs lead via phone match → routes to agent-actions.ts instead of lead agent loop. Mirrors slack-action.ts DB writes.</small></div></li>
-          <li class="done"><span class="box"></span><div><strong>Button-tap correlation</strong><small>viewing_confirmations.provider_message_id stores Twilio SID at send time; agent's OriginalRepliedMessageSid resolves to the right viewing</small></div></li>
-          <li class="done"><span class="box"></span><div><strong>REASSIGN free-text fallback</strong><small>3-button Meta cap workaround — agent texts "REASSIGN" to reassign their only pending viewing</small></div></li>
-          <li class="done"><span class="box"></span><div><strong><code>sendOperatorTemplate</code> helper</strong><small>direct Twilio calls for operator notifications (no two-phase H4 pattern; operators aren't leads)</small></div></li>
-          <li class="done"><span class="box"></span><div><strong>Settings UI</strong><small>notification_channel dropdown at /dashboard/&lt;slug&gt;/settings. Slack &amp; Both options removed 2026-05-20 per decision #8; legacy rows show a deprecation banner.</small></div></li>
-          <li class="done"><span class="box"></span><div><strong>30 unit tests</strong><small>notifications routing 14 + agent-actions 16; all green</small></div></li>
-          <li class="done"><span class="box"></span><div><strong>ARCHITECTURE.md § Notification routing</strong><small>full migration plan + correlation mechanism docs</small></div></li>
-        </ul>
-      </div>
-
-      <div class="subgroup">
-        <h3>Off-plan flow <small style="font-weight: 400; opacity: 0.8;">(broker-requested priority)</small></h3>
-        <ul class="checks">
-          <li class="done"><span class="box"></span><div><strong><code>off_plan_projects</code> table</strong><small>project name, developer, area, starting price, bedrooms, expected completion, payment plan, brochure URL+filename, status enum</small></div></li>
-          <li class="done"><span class="box"></span><div><strong>Supabase Storage bucket for brochures</strong><small>public read, 16MB cap, PDFs only</small></div></li>
-          <li class="done"><span class="box"></span><div><strong>Bot tools wired</strong><small>ask_transaction_type · ask_budget_range · get_matching_off_plan · send_brochures (up to 3 in one call)</small></div></li>
-          <li class="done"><span class="box"></span><div><strong>System prompt — 7-step off-plan flow</strong><small>with explicit "don't ask bedrooms / timeline / financing" guardrails</small></div></li>
-          <li class="done"><span class="box"></span><div><strong>Admin dashboard CRUD at /dashboard/&lt;slug&gt;/off-plan</strong><small>list with filter tabs · search · create · edit · delete · brochure PDF upload (all admin-gated)</small></div></li>
-          <li class="done"><span class="box"></span><div><strong>WhatsApp media send</strong><small>wired through sendWhatsAppTwoPhase; lead receives brochures as PDF attachments</small></div></li>
-          <li class="done"><span class="box"></span><div><strong>/chat UI renders outbound brochure PDFs inline</strong></div></li>
-          <li class="done"><span class="box"></span><div><strong>Auto-escalates after sending</strong><small>bot calls escalate_to_human with reason='off_plan_inquiry'</small></div></li>
-          <li class="done"><span class="box"></span><div><strong>Seed data — 7 realistic Dubai off-plan projects</strong><small>MAG 22 · Binghatti Hills · Sobha One · Creek Waters · Beach Mansion · Damac Bay 2 · Como Residences — across budget tiers from AED 750K to 25M</small></div></li>
-        </ul>
-      </div>
-
-      <div class="subgroup">
-        <h3>Admin &amp; ops</h3>
-        <ul class="checks">
-          <li class="done"><span class="box"></span><div><strong>Activity log admin page</strong><small>at /dashboard/&lt;slug&gt;/activity (admin-only). Filter tabs for 12 event types: PII deletion lifecycle, AI pause/resume, cap hits, member changes, setting edits. Most-recent 200 audit entries with actor, target, expandable metadata.</small></div></li>
-          <li class="done"><span class="box"></span><div><strong>Project Explainer page</strong><small>at <a href="/status/project-explainer">/status/project-explainer</a>. Visual SVG diagram with hover tooltips on every element + 8-stage walkthrough with a Non-technical/Technical toggle. Linked from a CTA button on this page. Shipped 2026-05-20.</small></div></li>
-        </ul>
-      </div>
-
-      <div class="subgroup">
-        <h3>Build stages</h3>
-        <ul class="checks">
-          <li class="done"><span class="box"></span><div><strong>Stage 1 — bootstrap</strong><small>monorepo, Hono, Bun, Drizzle, BullMQ skeleton</small></div></li>
-          <li class="done"><span class="box"></span><div><strong>Stage 2 — schema + seed</strong><small>19 tables, base agents + listings</small></div></li>
-          <li class="done"><span class="box"></span><div><strong>Stage 3 — agent loop happy path</strong></div></li>
-          <li class="done"><span class="box"></span><div><strong>Stage 4 — Twilio inbound webhook + worker wiring</strong></div></li>
-          <li class="done"><span class="box"></span><div><strong>Stage 5 — tools, pre-checks, post-checks, escalation</strong></div></li>
-          <li class="done"><span class="box"></span><div><strong>Stage A — test hardening</strong></div></li>
-          <li class="done"><span class="box"></span><div><strong>Stage B — real-WhatsApp testing on phone</strong></div></li>
-        </ul>
-      </div>
-
-      <div class="subgroup">
-        <h3>Features shipped</h3>
-        <ul class="checks">
-          <li class="done"><span class="box"></span><div><strong>Operator dashboard</strong><small>sidebar, brand palette, edit forms, settings, dev mode, "Analyse conversation", search, filters, AI-pause toggle</small></div></li>
-          <li class="done"><span class="box"></span><div><strong>Google Calendar OAuth</strong><small>real freebusy lookup, Friday-aware slot proposals</small></div></li>
-          <li class="done"><span class="box"></span><div><strong>PWA installable</strong><small>iOS + Android, service worker + install button</small></div></li>
-          <li class="done"><span class="box"></span><div><strong>Multi-language ready</strong><small>EN live; AR/HI awaiting translation copy</small></div></li>
-          <li class="done"><span class="box"></span><div><strong>Consent gate</strong><small>option 1/2 paths, substantive-bypass + disclosure, STOP terminal</small></div></li>
-          <li class="done"><span class="box"></span><div><strong>Lead qualification</strong><small>mark_qualified tool with budget + timeline gates</small></div></li>
-          <li class="done"><span class="box"></span><div><strong>Viewing booking flow</strong><small>propose_viewing_slots → request_viewing → Slack DM → lead notification</small></div></li>
-          <li class="done"><span class="box"></span><div><strong>Escalation paths</strong><small>HUMAN keyword, negotiation, prompt-injection, post-check, all with Slack alerts</small></div></li>
-          <li class="done"><span class="box"></span><div><strong>Voice notes</strong><small>Whisper transcription</small></div></li>
-          <li class="done"><span class="box"></span><div><strong>Image inputs</strong><small>Sonnet vision</small></div></li>
-          <li class="done"><span class="box"></span><div><strong>Multi-message debouncing</strong><small>4-second window</small></div></li>
-          <li class="done"><span class="box"></span><div><strong>Anti-hallucination guards</strong><small>regex post-check layer 1 blocking ungrounded prices/sqft/buildings</small></div></li>
-          <li class="done"><span class="box"></span><div><strong>AI outage handling</strong><small>static template fallback + broker alert + auto-recovery cron</small></div></li>
-          <li class="done"><span class="box"></span><div><strong>Full pause</strong><small>when AI paused, lead-facing crons also pause</small></div></li>
-          <li class="done"><span class="box"></span><div><strong>8 background workers</strong><small>pending-recovery, viewing-timeout, listing-status, follow-up, ai-health, daily-report, cost-alert, inbound</small></div></li>
-          <li class="done"><span class="box"></span><div><strong>Right-to-erasure flow</strong><small>delete_lead_pii RPC + admin Slack approval queue</small></div></li>
-          <li class="done"><span class="box"></span><div><strong>Audit log</strong><small>PII deletion, ai_paused flips, cap hits</small></div></li>
-        </ul>
-      </div>
-
-      <div class="subgroup">
-        <h3>Eng-review HIGH fixes (all live in code)</h3>
-        <ul class="checks">
-          <li class="done"><span class="box"></span><div><strong>H1 — Daily Anthropic spend cap</strong><small>check before every Anthropic call</small></div></li>
-          <li class="done"><span class="box"></span><div><strong>H2 — Per-conversation hourly cost cap</strong></div></li>
-          <li class="done"><span class="box"></span><div><strong>H3 — request_viewing skips inactive agents</strong></div></li>
-          <li class="done"><span class="box"></span><div><strong>H4 — Two-phase outbound send</strong><small>sendWhatsAppTwoPhase + recovery cron</small></div></li>
-          <li class="done"><span class="box"></span><div><strong>H5 — Anonymized message handling</strong><small>placeholder body for deleted PII in agent context</small></div></li>
-        </ul>
-      </div>
-
-      <div class="subgroup">
-        <h3>Security audit pass (2026-05-16)</h3>
-        <ul class="checks">
-          <li class="done"><span class="box"></span><div><strong>OAuth refresh token encrypted at rest</strong><small>AES-256-GCM via packages/shared/src/crypto.ts; OAUTH_ENCRYPTION_KEY env; migration script tools/encrypt-oauth-tokens.ts</small></div></li>
-          <li class="done"><span class="box"></span><div><strong>/chat routes production-closed</strong><small>404 middleware gates on CHAT_DEV_MODE === "1" at boot — closes unauth impersonation vector</small></div></li>
-          <li class="done"><span class="box"></span><div><strong>H1+H2 caps now cover Whisper + Sonnet vision</strong><small>normalizeInbound checks both caps before each paid call and writes cost_tracking after — stops the "20-photo drain" leak</small></div></li>
-          <li class="done"><span class="box"></span><div><strong>Cross-brokerage tenancy guard</strong><small>tenancyGuard() middleware in auth-middleware.ts — 303-redirects if URL slug doesn't match user.brokerageSlug; closes BOLA before multi-tenant onboarding</small></div></li>
-          <li class="done"><span class="box"></span><div><strong>GitHub Actions pinned to SHAs + Dependabot</strong><small>both actions/checkout and oven-sh/setup-bun now SHA-pinned in ci.yml; new .github/dependabot.yml opens weekly bump PRs</small></div></li>
-        </ul>
-      </div>
-
-      <div class="subgroup">
-        <h3>Performance wins</h3>
-        <ul class="checks">
-          <li class="done"><span class="box"></span><div><strong>Debounce 8s → 4s</strong></div></li>
-          <li class="done"><span class="box"></span><div><strong>max_tokens 1024 → 512</strong></div></li>
-          <li class="done"><span class="box"></span><div><strong>Parallel tool dispatch</strong></div></li>
-          <li class="done"><span class="box"></span><div><strong>Anthropic prompt caching</strong><small>cache_control: ephemeral</small></div></li>
-          <li class="done"><span class="box"></span><div><strong>~6–8s faster per turn</strong><small>combined effect of the above</small></div></li>
-        </ul>
-      </div>
-
-      <div class="subgroup">
-        <h3>Data</h3>
-        <ul class="checks">
-          <li class="done"><span class="box"></span><div><strong>10 agents seeded</strong></div></li>
-          <li class="done"><span class="box"></span><div><strong>23 listings across 14 Dubai areas</strong></div></li>
-          <li class="done"><span class="box"></span><div><strong>19 tables in schema</strong><small>Drizzle + Supabase Postgres · includes <code>brokerage_members</code>, <code>audit_log</code>, <code>off_plan_projects</code></small></div></li>
-          <li class="done"><span class="box"></span><div><strong>7 RPC functions live</strong></div></li>
-          <li class="done"><span class="box"></span><div><strong>21 agent tools live</strong><small>11 action tools + 10 picker / interactive tools</small></div></li>
-        </ul>
-      </div>
-
+      <div class="pillar future">P6–P8<small>Arabic · RTL · hardening</small></div>
     </div>
   </section>
 
@@ -696,68 +431,45 @@
   <section class="section amber open">
     <div class="section-head" onclick="this.parentElement.classList.toggle('open')">
       <div class="section-title">
-        <span>🟡 Founder action queue — Sai owns</span>
-        <span class="badge">12</span>
+        <span>🟡 Phase 0 — Baseline, instrumentation, harness skeleton</span>
+        <span class="badge">6</span>
       </div>
       <span class="chev">▶</span>
     </div>
     <div class="section-body">
       <p style="margin: 0 0 14px; color: var(--ink-soft); font-size: 13.5px;">
-        Everything below flips today's shipped code from "merged + deployed" to "actually flowing real broker traffic." None of it is engineering work — it's accounts, approvals, env vars, and partner intros. Grouped by what it unlocks.
+        Make the system measurable before changing it. Every later claim becomes a number with a commit attached.
       </p>
-
-      <div class="subgroup">
-        <h3>Unlocks Slack → WhatsApp + EOI + intent + viewing reminders <small style="font-weight: 400; opacity: 0.8;">(9 Twilio templates)</small></h3>
-        <ul class="checks">
-          <li class="todo"><span class="box"></span><div><strong>Run <code>bun run tools/setup-twilio-content.ts</code></strong><small>Creates 9 new Twilio Content templates (4 operator + EOI + intent + 2 viewing reminders + Trakheesi context) and submits them to Meta. ~5 min.</small></div></li>
-          <li class="todo"><span class="box"></span><div><strong>Wait for Meta approval</strong><small>24–48h per template, parallel queue. No action while waiting.</small></div></li>
-          <li class="todo"><span class="box"></span><div><strong>Write 9 returned SIDs into Railway env vars</strong><small><code>TWILIO_CONTENT_SID_AGENT_VIEWING_CONFIRM</code> · <code>LEAD_ESCALATION_ALERT</code> · <code>PII_DELETION_APPROVAL</code> · <code>BROKER_ADMIN_ALERT</code> · <code>EOI_INTEREST</code> · <code>INTENT_PICKER</code> · <code>VIEWING_REMINDER_24H</code> · <code>VIEWING_REMINDER_2H</code>. ~5 min.</small></div></li>
-          <li class="todo"><span class="box"></span><div><strong>Flip <code>notification_channel='whatsapp'</code></strong><small>on dubai-sky-realty in /dashboard/&lt;slug&gt;/settings, then test the viewing-confirm flow on your phone end-to-end. ~10 min.</small></div></li>
-        </ul>
-      </div>
-
-      <div class="subgroup">
-        <h3>Unlocks portal email-bridge <small style="font-weight: 400; opacity: 0.8;">(last MUST gap is blocked on this)</small></h3>
-        <ul class="checks">
-          <li class="todo"><span class="box"></span><div><strong>Sign up Postmark account</strong><small>postmarkapp.com → create Server "WhatsApp OS Inbound" → generate <code>POSTMARK_INBOUND_WEBHOOK_USER</code> + <code>POSTMARK_INBOUND_WEBHOOK_PASS</code> → write into Railway env. ~10 min.</small></div></li>
-          <li class="todo"><span class="box"></span><div><strong>DNS MX record on <code>in.autometa-ai.com</code></strong><small>→ <code>inbound.postmarkapp.com</code> priority 10. In Cloudflare / your DNS host. ~5 min.</small></div></li>
-          <li class="todo"><span class="box"></span><div><strong>3 sample emails per portal</strong><small>Ask any Dubai broker to forward 3 Bayut + 3 PF + 3 Dubizzle lead emails. Paste raw email source into a doc. Unblocks the per-portal parser build. ~15 min.</small></div></li>
-        </ul>
-      </div>
-
-      <div class="subgroup">
-        <h3>Multilingual + revenue stream</h3>
-        <ul class="checks">
-          <li class="todo"><span class="box"></span><div><strong>AR + HI native validator review</strong><small>System prompts + 39 templates auto-translated by Claude (✅ shipped); requires Dubai-Arabic + Dubai-Hindi-speaking natives to refine the language-specific "banned phrases" lists + tone register. Async — find a validator at any time before first AR/HI broker goes live.</small></div></li>
-          <li class="todo"><span class="box"></span><div><strong>Configure mortgage partner per brokerage</strong><small>Fill <code>mortgage_partner_name</code> + <code>mortgage_partner_phone</code> in /dashboard/&lt;slug&gt;/settings. Without this, the bot's <code>escalate_to_mortgage_advisor</code> tool returns <code>no_mortgage_partner</code> and falls back to a regular escalation, losing the referral fee. ~5 min per brokerage.</small></div></li>
-        </ul>
-      </div>
-
-      <div class="subgroup">
-        <h3>Smaller pre-production cleanup</h3>
-        <ul class="checks">
-          <li class="todo"><span class="box"></span><div><strong>Real template copy</strong><small>13 placeholder strings in <code>message_templates</code> still say <code>[PLACEHOLDER ...]</code>. Sai writes real wording → SQL UPDATE per row.</small></div></li>
-          <li class="todo"><span class="box"></span><div><strong>Upstash Redis eviction</strong><small>Switch from <code>optimistic-volatile</code> to <code>noeviction</code>. Toggle in Upstash console. ~30s.</small></div></li>
-          <li class="todo"><span class="box"></span><div><strong>Twilio production WhatsApp access</strong><small>Application form on Twilio Console. Sandbox 50/day cap is the current bottleneck. Takes 3-5 days for Twilio review.</small></div></li>
-          <li class="todo"><span class="box"></span><div><strong>Synthetic broker conversation row</strong><small>daily-report WhatsApp summary to <code>broker_phone</code> fails because there's no synthetic broker conversation. Auto-create on first send; small code follow-up.</small></div></li>
-        </ul>
-      </div>
+      <ul class="checks">
+        <li class="done"><span class="box"></span><div><strong>Tag <code>baseline-v1</code></strong><small>immutable "before" reference for every eval delta</small></div></li>
+        <li class="done"><span class="box"></span><div><strong>Rebrand to Thretrix; remove pilot sales docs; proprietary LICENSE</strong><small>code, config, tests, status pages</small></div></li>
+        <li class="todo"><span class="box"></span><div><strong>Write <code>messages.language_detected</code> on every inbound</strong><small>column exists, never populated — no per-language metric is computable until this lands</small></div></li>
+        <li class="todo"><span class="box"></span><div><strong>Record cache-read / cache-write tokens and classifier spend</strong><small>cost caps currently run on under-counted numbers</small></div></li>
+        <li class="todo"><span class="box"></span><div><strong>Per-stage latency spans</strong><small>normalize · classifiers · agent loop · post-check · send</small></div></li>
+        <li class="todo"><span class="box"></span><div><strong>Eval harness skeleton</strong><small>stubbed Twilio, injectable clock, seeded-DB restore, cassette record/replay; <code>eval_*</code> tables; one replayed conversation per language producing an <code>eval_runs</code> row</small></div></li>
+      </ul>
     </div>
   </section>
 
   <!-- ============================================================ -->
-  <section class="section grey">
+  <section class="section red open">
     <div class="section-head" onclick="this.parentElement.classList.toggle('open')">
       <div class="section-title">
-        <span>⚪ DEFERRED — Multi-tenant + RLS</span>
-        <span class="badge">1</span>
+        <span>🔴 Phase 1 — Multilingual correctness (fail-open fixes)</span>
+        <span class="badge">5</span>
       </div>
       <span class="chev">▶</span>
     </div>
     <div class="section-body">
-      <p style="margin: 0 0 14px; color: var(--ink-soft); font-size: 13.5px;">Per <strong>locked design decision #7</strong> (revised 2026-05-15): each client gets their own Railway deploy + their own Supabase project + their own Twilio account through ~5 paying clients, then re-evaluate. Multi-tenancy + Postgres RLS are explicitly deferred until the product is profitable AND ≥5 paying clients can amortize the multi-tenant build cost.</p>
+      <p style="margin: 0 0 14px; color: var(--ink-soft); font-size: 13.5px;">
+        Make Arabic and Hindi as <em>safe</em> as English. Compliance and safety; cheap; prerequisite for measuring anything per language.
+      </p>
       <ul class="checks">
-        <li class="todo"><span class="box"></span><div><strong>Postgres RLS turned ON</strong><small><em>Not blocking.</em> Cross-client isolation is at the Supabase-project boundary, not the row boundary. Each client = own DB = own deploy. Revisit when client #5 is paying and Sai has decided multi-tenancy is worth the migration cost.</small></div></li>
+        <li class="todo"><span class="box"></span><div><strong>Script-aware STOP / HUMAN regexes</strong><small>JS <code>\b</code> never matches Arabic or Devanagari — every non-Latin keyword is dead code; an Arabic lead texting "stop" is not opted out. Partition per script, fix mistranslated vocabulary, one test per keyword per language.</small></div></li>
+        <li class="todo"><span class="box"></span><div><strong>Multi-script numeric guard</strong><small>price check requires literal <code>AED</code> + ASCII digits; cannot fire on <code>2,700,000 درهم</code> or Arabic-Indic digits. Interim fix until Phase 3 replaces it.</small></div></li>
+        <li class="todo"><span class="box"></span><div><strong><code>max_tokens</code> is an error, not a finished reply</strong><small>Arabic truncates first and is sent as complete today</small></div></li>
+        <li class="todo"><span class="box"></span><div><strong>Language hysteresis</strong><small>a lead's language is never flipped by one short reply; detect and store per message</small></div></li>
+        <li class="todo"><span class="box"></span><div><strong>Delete the Haiku language classifier</strong><small>Unicode script ranges decide deterministically; one fewer round trip per message</small></div></li>
       </ul>
     </div>
   </section>
@@ -766,20 +478,55 @@
   <section class="section blue">
     <div class="section-head" onclick="this.parentElement.classList.toggle('open')">
       <div class="section-title">
-        <span>⚪ Pilot 2 roadmap — after first paying customer</span>
-        <span class="badge">5</span>
+        <span>🔵 Phase 2 — Eval suite + CI gate</span>
+        <span class="badge">4</span>
       </div>
       <span class="chev">▶</span>
     </div>
     <div class="section-body">
       <ul class="checks">
-        <li class="todo"><span class="box"></span><div><strong>Mobile app (Expo wrapper)</strong><small>webview of /dashboard/me + native push notifications. ~1–2 weeks after auth lands.</small></div></li>
-        <li class="todo"><span class="box"></span><div><strong>Template copy refresh</strong><small>iterate based on pilot 1 lead behavior</small></div></li>
-        <li class="done"><span class="box"></span><div><strong>Column-level encryption — google_oauth_refresh_token</strong><small>AES-256-GCM via OAUTH_ENCRYPTION_KEY; shipped 2026-05-16 in security audit pass</small></div></li>
-        <li class="todo"><span class="box"></span><div><strong>Anti-hallucination layer 2</strong><small>Haiku-based grounding check (currently deferred)</small></div></li>
-        <li class="todo"><span class="box"></span><div><strong>Conversation context summary</strong><small>every 10 messages, Haiku summarizes early history so agent keeps memory of 50+ message conversations</small></div></li>
-        <li class="todo"><span class="box"></span><div><strong>Listing embedding refresh trigger</strong><small>Postgres trigger on listings.updated_at → recompute embedding</small></div></li>
+        <li class="todo"><span class="box"></span><div><strong>~300 labelled cases across 12 suites</strong><small>EN / AR / HI-mixed: qualification, search, viewing, off-plan/EOI, ambiguity, hallucination probes, prompt injection, tool selection, escalation, compliance, code-switching, long conversations</small></div></li>
+        <li class="todo"><span class="box"></span><div><strong>Golden set from real test transcripts</strong><small>~150 hand-labelled turns</small></div></li>
+        <li class="todo"><span class="box"></span><div><strong>60-case smoke set in CI (cassette replay); full suite nightly (live)</strong></div></li>
+        <li class="todo"><span class="box"></span><div><strong>Compliance suite is a hard gate</strong><small>opt-out honoured within one turn, 100%, every language — blocks merge</small></div></li>
       </ul>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <section class="section blue">
+    <div class="section-head" onclick="this.parentElement.classList.toggle('open')">
+      <div class="section-title">
+        <span>🔵 Phases 3–5 — Grounding · Retrieval · Context &amp; cost</span>
+        <span class="badge">9</span>
+      </div>
+      <span class="chev">▶</span>
+    </div>
+    <div class="section-body">
+      <div class="subgroup">
+        <h3>Phase 3 — Grounding &amp; validation</h3>
+        <ul class="checks">
+          <li class="todo"><span class="box"></span><div><strong>Structured numeric references</strong><small>model emits <code>{{listing:id:price}}</code>; renderer substitutes canonical DB values. A wrong price becomes structurally impossible in every language.</small></div></li>
+          <li class="todo"><span class="box"></span><div><strong>Haiku entailment check on qualitative claims</strong><small>post-check layer 2 — declared in the pilot, never built</small></div></li>
+          <li class="todo"><span class="box"></span><div><strong>Bidi isolation + locale digits in the render stage</strong><small>prices, permit numbers, ISO dates inside Arabic text</small></div></li>
+        </ul>
+      </div>
+      <div class="subgroup">
+        <h3>Phase 4 — Retrieval</h3>
+        <ul class="checks">
+          <li class="todo"><span class="box"></span><div><strong>Canonical area vocabulary with bilingual aliases</strong><small>"Marina" ≠ "Dubai Marina" today; no Arabic place name matches anything</small></div></li>
+          <li class="todo"><span class="box"></span><div><strong>Real hybrid search</strong><small>pgvector cosine + pg_trgm, RRF-fused, reranked. The pilot's "semantic search" is an ILIKE; the vector column is never queried.</small></div></li>
+          <li class="todo"><span class="box"></span><div><strong>Embedding refresh on listing update</strong></div></li>
+        </ul>
+      </div>
+      <div class="subgroup">
+        <h3>Phase 5 — Context, caching, cost</h3>
+        <ul class="checks">
+          <li class="todo"><span class="box"></span><div><strong>Split static/cacheable prompt prefix from dynamic suffix</strong><small>pilot injects a timestamp with seconds into the cached block — 0% cache hits, write premium on every call</small></div></li>
+          <li class="todo"><span class="box"></span><div><strong>Conversation summarisation into <code>context_summary</code></strong><small>field exists, never written; memory ends at 20 messages</small></div></li>
+          <li class="todo"><span class="box"></span><div><strong>Batched classifier + per-call cost caps</strong><small>5 sequential Haiku calls → 1; H1/H2 checked on every loop iteration</small></div></li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -787,41 +534,62 @@
   <section class="section grey">
     <div class="section-head" onclick="this.parentElement.classList.toggle('open')">
       <div class="section-title">
-        <span>⚪ Pilot 3+ — deferred verticals &amp; features</span>
+        <span>⚪ Phases 6–8 — Arabic quality · RTL dashboard · Hardening</span>
+        <span class="badge">7</span>
+      </div>
+      <span class="chev">▶</span>
+    </div>
+    <div class="section-body">
+      <ul class="checks">
+        <li class="todo"><span class="box"></span><div><strong>Native Arabic prompt rewrite with register/dialect policy</strong><small>current prompt is a literal translation of the English one, down to the banned-phrase list</small></div></li>
+        <li class="todo"><span class="box"></span><div><strong>Native-speaker rubric: 50 turns per language, 2 raters</strong></div></li>
+        <li class="todo"><span class="box"></span><div><strong>Replace 13 placeholder templates in all languages</strong></div></li>
+        <li class="todo"><span class="box"></span><div><strong>RTL + i18n dashboard</strong><small>logical CSS, <code>dir</code> by locale, bidi isolates, locale formatting, mirrored icons — requires a style-token layer out of <code>dashboard.ts</code></small></div></li>
+        <li class="todo"><span class="box"></span><div><strong>Operator live-translation view</strong><small>Arabic thread rendered in English for a non-Arabic supervisor, and back</small></div></li>
+        <li class="todo"><span class="box"></span><div><strong>Webhook rate limiting; provider fallback; resumable tool loop</strong></div></li>
+        <li class="todo"><span class="box"></span><div><strong>Load test at 100 inbound/min</strong><small>no duplicate replies, no cap evasion</small></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <section class="section green">
+    <div class="section-head" onclick="this.parentElement.classList.toggle('open')">
+      <div class="section-title">
+        <span>✅ Inherited from the pilot — working, kept as-is</span>
         <span class="badge">12</span>
       </div>
       <span class="chev">▶</span>
     </div>
     <div class="section-body">
-      <p style="margin: 0 0 14px; color: var(--ink-soft); font-size: 13.5px;">Acknowledged, not implemented. Same WhatsApp-OS primitives extend to new verticals once real estate is won.</p>
       <ul class="checks">
-        <li class="todo"><span class="box"></span><div><strong>Bayut URL parsing</strong><small>lead pastes a Bayut listing URL, bot pulls details</small></div></li>
-        <li class="todo"><span class="box"></span><div><strong>Tagalog / Russian / Urdu</strong><small>additional language support</small></div></li>
-        <li class="todo"><span class="box"></span><div><strong>WhatsApp groups</strong><small>currently bot only handles 1:1 chats</small></div></li>
-        <li class="todo"><span class="box"></span><div><strong>Voice calls</strong><small>Vapi / Retell integration</small></div></li>
-        <li class="todo"><span class="box"></span><div><strong>Brokerage vacation slash command</strong><small>pause AI for a date range via Slack</small></div></li>
-        <li class="todo"><span class="box"></span><div><strong>Cal.com integration</strong><small>per-agent calendar booking (currently using Google Calendar OAuth)</small></div></li>
-        <li class="todo"><span class="box"></span><div><strong>Bayut webhook</strong><small>direct lead ingestion (instead of manual forwarding)</small></div></li>
-        <li class="todo"><span class="box"></span><div><strong>PF / dubizzle direct integrations</strong></div></li>
-        <li class="todo"><span class="box"></span><div><strong>CRM read</strong><small>Bitrix24 / Master Key / MyCRM</small></div></li>
-        <li class="todo"><span class="box"></span><div><strong>Stripe / Paymob</strong><small>payment integration</small></div></li>
-        <li class="todo"><span class="box"></span><div><strong>Listing CSV import tooling</strong></div></li>
-        <li class="todo"><span class="box"></span><div><strong>New verticals</strong><small>clinics, schools, car dealerships, F&amp;B, logistics</small></div></li>
+        <li class="done"><span class="box"></span><div><strong>Twilio webhook</strong><small>signature verified, <code>MessageSid</code> idempotency</small></div></li>
+        <li class="done"><span class="box"></span><div><strong>Two-phase outbound send + recovery cron (H4)</strong></div></li>
+        <li class="done"><span class="box"></span><div><strong>21-table schema, 7 RPCs, 12 migrations</strong></div></li>
+        <li class="done"><span class="box"></span><div><strong>Agent loop with 21 tools, parallel dispatch, outage fallback chain</strong></div></li>
+        <li class="done"><span class="box"></span><div><strong>Consent gate + STOP-first compliance (English)</strong></div></li>
+        <li class="done"><span class="box"></span><div><strong>Google Calendar freebusy → real viewing slots, Friday-aware</strong></div></li>
+        <li class="done"><span class="box"></span><div><strong>Off-plan flow + EOI capture with RERA code attribution</strong></div></li>
+        <li class="done"><span class="box"></span><div><strong>Operator dashboard, auth, tenancy guard, PWA</strong></div></li>
+        <li class="done"><span class="box"></span><div><strong>Notification routing abstraction (WhatsApp / Slack)</strong></div></li>
+        <li class="done"><span class="box"></span><div><strong>Daily + per-conversation spend caps (H1/H2)</strong><small>to be made per-call and cache-aware in Phase 5</small></div></li>
+        <li class="done"><span class="box"></span><div><strong>PII erasure with human approval; audit log</strong></div></li>
+        <li class="done"><span class="box"></span><div><strong>117 unit tests, 20 acceptance tests, CI with pinned actions</strong></div></li>
       </ul>
     </div>
   </section>
 
   <div class="legend">
-    <span><span class="dot" style="background: var(--green);"></span> shipped</span>
+    <span><span class="dot" style="background: var(--green);"></span> inherited / done</span>
     <span><span class="dot" style="background: var(--amber);"></span> in flight</span>
-    <span><span class="dot" style="background: var(--red);"></span> blocker</span>
-    <span><span class="dot" style="background: var(--blue);"></span> next horizon</span>
-    <span><span class="dot" style="background: var(--grey);"></span> deferred</span>
+    <span><span class="dot" style="background: var(--red);"></span> safety blocker</span>
+    <span><span class="dot" style="background: var(--blue);"></span> next</span>
+    <span><span class="dot" style="background: var(--grey);"></span> later</span>
   </div>
 
   <footer>
-    <p>Source of truth: <a href="https://github.com/Autometa-AI/whatsappOS/blob/main/STATUS.md">STATUS.md</a> in the repo. This page is generated from the same content and will be archived once the live operator dashboard absorbs project-status visibility.</p>
-    <p>Autometa AI · WhatsApp OS · internal</p>
+    <p>Phase plan and audit: <code>whatsappos/v2-engineering-plan.md</code>. Baseline preserved at tag <code>baseline-v1</code>.</p>
+    <p>Thretrix · whatsappOS V2</p>
   </footer>
 
 </div>

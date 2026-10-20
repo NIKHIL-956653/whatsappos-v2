@@ -14,8 +14,8 @@ export function createPwaRoute(): Hono {
     c.header("Content-Type", "application/manifest+json");
     return c.body(
       JSON.stringify({
-        name: "Autometa AI",
-        short_name: "Autometa",
+        name: "Thretrix whatsappOS",
+        short_name: "Thretrix",
         description: "WhatsApp lead concierge dashboard",
         start_url: "/dashboard/dubai-sky-realty",
         scope: "/",
@@ -65,7 +65,7 @@ export function createPwaRoute(): Hono {
   return route;
 }
 
-const SW_SOURCE = `// Autometa PWA service worker — pass-through, no caching.
+const SW_SOURCE = `// Thretrix PWA service worker — pass-through, no caching.
 // Required by Chrome's install criteria; presence + a fetch handler
 // is enough for the browser's install prompt to fire.
 self.addEventListener("install", (event) => {

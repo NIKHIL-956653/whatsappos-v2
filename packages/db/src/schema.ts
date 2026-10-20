@@ -1,5 +1,5 @@
 /**
- * Drizzle schema for the Autometa AI WhatsApp Lead OS, transcribed from
+ * Drizzle schema for whatsappOS V2 (Thretrix), originally transcribed from
  * product-design.md §3 (lines 731-1092). Engineering review fixes H1-H5
  * are baked in:
  *

@@ -1,0 +1,8 @@
+# Normalise line endings: Biome enforces LF (biome.json), and this repo is
+# edited from both Windows and Linux. Without this, every pull on Windows
+# rewrites files with CRLF and they show as modified elsewhere.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.ico binary
+*.pdf binary

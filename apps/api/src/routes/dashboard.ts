@@ -2030,12 +2030,12 @@ function opPageShell(opts: {
   const toastHtml = opts.toast ? renderToast(opts.toast) : "";
   return `<!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${escapeHtml(opts.title)} · ${escapeHtml(opts.brokerageName)} · Autometa</title>
+<title>${escapeHtml(opts.title)} · ${escapeHtml(opts.brokerageName)} · Thretrix</title>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0B4A3A">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Autometa">
+<meta name="apple-mobile-web-app-title" content="Thretrix">
 <link rel="apple-touch-icon" href="/icon-192.png">
 <link rel="icon" type="image/svg+xml" href="/icon.svg">
 <style>${OP_BASE_STYLES}</style>
@@ -2065,7 +2065,7 @@ ${renderSidebar(opts.brokerageName, opts.slug, opts.active, opts.aiPaused, opts.
       <li>Scroll down and tap <b>"Add to Home Screen"</b></li>
       <li>Tap <b>Add</b> in the top-right corner</li>
     </ol>
-    <p style="margin: 0.875rem 0 0 0; color: var(--muted); font-size: 0.8125rem;">The Autometa icon will appear on your home screen. Tap it any time — it opens fullscreen, like a native app.</p>
+    <p style="margin: 0.875rem 0 0 0; color: var(--muted); font-size: 0.8125rem;">The Thretrix icon will appear on your home screen. Tap it any time — it opens fullscreen, like a native app.</p>
   </div>
   <div class="modal-actions">
     <button type="button" class="btn-primary" onclick="document.getElementById('pwa-ios-modal').close()">Got it</button>

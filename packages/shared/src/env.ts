@@ -137,7 +137,7 @@ const EnvSchema = z.object({
   PORTAL_INBOUND_PROVIDER: z.enum(["postmark"]).default("postmark"),
   POSTMARK_INBOUND_WEBHOOK_USER: z.string().min(1).optional(),
   POSTMARK_INBOUND_WEBHOOK_PASS: z.string().min(1).optional(),
-  PORTAL_INBOUND_DOMAIN: z.string().default("in.autometa-ai.com"),
+  PORTAL_INBOUND_DOMAIN: z.string().default("in.example.com"),
 
   // Test/dev knobs
   STRICT_ENV: BoolFromString.default("false"),
