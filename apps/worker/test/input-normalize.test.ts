@@ -49,42 +49,71 @@ function baseArgs(db: ReturnType<typeof fakeDb>, overrides: Record<string, unkno
   };
 }
 
-describe("normalizeInbound — messages.language_detected (Phase 0 instrumentation)", () => {
+describe("normalizeInbound — per-message language (Phase 0 instrumentation, Phase 1 script detection)", () => {
   beforeEach(() => {
     vi.clearAllMocks();
   });
 
-  it("writes the detector's raw verdict to the inbound row for a text message", async () => {
-    vi.mocked(detectLanguage).mockResolvedValue({ language: "ar", confidence: 0.97 });
+  it("Arabic script: writes the verdict to the inbound row without calling the classifier", async () => {
     const db = fakeDb();
 
     const out = await normalizeInbound(
       baseArgs(db, { inboundBody: "أبحث عن شقة غرفتين في دبي مارينا" }),
     );
 
+    expect(detectLanguage).not.toHaveBeenCalled();
     expect(out.detectedLanguage).toBe("ar");
     expect(out.detectedLanguageRaw).toBe("ar");
+    expect(out.languageConfidence).toBe(0.99);
     expect(db.sets).toEqual([{ languageDetected: "ar" }]);
   });
 
-  it("records 'other' verbatim but keeps the lead's current language for the turn", async () => {
-    vi.mocked(detectLanguage).mockResolvedValue({ language: "other", confidence: 0.9 });
+  it("Devanagari and plain English are decided by script too", async () => {
+    const db = fakeDb();
+    expect(
+      (await normalizeInbound(baseArgs(db, { inboundBody: "मुझे मरीना में 2 बेडरूम चाहिए" })))
+        .detectedLanguageRaw,
+    ).toBe("hi");
+    expect(
+      (await normalizeInbound(baseArgs(db, { inboundBody: "2 bedrooms in Marina please" })))
+        .detectedLanguageRaw,
+    ).toBe("en");
+    expect(detectLanguage).not.toHaveBeenCalled();
+  });
+
+  it("records 'other' for an unsupported script but keeps the lead's current language for the turn", async () => {
     const db = fakeDb();
 
-    const out = await normalizeInbound(baseArgs(db, { inboundBody: "Kumusta, may bahay ba?" }));
+    const out = await normalizeInbound(baseArgs(db, { inboundBody: "Ищу квартиру в Марине" }));
 
     expect(out.detectedLanguage).toBe("en"); // unchanged: 'other' never switches the turn language
     expect(out.detectedLanguageRaw).toBe("other"); // but the honest verdict is still recorded
     expect(db.sets).toEqual([{ languageDetected: "other" }]);
   });
 
-  it("does not record a verdict when the detector failed (confidence 0)", async () => {
+  it("romanised Hindi: the lexicon gate sends it to the classifier, whose verdict is recorded", async () => {
+    vi.mocked(detectLanguage).mockResolvedValue({ language: "hi", confidence: 0.92 });
+    const db = fakeDb();
+
+    const out = await normalizeInbound(
+      baseArgs(db, { inboundBody: "mujhe marina me 2bhk chahiye" }),
+    );
+
+    expect(detectLanguage).toHaveBeenCalledTimes(1);
+    expect(out.detectedLanguageRaw).toBe("hi");
+    expect(out.languageConfidence).toBe(0.92);
+    expect(db.sets).toEqual([{ languageDetected: "hi" }]);
+  });
+
+  it("does not record a verdict when the classifier failed (confidence 0)", async () => {
     // classifiers.ts returns { language: 'en', confidence: 0 } on any failure —
     // that 'en' is a fallback, not a detection, and must not pollute metrics.
     vi.mocked(detectLanguage).mockResolvedValue({ language: "en", confidence: 0 });
     const db = fakeDb();
 
-    const out = await normalizeInbound(baseArgs(db));
+    const out = await normalizeInbound(
+      baseArgs(db, { inboundBody: "mujhe marina me 2bhk chahiye" }),
+    );
 
     expect(out.detectedLanguage).toBe("en");
     expect(out.detectedLanguageRaw).toBeNull();
@@ -107,7 +136,6 @@ describe("normalizeInbound — messages.language_detected (Phase 0 instrumentati
       durationSeconds: 4,
       language: "en",
     });
-    vi.mocked(detectLanguage).mockResolvedValue({ language: "en", confidence: 0.95 });
     const db = fakeDb();
 
     const out = await normalizeInbound(

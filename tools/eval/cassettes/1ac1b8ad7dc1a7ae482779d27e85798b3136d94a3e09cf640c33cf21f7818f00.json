@@ -1,20 +1,20 @@
 {
   "key": "1ac1b8ad7dc1a7ae482779d27e85798b3136d94a3e09cf640c33cf21f7818f00",
   "model": "claude-sonnet-4-6",
-  "recorded_at": "2026-10-20T17:12:21.132Z",
+  "recorded_at": "2026-10-20T17:43:25.676Z",
   "response": {
     "model": "claude-sonnet-4-6",
-    "id": "msg_011CgDry88nBMxxNEByQjvwC",
+    "id": "msg_011CgDuLg6DWNYTHg3GHjvjk",
     "type": "message",
     "role": "assistant",
     "content": [
       {
         "type": "text",
-        "text": "लीड ने काफ़ी जानकारी पहले ही दे दी है: इलाक़ा (दुबई मरीना), बेडरूम्स (2), बजट (~AED 2,000,000), टाइमलाइन (2 महीने में)। बस फाइनेंसिंग और ट्रांज़ैक्शन टाइप (खरीद) बाकी है।"
+        "text": "लीड ने इलाक़ा, बेडरूम्स, बजट, और टाइमलाइन दे दिए हैं। बस फाइनेंसिंग बाकी है।"
       },
       {
         "type": "tool_use",
-        "id": "toolu_0175uKfewZL75pZ51KjQapKM",
+        "id": "toolu_0127khsj6YeBKWsnxuRPAvDz",
         "name": "ask_financing",
         "input": {},
         "caller": {
@@ -34,7 +34,7 @@
         "ephemeral_5m_input_tokens": 23297,
         "ephemeral_1h_input_tokens": 0
       },
-      "output_tokens": 164,
+      "output_tokens": 99,
       "service_tier": "standard",
       "inference_geo": "global",
       "speed": "standard"

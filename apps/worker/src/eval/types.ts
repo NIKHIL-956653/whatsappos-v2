@@ -1,7 +1,7 @@
 import type { Language } from "@whatsappos/shared";
+import type { ReplyScript } from "../agent/script-detect";
 
-/** Script label of a reply, derived deterministically from its characters (see script.ts). */
-export type ReplyScript = "en" | "ar" | "hi" | "mixed" | "none";
+export type { ReplyScript };
 
 /**
  * One eval case = one scripted lead conversation. Lives as JSON under
@@ -41,7 +41,7 @@ export interface EvalExpectation {
    * "fallback:outage". A bare kind matches any reason.
    */
   outcome?: string;
-  reply_script?: Exclude<ReplyScript, "mixed" | "none">;
+  reply_script?: Exclude<ReplyScript, "other" | "mixed" | "none">;
   /** Case-insensitive substrings the reply must contain. */
   contains?: string[];
   /** Case-insensitive substrings the reply must not contain. */

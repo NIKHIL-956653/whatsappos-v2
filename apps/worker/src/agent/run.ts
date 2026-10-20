@@ -16,7 +16,8 @@ import { captureEvent } from "../lib/posthog";
 import { type TurnTimer, createTurnTimer } from "../lib/turn-timer";
 import { sendWhatsAppTwoPhase } from "../lib/twilio";
 import { handleConsentGate } from "./consent";
-import { normalizeInbound, persistDetectedLanguage } from "./input-normalize";
+import { normalizeInbound, setLeadLanguage } from "./input-normalize";
+import { MAX_TRUNCATION_RETRIES, decideLanguageSwitch, maxTokensFor } from "./language-policy";
 import { runPostChecks } from "./post-checks";
 import { runPreChecks } from "./pre-checks";
 import { buildMessages, buildSystemPrompt } from "./prompts";
@@ -123,14 +124,35 @@ async function runAgentInner(args: RunAgentArgs, timer: TurnTimer): Promise<Agen
     db,
     log,
   });
-  if (normalized.detectedLanguage !== ctx.language && normalized.languageConfidence >= 0.85) {
-    await persistDetectedLanguage(
-      db,
-      ctx.leadId,
-      normalized.detectedLanguage,
-      normalized.languageConfidence,
-    );
-    ctx.language = normalized.detectedLanguage;
+  // Sticky-language hysteresis (Phase 1, F10): the lead flips only on their
+  // first message or on two consecutive inbounds with the same verdict, and
+  // never on a short reply. The per-message verdict is recorded regardless.
+  const previousInbound = [...ctx.recentMessages]
+    .reverse()
+    .find((m) => m.direction === "inbound" && m.id !== messageId);
+  const languageDecision = decideLanguageSwitch({
+    current: ctx.language,
+    detected: normalized.detectedLanguageRaw,
+    confidence: normalized.languageConfidence,
+    body: normalized.effectiveBody,
+    previousVerdict: previousInbound === undefined ? undefined : previousInbound.languageDetected,
+  });
+  if (languageDecision.switchTo) {
+    await setLeadLanguage(db, ctx.leadId, languageDecision.switchTo);
+    log.info("lead language switched", {
+      conversation_id: ctx.conversationId,
+      from: ctx.language,
+      to: languageDecision.switchTo,
+      reason: languageDecision.reason,
+    });
+    ctx.language = languageDecision.switchTo;
+  } else if (normalized.detectedLanguageRaw && normalized.detectedLanguageRaw !== ctx.language) {
+    log.info("lead language kept", {
+      conversation_id: ctx.conversationId,
+      current: ctx.language,
+      detected: normalized.detectedLanguageRaw,
+      reason: languageDecision.reason,
+    });
   }
   timer.mark("normalize");
   if (normalized.failed) {
@@ -316,6 +338,9 @@ The lead has not seen the welcome menu. Open your reply with one short line: ide
 
   const convMessages = [...baseMessages] as Anthropic.Messages.MessageParam[];
   let finalText = "";
+  // F9: a reply cut off at max_tokens is retried once with double the budget,
+  // then escalated — never sent to the lead as if it were complete.
+  let truncationRetries = 0;
   for (let iter = 0; iter < MAX_TOOL_ITERATIONS; iter++) {
     let response: Awaited<ReturnType<typeof callAnthropicWithRetry>>;
     try {
@@ -323,9 +348,10 @@ The lead has not seen the welcome menu. Open your reply with one short line: ide
         callAnthropicWithRetry(
           {
             model: env.ANTHROPIC_MODEL_BRAIN,
-            // Bot replies are typically <150 words; capping max_tokens lower
-            // both speeds up generation and discourages rambling.
-            max_tokens: 512,
+            // Bot replies are typically <150 words; a tight budget speeds up
+            // generation and discourages rambling. Arabic/Hindi get more
+            // (denser tokenisation), and a truncation retry doubles it.
+            max_tokens: maxTokensFor(ctx.language, truncationRetries),
             // Cache the system prompt for 5min — same prompt across every
             // conversation in this brokerage, so we get a ~10x reduction in
             // input cost after the first call within the cache window.
@@ -374,6 +400,27 @@ The lead has not seen the welcome menu. Open your reply with one short line: ide
         model: env.ANTHROPIC_MODEL_BRAIN,
         ...usageFromResponse(response.usage),
       });
+    }
+
+    if (response.stop_reason === "max_tokens") {
+      if (truncationRetries < MAX_TRUNCATION_RETRIES) {
+        truncationRetries += 1;
+        log.warn("agent reply truncated at max_tokens; retrying with a larger budget", {
+          conversation_id: ctx.conversationId,
+          language: ctx.language,
+          iteration: iter,
+          next_max_tokens: maxTokensFor(ctx.language, truncationRetries),
+        });
+        // Nothing was appended to convMessages, so the retry re-sends the same turn.
+        continue;
+      }
+      log.error("agent reply truncated after retry; escalating", {
+        conversation_id: ctx.conversationId,
+        language: ctx.language,
+        iteration: iter,
+      });
+      await escalateConversation(db, ctx.conversationId, ctx.leadId);
+      return await sendTemplate(db, log, ctx, "human_handoff_ack");
     }
 
     if (response.stop_reason === "tool_use") {
@@ -457,7 +504,7 @@ The lead has not seen the welcome menu. Open your reply with one short line: ide
       continue;
     }
 
-    if (response.stop_reason === "end_turn" || response.stop_reason === "max_tokens") {
+    if (response.stop_reason === "end_turn") {
       const textBlock = response.content.find(
         (c): c is Anthropic.Messages.TextBlock => c.type === "text",
       );
@@ -529,7 +576,11 @@ The lead has not seen the welcome menu. Open your reply with one short line: ide
     toPhone: await getLeadPhone(db, ctx.leadId),
     body: post.body,
     groundedListingIds: post.groundedListingIds,
-    agentActionJson: { tool_calls: agentActionLog, timing: timer.snapshot() },
+    agentActionJson: {
+      tool_calls: agentActionLog,
+      timing: timer.snapshot(),
+      truncation_retries: truncationRetries,
+    },
     log,
   });
   timer.mark("send");

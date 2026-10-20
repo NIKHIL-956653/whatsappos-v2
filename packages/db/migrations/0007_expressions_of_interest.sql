@@ -15,6 +15,34 @@
 -- human agent collects Emirates ID / passport / deposit at the viewing.
 -- See ARCHITECTURE.md § EOI capture.
 
+-- off_plan_projects is referenced below but the pilot created it with
+-- `drizzle-kit push` and never wrote a migration for it, so applying this
+-- chain to a fresh database failed here. Created first (idempotent; a no-op
+-- on databases that already have it). Definition matches schema.ts.
+CREATE TABLE IF NOT EXISTS off_plan_projects (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  brokerage_id uuid NOT NULL REFERENCES brokerages(id) ON DELETE CASCADE,
+  project_name text NOT NULL,
+  developer text NOT NULL,
+  area text NOT NULL,
+  community text,
+  starting_price_aed numeric,
+  bedroom_options text,
+  expected_completion date,
+  payment_plan_summary text,
+  brochure_url text,
+  brochure_filename text,
+  status text NOT NULL DEFAULT 'active',
+  notes text,
+  created_at timestamp with time zone NOT NULL DEFAULT now(),
+  updated_at timestamp with time zone NOT NULL DEFAULT now(),
+  CONSTRAINT off_plan_projects_status_check
+    CHECK (status IN ('active', 'launching_soon', 'sold_out', 'paused'))
+);
+CREATE INDEX IF NOT EXISTS off_plan_projects_brokerage_idx ON off_plan_projects(brokerage_id);
+CREATE INDEX IF NOT EXISTS off_plan_projects_area_idx ON off_plan_projects(brokerage_id, area, status);
+CREATE INDEX IF NOT EXISTS off_plan_projects_budget_idx ON off_plan_projects(brokerage_id, starting_price_aed, status);
+
 CREATE TABLE IF NOT EXISTS expressions_of_interest (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   brokerage_id uuid NOT NULL REFERENCES brokerages(id) ON DELETE CASCADE,

@@ -196,12 +196,17 @@ export async function classifyInjection(
 }
 
 // ---------- Language ----------
+//
+// Phase 1: script detection (agent/script-detect.ts) decides Arabic,
+// Devanagari and plain English deterministically. This classifier is only
+// called for Latin-script text that the lexicon gate flags as possibly
+// romanised Hindi (Hinglish) or romanised Arabic (Arabizi).
 
-const LANGUAGE_PROMPT = `You detect the language of an inbound WhatsApp message to a Dubai real-estate brokerage.
+const LANGUAGE_PROMPT = `You detect the language of a Latin-script WhatsApp message to a Dubai real-estate brokerage. It may be English, romanized Hindi/Hinglish, or romanized Arabic (Arabizi, e.g. "3ndi", "7abibi", "shu fi").
 Output ONLY a JSON object: {"language": "en"|"ar"|"hi"|"other", "confidence": number}
 
-Where confidence is 0.0 to 1.0. Use "hi" for both Devanagari Hindi and romanized Hinglish.
-"other" means none of en/ar/hi (Tagalog, Russian, Urdu, etc.).
+Where confidence is 0.0 to 1.0. Use "hi" for romanized Hinglish, "ar" for Arabizi, "en" for English.
+"other" means none of en/ar/hi (romanized Tagalog, Urdu, etc.).
 Mixed-language messages should pick the dominant language.`;
 
 export async function detectLanguage(
