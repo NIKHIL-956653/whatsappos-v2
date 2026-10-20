@@ -12,6 +12,7 @@ import {
   classifyNegotiation,
   classifySpam,
 } from "./classifiers";
+import { matchHuman, matchesStop } from "./keywords";
 
 /**
  * The 9-step pre-check chain per product-design.md §2:
@@ -32,27 +33,10 @@ import {
  * orchestrator whether to short-circuit and which template to send (if any).
  */
 
-// English/Arabic/Hindi opt-out keywords. Match as whole words (case-insensitive).
-const STOP_REGEX = /\b(stop|unsubscribe|opt[\s-]?out|cancel|توقف|إلغاء|بند|बंद|रोको)\b/i;
-
-// HUMAN keywords across English/Arabic/Hindi. The escalation match is
-// "anchor + intent" — both must be present. This prevents false positives
-// like "AI agent", "chatbot", or someone saying "I'm a real estate agent
-// myself". Intent words like "talk to / speak to / want / need / call /
-// connect with / get / give me" before the anchor are what mark a true
-// human-handoff request.
-//
-// We also explicitly EXCLUDE leads who said AI/bot/automated/assistant
-// right before the anchor (e.g. "AI agent" / "this AI" should NOT escalate).
-const HUMAN_REGEX =
-  /\b(?:talk|speak|chat|connect|contact|call|need|want|get|give\s*me|put\s*me|transfer|escalate|أريد|كلم|بدي|वकील|बात\s*करना|बंदा\s*चाहिए|बात\s*कर)\b[\s\S]{0,40}\b(?:human|real\s*person|person|live\s*agent|real\s*agent|إنسان|بشري|إنسان\s*حقيقي|असली\s*बंदा|इंसान)\b/i;
-// Soft fallback: bare "human" still escalates because it's unambiguous.
-// "agent" alone does NOT (too many false positives in real-estate context).
-const HUMAN_FALLBACK_REGEX =
-  /\b(human|real\s*person|live\s*agent|real\s*agent|real\s*human|إنسان\s*حقيقي|असली\s*इंसान)\b/i;
-// Negative pattern — never escalate if the message refers to the AI itself.
-const AI_REFERENCE_REGEX =
-  /\b(ai|a\.\s*i\.?|bot|chatbot|chat\s*bot|assistant|automated|robot|ذكاء\s*اصطناعي|روبوت|एआई|बॉट|सहायक|ऑटोमेटेड)\b/i;
+// STOP and HUMAN keyword matching lives in ./keywords.ts (Phase 1, F1):
+// Unicode-aware boundaries, per-script vocabulary, whole-message vs phrase
+// tiers, and a test per keyword per language. The pilot's single `\b` regex
+// could never match an Arabic or Devanagari keyword.
 
 export interface PreChecksArgs {
   ctx: AgentContext;
@@ -133,8 +117,8 @@ export async function runPreChecks(args: PreChecksArgs): Promise<PreCheckResult>
   // Every classifier call below is charged to this conversation (Phase 0).
   const cost = { db, brokerageId: ctx.brokerageId, conversationId: ctx.conversationId };
 
-  // Step 1: STOP keyword
-  if (STOP_REGEX.test(inboundBody)) {
+  // Step 1: STOP keyword — deterministic, every language, before anything else.
+  if (matchesStop(inboundBody)) {
     await markOptedOut(db, ctx.leadId, "stop_keyword");
     log.info("pre-check stop keyword", { conversation_id: ctx.conversationId });
     return { shortCircuit: true, reason: "stop", replyTemplateKey: "opt_out_ack" };
@@ -194,22 +178,20 @@ export async function runPreChecks(args: PreChecksArgs): Promise<PreCheckResult>
   // routed through the consent menu. STOP already runs before consent
   // (step 1); HUMAN follows the same precedence rule.
   //
-  // Two-tier match:
-  //   - Strong: intent verb (talk/speak/want/connect/...) + anchor (human/real person/...)
-  //   - Fallback: bare "human" / "real person" / "live agent" alone
-  // Negative gate: if the message also mentions "AI" / "bot" / "assistant"
-  // referring to OUR bot, treat it as NOT a human-handoff request.
-  const wantsHuman =
-    !AI_REFERENCE_REGEX.test(inboundBody) &&
-    (HUMAN_REGEX.test(inboundBody) || HUMAN_FALLBACK_REGEX.test(inboundBody));
-  if (wantsHuman) {
+  // Two-tier match (keywords.ts):
+  //   - strong: intent + explicit human anchor — escalates even when the
+  //     message also mentions the bot ("I don't want the bot, give me a human")
+  //   - fallback: bare "human" / "real person" — suppressed when the message
+  //     is about the AI or asks whether the bot is human
+  const humanTier = matchHuman(inboundBody);
+  if (humanTier) {
     await escalateConversation(db, ctx.conversationId, ctx.leadId, {
       brokerageId: ctx.brokerageId,
       reason: "human_keyword",
       inboundBody,
       log,
     });
-    log.info("pre-check human keyword", { conversation_id: ctx.conversationId });
+    log.info("pre-check human keyword", { conversation_id: ctx.conversationId, tier: humanTier });
     return { shortCircuit: true, reason: "human_keyword", replyTemplateKey: "human_handoff_ack" };
   }
 

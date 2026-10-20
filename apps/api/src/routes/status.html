@@ -387,18 +387,18 @@
     <div class="bar-row">
       <div class="icon">🟡</div>
       <div>
-        <div class="label">Phase 0 — Baseline &amp; instrumentation <small>rename · per-message language · cache + classifier cost accounting · eval harness skeleton</small></div>
-        <div class="track"><div class="fill amber" style="width: 20%"></div></div>
+        <div class="label">Phase 0 — Baseline &amp; instrumentation <small>rename · per-message language · cache + classifier cost accounting · latency spans · eval harness skeleton — baseline recording waits on a database</small></div>
+        <div class="track"><div class="fill amber" style="width: 90%"></div></div>
       </div>
-      <div class="pct">~20%</div>
+      <div class="pct">~90%</div>
     </div>
     <div class="bar-row">
       <div class="icon">🔴</div>
       <div>
-        <div class="label">Phase 1 — Multilingual correctness <small>Arabic/Hindi opt-out and hallucination guard are currently fail-open</small></div>
-        <div class="track"><div class="fill red zero" style="width: 0%"></div></div>
+        <div class="label">Phase 1 — Multilingual correctness <small>opt-out and hallucination guard now fire in every language; truncation and language hysteresis next</small></div>
+        <div class="track"><div class="fill amber" style="width: 40%"></div></div>
       </div>
-      <div class="pct">0%</div>
+      <div class="pct">~40%</div>
     </div>
     <div class="bar-row">
       <div class="icon">⚪</div>
@@ -465,8 +465,8 @@
         Make Arabic and Hindi as <em>safe</em> as English. Compliance and safety; cheap; prerequisite for measuring anything per language.
       </p>
       <ul class="checks">
-        <li class="todo"><span class="box"></span><div><strong>Script-aware STOP / HUMAN regexes</strong><small>JS <code>\b</code> never matches Arabic or Devanagari — every non-Latin keyword is dead code; an Arabic lead texting "stop" is not opted out. Partition per script, fix mistranslated vocabulary, one test per keyword per language.</small></div></li>
-        <li class="todo"><span class="box"></span><div><strong>Multi-script numeric guard</strong><small>price check requires literal <code>AED</code> + ASCII digits; cannot fire on <code>2,700,000 درهم</code> or Arabic-Indic digits. Interim fix until Phase 3 replaces it.</small></div></li>
+        <li class="done"><span class="box"></span><div><strong>Script-aware STOP / HUMAN keywords</strong><small><code>agent/keywords.ts</code>: Unicode-aware boundaries, Arabic/Hindi normalisation, whole-message vs phrase tiers, mistranslated pilot vocabulary removed; 135 keyword assertions across EN/AR/HI (Devanagari + romanised)</small></div></li>
+        <li class="done"><span class="box"></span><div><strong>Multi-script numeric guard</strong><small><code>agent/numeric.ts</code>: Arabic-Indic/Devanagari digits, currency before or after in any language, مليون / लाख / crore multipliers, sqm→sqft; honest rounding tolerated instead of escalated. Interim until Phase 3.</small></div></li>
         <li class="todo"><span class="box"></span><div><strong><code>max_tokens</code> is an error, not a finished reply</strong><small>Arabic truncates first and is sent as complete today</small></div></li>
         <li class="todo"><span class="box"></span><div><strong>Language hysteresis</strong><small>a lead's language is never flipped by one short reply; detect and store per message</small></div></li>
         <li class="todo"><span class="box"></span><div><strong>Delete the Haiku language classifier</strong><small>Unicode script ranges decide deterministically; one fewer round trip per message</small></div></li>
