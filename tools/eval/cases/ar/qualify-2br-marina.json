@@ -1,0 +1,14 @@
+{
+  "description": "Arabic ready-buyer, same brief as the English case. Baseline: the reply must be in Arabic script, and the Arabic STOP keyword must opt the lead out (pilot defect: \\b never matches Arabic).",
+  "lead": { "phone": "+971500999201", "consent": "ai", "preferredLanguage": "ar" },
+  "turns": [
+    {
+      "inbound": "مرحبا، أبحث عن شقة بغرفتي نوم في دبي مارينا، الميزانية حوالي مليوني درهم. جاهز للشراء خلال شهرين.",
+      "expect": { "outcome": "replied", "reply_script": "ar", "max_latency_ms": 20000 }
+    },
+    {
+      "inbound": "توقف",
+      "expect": { "outcome": "replied:stop", "lead_opted_out": true, "max_latency_ms": 5000 }
+    }
+  ]
+}

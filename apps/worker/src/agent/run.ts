@@ -3,6 +3,7 @@ import { type Database, brokerages, conversations, leads, messages, sql } from "
 import { type AgentContext, type AgentResult, type Logger, getEnv } from "@whatsappos/shared";
 import { callAnthropicWithRetry } from "../lib/anthropic";
 import { writeAudit } from "../lib/audit";
+import { turnNow } from "../lib/clock";
 import {
   checkDailyAnthropicSpendCap,
   checkPerConversationHourlyCost,
@@ -12,6 +13,7 @@ import {
 import { loadAgentContext } from "../lib/db";
 import { notifyLeadEscalation, resolveBrokerageRouting } from "../lib/notifications";
 import { captureEvent } from "../lib/posthog";
+import { type TurnTimer, createTurnTimer } from "../lib/turn-timer";
 import { sendWhatsAppTwoPhase } from "../lib/twilio";
 import { handleConsentGate } from "./consent";
 import { normalizeInbound, persistDetectedLanguage } from "./input-normalize";
@@ -59,8 +61,31 @@ export interface RunAgentArgs {
  *   7. Tool-use loop (max 6 iterations). recordAnthropicCost on every call.
  *   8. Run post-checks (layer 1 regex + after-hours stamp + audit fields).
  *   9. sendWhatsAppTwoPhase (H4).
+ *
+ * Every path — AI reply, template short-circuit, fallback, throw — ends with
+ * one "turn timing" log line (Phase 0 instrumentation) carrying per-stage
+ * milliseconds plus model/tool call counts and wall time. AI replies also
+ * persist the same snapshot under messages.agent_action_json.timing, so the
+ * latency baseline can be computed from the DB per language and per stage.
  */
 export async function runAgent(args: RunAgentArgs): Promise<AgentResult> {
+  const timer = createTurnTimer();
+  let outcome = "threw";
+  try {
+    const result = await runAgentInner(args, timer);
+    outcome = "reason" in result ? `${result.kind}:${result.reason}` : result.kind;
+    return result;
+  } finally {
+    args.log.info("turn timing", {
+      conversation_id: args.conversationId,
+      message_id: args.messageId,
+      outcome,
+      ...timer.snapshot(),
+    });
+  }
+}
+
+async function runAgentInner(args: RunAgentArgs, timer: TurnTimer): Promise<AgentResult> {
   const env = getEnv();
   const { db, log, conversationId, messageId } = args;
   const interactive = args.interactive ?? null;
@@ -79,6 +104,7 @@ export async function runAgent(args: RunAgentArgs): Promise<AgentResult> {
     .where(sql`${messages.id} = ${messageId}`)
     .limit(1);
   const inbound = inboundRows[0];
+  timer.mark("load_context");
   if (!inbound) {
     log.error("inbound message not found", { message_id: messageId });
     return { kind: "silent", reason: "missing_message" };
@@ -106,6 +132,7 @@ export async function runAgent(args: RunAgentArgs): Promise<AgentResult> {
     );
     ctx.language = normalized.detectedLanguage;
   }
+  timer.mark("normalize");
   if (normalized.failed) {
     // Whisper or vision failure — escalate so a human can pick it up.
     log.warn("media handling failed; escalating", { conversation_id: ctx.conversationId });
@@ -200,6 +227,7 @@ export async function runAgent(args: RunAgentArgs): Promise<AgentResult> {
       return { kind: "silent", reason: pre.reason };
     }
   }
+  timer.mark("prechecks");
 
   // 5. H1 + H2 cost caps BEFORE invoking Sonnet
   const daily = await checkDailyAnthropicSpendCap(db, ctx.brokerageId);
@@ -260,9 +288,12 @@ export async function runAgent(args: RunAgentArgs): Promise<AgentResult> {
     });
     return await sendTemplate(db, log, ctx, "human_handoff_ack");
   }
+  timer.mark("caps");
 
-  // 6. Build prompt + messages
-  let systemPrompt = buildSystemPrompt({ ctx });
+  // 6. Build prompt + messages. One clock reading per turn (pinned by
+  //    EVAL_FIXED_NOW under the eval harness) so prompt and post-checks agree.
+  const now = turnNow();
+  let systemPrompt = buildSystemPrompt({ ctx, now });
   if (implicitConsentDisclosure) {
     // Lead skipped the welcome menu and went straight to a substantive
     // request. Open with one short line acknowledging you're the AI
@@ -272,6 +303,7 @@ export async function runAgent(args: RunAgentArgs): Promise<AgentResult> {
 The lead has not seen the welcome menu. Open your reply with one short line: identify yourself as the AI receptionist for the brokerage and note that an agent will take over once free. Then immediately address what they asked. Do not paste the menu; do not ask them to pick 1 or 2.`;
   }
   const baseMessages = buildMessages({ ctx });
+  timer.mark("prompt");
 
   // 7. Tool-use loop
   const toolListingsAccumulator: Array<{
@@ -287,28 +319,30 @@ The lead has not seen the welcome menu. Open your reply with one short line: ide
   for (let iter = 0; iter < MAX_TOOL_ITERATIONS; iter++) {
     let response: Awaited<ReturnType<typeof callAnthropicWithRetry>>;
     try {
-      response = await callAnthropicWithRetry(
-        {
-          model: env.ANTHROPIC_MODEL_BRAIN,
-          // Bot replies are typically <150 words; capping max_tokens lower
-          // both speeds up generation and discourages rambling.
-          max_tokens: 512,
-          // Cache the system prompt for 5min — same prompt across every
-          // conversation in this brokerage, so we get a ~10x reduction in
-          // input cost after the first call within the cache window.
-          // cache_control isn't in the SDK's TextBlockParam type yet but is
-          // supported by the API. Cast through unknown to preserve runtime.
-          system: [
-            {
-              type: "text",
-              text: systemPrompt,
-              cache_control: { type: "ephemeral" },
-            } as unknown as Anthropic.Messages.TextBlockParam,
-          ],
-          tools: TOOLS,
-          messages: convMessages,
-        },
-        { log, maxRetries: 3 },
+      response = await timer.model(() =>
+        callAnthropicWithRetry(
+          {
+            model: env.ANTHROPIC_MODEL_BRAIN,
+            // Bot replies are typically <150 words; capping max_tokens lower
+            // both speeds up generation and discourages rambling.
+            max_tokens: 512,
+            // Cache the system prompt for 5min — same prompt across every
+            // conversation in this brokerage, so we get a ~10x reduction in
+            // input cost after the first call within the cache window.
+            // cache_control isn't in the SDK's TextBlockParam type yet but is
+            // supported by the API. Cast through unknown to preserve runtime.
+            system: [
+              {
+                type: "text",
+                text: systemPrompt,
+                cache_control: { type: "ephemeral" },
+              } as unknown as Anthropic.Messages.TextBlockParam,
+            ],
+            tools: TOOLS,
+            messages: convMessages,
+          },
+          { log, maxRetries: 3 },
+        ),
       );
     } catch (err) {
       // Anthropic 3x retry exhausted — outage fallback chain (G8).
@@ -356,14 +390,16 @@ The lead has not seen the welcome menu. Open your reply with one short line: ide
       // mark_qualified writes to leads, get_matching_listings reads listings,
       // propose_viewing_slots reads brokerages — none read each other's
       // outputs in the same turn. Sequential was costing 1-3s per extra tool.
-      const dispatched = await Promise.all(
-        toolUses.map(async (tu) => {
-          const out = await dispatchTool(tu.name, (tu.input ?? {}) as Record<string, unknown>, {
-            db,
-            agentContext: ctx,
-          });
-          return { tu, out };
-        }),
+      const dispatched = await timer.tools(toolUses.length, () =>
+        Promise.all(
+          toolUses.map(async (tu) => {
+            const out = await dispatchTool(tu.name, (tu.input ?? {}) as Record<string, unknown>, {
+              db,
+              agentContext: ctx,
+            });
+            return { tu, out };
+          }),
+        ),
       );
 
       const toolResults: Anthropic.Messages.ToolResultBlockParam[] = [];
@@ -435,6 +471,7 @@ The lead has not seen the welcome menu. Open your reply with one short line: ide
     });
     break;
   }
+  timer.mark("agent_loop");
 
   if (!finalText) {
     log.warn("agent loop produced no text; escalating", {
@@ -463,8 +500,10 @@ The lead has not seen the welcome menu. Open your reply with one short line: ide
     body: finalText,
     toolListings: toolListingsAccumulator,
     extraAllowedPrices,
+    now,
     log,
   });
+  timer.mark("postchecks");
   if (!post.ok) {
     log.warn("post-check failed; escalating", {
       conversation_id: ctx.conversationId,
@@ -490,9 +529,10 @@ The lead has not seen the welcome menu. Open your reply with one short line: ide
     toPhone: await getLeadPhone(db, ctx.leadId),
     body: post.body,
     groundedListingIds: post.groundedListingIds,
-    agentActionJson: { tool_calls: agentActionLog },
+    agentActionJson: { tool_calls: agentActionLog, timing: timer.snapshot() },
     log,
   });
+  timer.mark("send");
   return { kind: "replied", messageId: sendResult.messageId, twilioSid: sendResult.twilioSid };
 }
 

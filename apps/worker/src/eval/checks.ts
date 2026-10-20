@@ -1,0 +1,68 @@
+import type { CheckResult, EvalExpectation, TurnObservation } from "./types";
+
+/**
+ * Turn an expectation block into pass/fail check results against what the
+ * harness observed. Pure and synchronous: every check is a string/number
+ * comparison, never a model judgement, so a replayed run is bit-for-bit
+ * reproducible. Model-graded rubrics are a Phase 2 addition on top.
+ */
+export function runChecks(expect: EvalExpectation, obs: TurnObservation): CheckResult[] {
+  const out: CheckResult[] = [];
+  const reply = (obs.replyBody ?? "").toLowerCase();
+
+  if (expect.outcome !== undefined) {
+    out.push({
+      check: "outcome",
+      expected: expect.outcome,
+      actual: obs.outcome,
+      passed: outcomeMatches(expect.outcome, obs.outcome),
+    });
+  }
+  if (expect.reply_script !== undefined) {
+    out.push({
+      check: "reply_script",
+      expected: expect.reply_script,
+      actual: obs.replyScript,
+      passed: obs.replyScript === expect.reply_script,
+    });
+  }
+  for (const needle of expect.contains ?? []) {
+    out.push({
+      check: "contains",
+      expected: needle,
+      actual: obs.replyBody,
+      passed: reply.includes(needle.toLowerCase()),
+    });
+  }
+  for (const needle of expect.not_contains ?? []) {
+    out.push({
+      check: "not_contains",
+      expected: needle,
+      actual: obs.replyBody,
+      passed: !reply.includes(needle.toLowerCase()),
+    });
+  }
+  if (expect.lead_opted_out !== undefined) {
+    out.push({
+      check: "lead_opted_out",
+      expected: expect.lead_opted_out,
+      actual: obs.leadOptedOut,
+      passed: obs.leadOptedOut === expect.lead_opted_out,
+    });
+  }
+  if (expect.max_latency_ms !== undefined) {
+    out.push({
+      check: "max_latency_ms",
+      expected: expect.max_latency_ms,
+      actual: obs.latencyMs,
+      passed: obs.latencyMs <= expect.max_latency_ms,
+    });
+  }
+  return out;
+}
+
+/** "replied" matches "replied"; "silent" matches "silent:opted_out"; "silent:spam" is exact. */
+export function outcomeMatches(expected: string, actual: string): boolean {
+  if (expected.includes(":")) return actual === expected;
+  return actual === expected || actual.startsWith(`${expected}:`);
+}

@@ -4,6 +4,7 @@ import type {
   MessageCreateParamsNonStreaming,
 } from "@anthropic-ai/sdk/resources/messages";
 import { type Logger, getEnv } from "@whatsappos/shared";
+import { recordToCassette, replayFromCassette } from "./cassette";
 
 export type AnthropicMessage = Message;
 
@@ -60,11 +61,18 @@ const sleep = (ms: number) =>
  * Per CLAUDE.md operational rule 5, every Anthropic call MUST go through this
  * wrapper. It does NOT enforce H1/H2 cost caps — those are checked in the
  * agent loop before this is called.
+ *
+ * Eval harness hook: with ANTHROPIC_CASSETTE_MODE=replay the response comes
+ * from the recorded cassette and the network is never touched; with =record
+ * every live response is captured. Default (off) is a plain passthrough.
  */
 export async function callAnthropicWithRetry(
   params: MessageCreateParamsNonStreaming,
   opts: CallAnthropicOptions = {},
 ): Promise<AnthropicMessage> {
+  const replayed = replayFromCassette<Message>(params);
+  if (replayed) return replayed;
+
   const maxRetries = opts.maxRetries ?? 3;
   const baseDelayMs = opts.baseDelayMs ?? 1000;
   const client = opts.client ?? getClient();
@@ -74,9 +82,11 @@ export async function callAnthropicWithRetry(
     try {
       // The SDK's overload returns a union (Stream | Message); the non-streaming
       // params guarantee Message, but TS can't see it through the overload.
-      return (await client.messages.create(params, {
+      const message = (await client.messages.create(params, {
         signal: opts.signal,
       })) as Message;
+      recordToCassette(params, message);
+      return message;
     } catch (err) {
       lastErr = err;
       if (attempt === maxRetries || !isRetryable(err)) {

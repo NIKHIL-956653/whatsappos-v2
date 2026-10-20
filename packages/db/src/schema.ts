@@ -911,3 +911,68 @@ export const portalLeadIntakes = pgTable(
     index("portal_lead_intakes_brokerage_recent_idx").on(t.brokerageId, sql`${t.createdAt} DESC`),
   ],
 );
+
+// ---------------------------------------------------------------------------
+// Eval harness (Phase 0, migration 0013). Append-only history of eval runs;
+// the agent never touches these. See apps/worker/src/eval and tools/eval.
+// ---------------------------------------------------------------------------
+
+export const evalRuns = pgTable(
+  "eval_runs",
+  {
+    id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
+    brokerageId: uuid("brokerage_id").references(() => brokerages.id, { onDelete: "cascade" }),
+    gitSha: text("git_sha"),
+    label: text("label"),
+    // live | record | replay
+    mode: text("mode").notNull(),
+    brainModel: text("brain_model").notNull(),
+    classifierModel: text("classifier_model").notNull(),
+    fixedNow: timestamp("fixed_now", { withTimezone: true }),
+    casesTotal: integer("cases_total").notNull().default(0),
+    casesPassed: integer("cases_passed").notNull().default(0),
+    turnsTotal: integer("turns_total").notNull().default(0),
+    turnsPassed: integer("turns_passed").notNull().default(0),
+    metrics: jsonb("metrics").notNull().default(sql`'{}'::jsonb`),
+    startedAt: timestamp("started_at", { withTimezone: true }).notNull().default(sql`now()`),
+    finishedAt: timestamp("finished_at", { withTimezone: true }),
+  },
+  (t) => [
+    check("eval_runs_mode_check", sql`${t.mode} IN ('live', 'record', 'replay')`),
+    index("eval_runs_started_idx").on(sql`${t.startedAt} DESC`),
+  ],
+);
+
+export const evalTurnResults = pgTable(
+  "eval_turn_results",
+  {
+    id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
+    runId: uuid("run_id")
+      .notNull()
+      .references(() => evalRuns.id, { onDelete: "cascade" }),
+    caseKey: text("case_key").notNull(),
+    language: text("language").notNull(),
+    turnIndex: integer("turn_index").notNull(),
+    inboundBody: text("inbound_body").notNull(),
+    replyBody: text("reply_body"),
+    // en | ar | hi | mixed | none (script-based, deterministic)
+    replyLanguage: text("reply_language"),
+    // AgentResult kind[:reason]
+    outcome: text("outcome").notNull(),
+    conversationId: uuid("conversation_id"),
+    checks: jsonb("checks").notNull().default(sql`'[]'::jsonb`),
+    passed: boolean("passed").notNull(),
+    latencyMs: integer("latency_ms"),
+    timing: jsonb("timing"),
+    modelCalls: integer("model_calls").notNull().default(0),
+    inputTokens: bigint("input_tokens", { mode: "number" }).notNull().default(0),
+    outputTokens: bigint("output_tokens", { mode: "number" }).notNull().default(0),
+    cacheReadTokens: bigint("cache_read_tokens", { mode: "number" }).notNull().default(0),
+    costUsd: numeric("cost_usd", { precision: 10, scale: 4 }).notNull().default("0"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().default(sql`now()`),
+  },
+  (t) => [
+    check("eval_turn_results_language_check", sql`${t.language} IN ('en', 'ar', 'hi')`),
+    uniqueIndex("eval_turn_results_run_case_turn_uniq").on(t.runId, t.caseKey, t.turnIndex),
+  ],
+);
