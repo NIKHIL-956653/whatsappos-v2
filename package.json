@@ -1,0 +1,31 @@
+{
+  "name": "whatsapp-os",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Autometa AI WhatsApp Lead OS — Pilot 1 monorepo",
+  "workspaces": ["apps/*", "packages/*", "tools"],
+  "scripts": {
+    "dev:api": "bun --hot run apps/api/src/index.ts",
+    "dev:worker": "bun --watch run apps/worker/src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome lint .",
+    "format": "biome format --write .",
+    "check": "biome check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "db:generate": "bun run --filter '@whatsappos/db' generate",
+    "db:rpcs": "bun run --filter '@whatsappos/db' rpcs",
+    "seed": "bun run tools/seed-demo.ts",
+    "embeddings": "bun run tools/compute-embeddings.ts",
+    "acceptance": "bun run tools/run-acceptance-tests.ts"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
+    "@types/bun": "^1.1.13",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  },
+  "engines": {
+    "bun": ">=1.1.0"
+  }
+}

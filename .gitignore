@@ -1,0 +1,59 @@
+# OS / editor
+.DS_Store
+*.swp
+.vscode/
+.idea/
+
+# Secrets — NEVER commit these
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+credentials.json
+secrets.json
+secrets.yaml
+*.secret
+auth.json
+.envrc          # direnv local file
+
+# Claude Code personal config (per-engineer, never shared)
+.claude/settings.local.json
+.claude/.cache/
+.claude/projects/
+.claude/worktrees/
+
+# 1Password local
+.op/
+op-session-*
+
+# Build artifacts
+tsconfig.tsbuildinfo
+*.tsbuildinfo
+
+node_modules/
+dist/
+build/
+.next/
+.turbo/
+.cache/
+bun.lockb
+*.log
+
+# Test output
+coverage/
+.nyc_output/
+*.lcov
+
+# Database local dumps (NEVER commit)
+*.sql.gz
+*.dump
+backup-*.sql
+
+# Temp / scratch
+tmp/
+temp/
+scratch/
+*.tmp
+.claude/scheduled_tasks.lock

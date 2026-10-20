@@ -1,0 +1,19 @@
+# Dependabot config — keeps SHA-pinned GitHub Actions reviewable.
+# Without this, the SHA-pin in .github/workflows/ci.yml would freeze the
+# repo on whatever version was pinned at landing time. Dependabot opens
+# one PR per dependency bump with a diff between the old and new SHA so
+# we can review supply-chain changes before they run in CI.
+#
+# Scope: GitHub Actions only for now. Bun + npm deps via bun.lock are
+# handled out-of-band by manual bumps because Dependabot doesn't yet
+# understand the bun lockfile format.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: chore(deps)
+      include: scope

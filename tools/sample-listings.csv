@@ -1,0 +1,6 @@
+title,area,bedrooms,price_aed,transaction,ref_no,building,bathrooms,sqft,rent_period,agent_email,agent_phone,description,furnished,parking_spaces,listing_url,status,trakheesi_permit
+"Marina Promenade 2BR, high floor",Dubai Marina,2,3500000,sale,DSR-001,Marina Promenade Tower 1,2.5,1450,,layla@dubaiskyrealty.ae,,Stunning view of the marina; floor-to-ceiling windows.,false,1,https://www.bayut.com/listing/12345/,active,71-12345-001
+"JLT 1BR fully furnished",Jumeirah Lake Towers,1,90000,rent,DSR-002,Cluster Q,1,720,yearly,pranav@dubaiskyrealty.ae,,Walk to metro; pool + gym.,true,1,,active,71-12345-002
+"Downtown Studio with Burj view",Downtown Dubai,studio,1500000,sale,DSR-003,Burj Vista,1,520,,,+971500000003,Direct Burj Khalifa view; investor-grade.,false,0,,active,71-12345-003
+"Palm Jumeirah villa 4BR private pool",Palm Jumeirah,4,12000000,sale,DSR-004,,5,4200,,layla@dubaiskyrealty.ae,,Private beach access; chef's kitchen.,true,3,,active,71-12345-004
+"Business Bay 3BR family unit",Business Bay,3,4200000,sale,DSR-005,Bay Square,3,1800,,,,Dual aspect; close to Burj Khalifa metro.,false,2,,active,71-12345-005

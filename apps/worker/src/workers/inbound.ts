@@ -1,0 +1,131 @@
+import { type Database, sql } from "@whatsappos/db";
+import { type Logger, QUEUE, redisConnectionFromUrl } from "@whatsappos/shared";
+import { Worker } from "bullmq";
+import { runAgent } from "../agent/run";
+import { acquireConvLock } from "../lib/conv-lock";
+
+/**
+ * Optional interactive-reply context the inbound webhook captures when a
+ * lead taps a Twilio quick-reply button or selects a list-picker item.
+ * null on plain-text inbounds. Consumers (consent gate, listings/slot
+ * pickers) branch directly on these structured IDs to skip free-text
+ * classification.
+ */
+export interface InteractivePayload {
+  buttonPayload: string | null;
+  buttonText: string | null;
+  listId: string | null;
+  repliedToMessageSid: string | null;
+}
+
+export interface InboundJobData {
+  conversationId: string;
+  messageId: string;
+  twilioSid: string;
+  brokerageId: string;
+  flushBatch?: boolean;
+  interactive?: InteractivePayload | null;
+}
+
+export interface InboundWorkerOptions {
+  db: Database;
+  log: Logger;
+  redisUrl: string;
+  concurrency?: number;
+}
+
+/**
+ * Multi-message debounce: jobs are skipped if either condition holds:
+ *  (a) A NEWER inbound exists in this conversation — that job will produce
+ *      one coherent reply covering this and any earlier rapid-fire messages.
+ *  (b) A NEWER outbound exists since this inbound — the bot has already
+ *      replied to a state that includes this inbound, so this job would
+ *      duplicate, AND would generate a prompt where the conversation ends
+ *      with an `assistant` turn (which Anthropic rejects with 400).
+ */
+async function isStaleInbound(
+  db: Database,
+  conversationId: string,
+  messageId: string,
+): Promise<boolean> {
+  const rows = (await db.execute<{ stale: boolean }>(
+    sql`
+      SELECT EXISTS (
+        SELECT 1
+        FROM messages newer
+        INNER JOIN messages self ON self.id = ${messageId}::uuid
+        WHERE newer.conversation_id = ${conversationId}::uuid
+          AND newer.sent_at > self.sent_at
+          AND newer.direction IN ('inbound', 'outbound')
+      ) AS stale
+    `,
+  )) as unknown as Array<{ stale: boolean }>;
+  return rows[0]?.stale === true;
+}
+
+export function startInboundWorker(opts: InboundWorkerOptions): Worker<InboundJobData> {
+  const connection = redisConnectionFromUrl(opts.redisUrl);
+  const worker = new Worker<InboundJobData>(
+    QUEUE.inbound,
+    async (job) => {
+      const start = performance.now();
+      opts.log.info("inbound job picked up", {
+        conversation_id: job.data.conversationId,
+        message_id: job.data.messageId,
+      });
+      if (await isStaleInbound(opts.db, job.data.conversationId, job.data.messageId)) {
+        opts.log.info("inbound job skipped: newer inbound exists", {
+          conversation_id: job.data.conversationId,
+          message_id: job.data.messageId,
+          elapsed_ms: Math.round(performance.now() - start),
+        });
+        return { kind: "silent", reason: "stale_inbound" };
+      }
+      // Acquire per-conversation lock to prevent duplicate-outbound race
+      // when two jobs from the same conversation fire in parallel (saw
+      // "Cash or mortgage?" sent twice in production 2026-05-10). The lock
+      // serializes processing per conversation; concurrency across DIFFERENT
+      // conversations still works.
+      const lock = await acquireConvLock(job.data.conversationId, opts.log);
+      if (!lock) {
+        opts.log.info("inbound job skipped: concurrent processing on same conversation", {
+          conversation_id: job.data.conversationId,
+          message_id: job.data.messageId,
+          elapsed_ms: Math.round(performance.now() - start),
+        });
+        return { kind: "silent", reason: "concurrent_processing" };
+      }
+      try {
+        const result = await runAgent({
+          db: opts.db,
+          log: opts.log,
+          conversationId: job.data.conversationId,
+          messageId: job.data.messageId,
+          interactive: job.data.interactive ?? null,
+        });
+        opts.log.info("inbound job done", {
+          conversation_id: job.data.conversationId,
+          message_id: job.data.messageId,
+          result_kind: result.kind,
+          elapsed_ms: Math.round(performance.now() - start),
+        });
+        return result;
+      } finally {
+        await lock.release();
+      }
+    },
+    {
+      connection,
+      concurrency: opts.concurrency ?? 4,
+    },
+  );
+
+  worker.on("failed", (job, err) => {
+    opts.log.error("inbound job failed", {
+      job_id: job?.id,
+      err: err instanceof Error ? err.message : String(err),
+    });
+  });
+
+  return worker;
+}

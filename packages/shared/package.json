@@ -1,0 +1,21 @@
+{
+  "name": "@whatsappos/shared",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./env": "./src/env.ts",
+    "./types": "./src/types.ts",
+    "./logger": "./src/logger.ts",
+    "./queues": "./src/queues.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --build --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "zod": "^3.24.1"
+  }
+}

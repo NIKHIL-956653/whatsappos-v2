@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+<meta name="theme-color" content="#0B4A3A">
+<title>WhatsApp OS — Project Explainer</title>
+<style>
+  :root {
+    --green: #0B4A3A;
+    --green-light: #146B54;
+    --green-bg: #E8F2EE;
+    --terracotta: #D4623E;
+    --terracotta-bg: #FBEBE2;
+    --amber: #B45309;
+    --amber-bg: #FEF3C7;
+    --red: #B91C1C;
+    --red-bg: #FDE2E2;
+    --blue: #0369A1;
+    --blue-bg: #E0F2FE;
+    --purple: #6D28D9;
+    --purple-bg: #EDE9FE;
+    --grey: #6B7280;
+    --grey-bg: #F3F4F6;
+    --ink: #111827;
+    --ink-soft: #374151;
+    --line: #E5E7EB;
+    --bg: #FAFAF7;
+    --card: #FFFFFF;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #F3F4F6;
+      --ink-soft: #D1D5DB;
+      --line: #374151;
+      --bg: #0F1714;
+      --card: #1A2420;
+      --green-bg: #163A2E;
+      --amber-bg: #3A2C0E;
+      --red-bg: #3A1717;
+      --blue-bg: #0C2A3F;
+      --purple-bg: #1F1437;
+      --terracotta-bg: #3A1F11;
+      --grey-bg: #1F2937;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 32px 20px 80px;
+  }
+  header.hero {
+    background: linear-gradient(135deg, var(--green) 0%, var(--green-light) 100%);
+    color: white;
+    border-radius: 16px;
+    padding: 28px 28px;
+    margin-bottom: 24px;
+    box-shadow: 0 8px 24px rgba(11, 74, 58, 0.15);
+  }
+  header.hero h1 {
+    margin: 0 0 6px;
+    font-size: 26px;
+    letter-spacing: -0.02em;
+  }
+  header.hero p { margin: 0; opacity: 0.92; font-size: 14px; }
+  header.hero .crumb {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 12px;
+    font-size: 12px;
+    opacity: 0.85;
+  }
+  header.hero .crumb a {
+    color: white;
+    text-decoration: none;
+    border-bottom: 1px dotted rgba(255,255,255,0.5);
+  }
+  header.hero .crumb a:hover { border-bottom-style: solid; }
+
+  /* Diagram card */
+  .diagram-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-bottom: 24px;
+    overflow-x: auto;
+  }
+  .diagram-card h2 {
+    margin: 0 0 4px;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-soft);
+  }
+  .diagram-card .hint {
+    margin: 0 0 14px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .diagram-wrap {
+    position: relative;
+    min-width: 1100px;
+  }
+  svg.flow {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  svg.flow .node {
+    cursor: pointer;
+    transition: filter 0.15s ease, transform 0.15s ease;
+  }
+  svg.flow .node:hover { filter: brightness(1.08); }
+  svg.flow .node-box {
+    stroke-width: 2;
+    rx: 10;
+    ry: 10;
+  }
+  svg.flow .node-label {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    text-anchor: middle;
+    pointer-events: none;
+  }
+  svg.flow .node-sub {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 10px;
+    font-weight: 400;
+    text-anchor: middle;
+    pointer-events: none;
+    opacity: 0.8;
+  }
+  svg.flow .arrow {
+    fill: none;
+    stroke: var(--ink-soft);
+    stroke-width: 1.5;
+    opacity: 0.6;
+  }
+  svg.flow .arrow.bi { stroke-dasharray: 4 3; }
+  svg.flow .lane-label {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    fill: var(--ink-soft);
+    opacity: 0.6;
+  }
+  svg.flow .lane-bg {
+    fill: var(--grey-bg);
+    opacity: 0.35;
+  }
+
+  /* Tooltip */
+  #tooltip {
+    position: fixed;
+    z-index: 1000;
+    pointer-events: none;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    max-width: 320px;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--ink);
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.12s ease, transform 0.12s ease;
+  }
+  #tooltip.visible { opacity: 1; transform: translateY(0); }
+  #tooltip .tip-title {
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: var(--ink);
+  }
+  #tooltip .tip-kind {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 1px 6px;
+    border-radius: 6px;
+    margin-bottom: 6px;
+  }
+  .kind-actor { background: var(--blue-bg); color: var(--blue); }
+  .kind-internal { background: var(--green-bg); color: var(--green); }
+  .kind-external { background: var(--terracotta-bg); color: var(--terracotta); }
+  .kind-data { background: var(--purple-bg); color: var(--purple); }
+  .kind-cron { background: var(--grey-bg); color: var(--grey); }
+
+  /* Legend */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+  }
+  .legend .swatch {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--ink-soft);
+  }
+  .legend .swatch::before {
+    content: "";
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    border: 2px solid;
+  }
+  .legend .swatch.actor::before { background: var(--blue-bg); border-color: var(--blue); }
+  .legend .swatch.internal::before { background: var(--green-bg); border-color: var(--green); }
+  .legend .swatch.external::before { background: var(--terracotta-bg); border-color: var(--terracotta); }
+  .legend .swatch.data::before { background: var(--purple-bg); border-color: var(--purple); }
+  .legend .swatch.cron::before { background: var(--grey-bg); border-color: var(--grey); }
+
+  /* Explanation section */
+  .explain-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-bottom: 18px;
+  }
+  .explain-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .explain-head h2 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-soft);
+  }
+  .toggle {
+    display: inline-flex;
+    background: var(--grey-bg);
+    border-radius: 999px;
+    padding: 3px;
+    border: 1px solid var(--line);
+  }
+  .toggle button {
+    border: 0;
+    background: transparent;
+    color: var(--ink-soft);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .toggle button.active {
+    background: var(--green);
+    color: white;
+  }
+
+  .stage {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin-bottom: 12px;
+  }
+  .stage:last-child { margin-bottom: 0; }
+  .stage h3 {
+    margin: 0 0 6px;
+    font-size: 15px;
+    color: var(--ink);
+  }
+  .stage h3 .stage-num {
+    display: inline-block;
+    width: 22px;
+    height: 22px;
+    line-height: 22px;
+    text-align: center;
+    background: var(--green);
+    color: white;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 700;
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+  .stage p { margin: 0; font-size: 13.5px; color: var(--ink-soft); }
+  .stage .nontech, .stage .tech { display: none; }
+  .stage.show-nontech .nontech { display: block; }
+  .stage.show-tech .tech { display: block; }
+  .stage .tech code {
+    background: var(--grey-bg);
+    color: var(--ink);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 12.5px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  .footer-link {
+    text-align: center;
+    margin-top: 26px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .footer-link a {
+    color: var(--green);
+    text-decoration: none;
+    border-bottom: 1px dotted var(--green);
+  }
+  .footer-link a:hover { border-bottom-style: solid; }
+
+  /* Sticky toggle on scroll */
+  .explain-head {
+    position: sticky;
+    top: 0;
+    background: var(--card);
+    z-index: 5;
+    padding: 14px 0;
+    margin-top: -14px;
+  }
+
+  @media (max-width: 720px) {
+    .container { padding: 20px 14px 60px; }
+    header.hero h1 { font-size: 22px; }
+    .diagram-wrap { min-width: 980px; }
+    .explain-head h2 { font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="hero">
+    <div class="crumb">
+      <a href="/status">&larr; Back to Status</a>
+    </div>
+    <h1>Project Explainer</h1>
+    <p>Diagram + 8-stage walkthrough of how a WhatsApp message flows through the system. Hover any element to learn what it does. Toggle the explanation between non-technical and technical views.</p>
+  </header>
+
+  <!-- DIAGRAM -->
+  <section class="diagram-card">
+    <h2>System diagram</h2>
+    <p class="hint">Hover any box to see what it does. Solid arrows are one-way; dashed arrows are bi-directional.</p>
+    <div class="diagram-wrap">
+      <svg class="flow" viewBox="0 0 1200 760" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#374151" opacity="0.6"/>
+          </marker>
+        </defs>
+
+        <!-- Swim lane backgrounds -->
+        <rect class="lane-bg" x="20" y="50" width="1160" height="140" />
+        <text class="lane-label" x="34" y="68">LEAD CONVERSATION (INBOUND)</text>
+
+        <rect class="lane-bg" x="20" y="210" width="1160" height="230" />
+        <text class="lane-label" x="34" y="228">PROCESSING (WORKER + AI)</text>
+
+        <rect class="lane-bg" x="20" y="460" width="1160" height="120" />
+        <text class="lane-label" x="34" y="478">OUTBOUND + RECIPIENTS</text>
+
+        <rect class="lane-bg" x="20" y="600" width="1160" height="140" />
+        <text class="lane-label" x="34" y="618">OPERATOR + BACKGROUND</text>
+
+        <!-- ROW 1: Inbound flow -->
+        <g class="node" data-kind="actor" data-title="Lead's phone (WhatsApp)" data-body="The Dubai property buyer or renter. Sends inbound messages to the brokerage's Twilio WhatsApp number. Receives all replies from the bot here.">
+          <rect class="node-box" x="50" y="90" width="130" height="70" fill="var(--blue-bg)" stroke="var(--blue)"/>
+          <text class="node-label" x="115" y="121" fill="var(--blue)">Lead phone</text>
+          <text class="node-sub" x="115" y="138" fill="var(--blue)">WhatsApp</text>
+        </g>
+
+        <path class="arrow" d="M 180 125 L 220 125" marker-end="url(#arrow)"/>
+
+        <g class="node" data-kind="external" data-title="Twilio (inbound webhook)" data-body="Twilio receives the lead's WhatsApp message, packages it as a JSON payload, and POSTs it to our /twilio/inbound endpoint. Also handles voice notes (audio) and images (media URLs).">
+          <rect class="node-box" x="220" y="90" width="130" height="70" fill="var(--terracotta-bg)" stroke="var(--terracotta)"/>
+          <text class="node-label" x="285" y="121" fill="var(--terracotta)">Twilio</text>
+          <text class="node-sub" x="285" y="138" fill="var(--terracotta)">inbound webhook</text>
+        </g>
+
+        <path class="arrow" d="M 350 125 L 390 125" marker-end="url(#arrow)"/>
+
+        <g class="node" data-kind="internal" data-title="API process (Hono + Bun)" data-body="The fast HTTP server. Verifies the Twilio signature, classifies sender as lead vs agent, runs STOP keyword scan + AI-paused check, then enqueues the job to Redis. Responds to Twilio in under 1 second.">
+          <rect class="node-box" x="390" y="90" width="130" height="70" fill="var(--green-bg)" stroke="var(--green)"/>
+          <text class="node-label" x="455" y="121" fill="var(--green)">API process</text>
+          <text class="node-sub" x="455" y="138" fill="var(--green)">Hono + Bun</text>
+        </g>
+
+        <path class="arrow" d="M 520 125 L 560 125" marker-end="url(#arrow)"/>
+
+        <g class="node" data-kind="data" data-title="Redis queue (BullMQ)" data-body="Holds the job until the worker is ready to process it. Hosted on Upstash. Also implements the 8-second debounce: rapid bursts of messages get bundled into one batch before the worker picks them up.">
+          <rect class="node-box" x="560" y="90" width="130" height="70" fill="var(--purple-bg)" stroke="var(--purple)"/>
+          <text class="node-label" x="625" y="121" fill="var(--purple)">Redis queue</text>
+          <text class="node-sub" x="625" y="138" fill="var(--purple)">BullMQ (Upstash)</text>
+        </g>
+
+        <path class="arrow" d="M 625 160 L 625 240" marker-end="url(#arrow)"/>
+
+        <!-- ROW 2: Worker + AI -->
+        <g class="node" data-kind="internal" data-title="Worker process" data-body="The slow-but-smart processor. Runs cost cap checks (H1, H2), normalizes inputs (calls Whisper for voice, vision for images), runs the agent loop, then anti-hallucination post-checks. One worker process actually runs 9 different BullMQ workers in parallel inside it.">
+          <rect class="node-box" x="500" y="240" width="250" height="170" fill="var(--green-bg)" stroke="var(--green)" rx="12"/>
+          <text class="node-label" x="625" y="270" fill="var(--green)">Worker process</text>
+          <text class="node-sub" x="625" y="288" fill="var(--green)">9 BullMQ workers</text>
+          <line x1="520" y1="298" x2="730" y2="298" stroke="var(--green)" stroke-width="1" opacity="0.4"/>
+          <text class="node-sub" x="625" y="318" fill="var(--green)">cost caps · normalize</text>
+          <text class="node-sub" x="625" y="334" fill="var(--green)">agent loop · post-checks</text>
+          <text class="node-sub" x="625" y="350" fill="var(--green)">two-phase send (H4)</text>
+          <text class="node-sub" x="625" y="370" fill="var(--green)" font-style="italic">whatsappos-inbound</text>
+        </g>
+
+        <!-- Worker to AI services (right side) -->
+        <path class="arrow bi" d="M 750 280 L 820 280" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+        <g class="node" data-kind="external" data-title="Whisper (OpenAI)" data-body="Speech-to-text for WhatsApp voice notes. Auto-detects EN/AR/HI/other. Called only when MessageType=audio. Cost-capped via H1/H2 before each call (PR #11).">
+          <rect class="node-box" x="820" y="245" width="120" height="60" fill="var(--terracotta-bg)" stroke="var(--terracotta)"/>
+          <text class="node-label" x="880" y="272" fill="var(--terracotta)">Whisper</text>
+          <text class="node-sub" x="880" y="288" fill="var(--terracotta)">OpenAI · voice</text>
+        </g>
+
+        <path class="arrow bi" d="M 750 320 L 820 320" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+        <g class="node" data-kind="external" data-title="Sonnet 4.6 (Anthropic)" data-body="The brain. Reads conversation + 13 tools, decides what to do, writes the reply. Loop iterates with tool calls until done. Prompt caching cuts cost by ~70% on long conversations. Max 512 output tokens for latency.">
+          <rect class="node-box" x="820" y="305" width="120" height="60" fill="var(--terracotta-bg)" stroke="var(--terracotta)"/>
+          <text class="node-label" x="880" y="332" fill="var(--terracotta)">Sonnet 4.6</text>
+          <text class="node-sub" x="880" y="348" fill="var(--terracotta)">Anthropic · brain</text>
+        </g>
+
+        <path class="arrow bi" d="M 750 360 L 820 360" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+        <g class="node" data-kind="external" data-title="Haiku 4.5 (Anthropic)" data-body="The cheap classifier. Detects language (EN/AR/HI), flags spam/abuse, generates lead analyser summaries, parses free-text REASSIGN, runs the anti-hallucination grounding guard. ~5x cheaper than Sonnet.">
+          <rect class="node-box" x="820" y="365" width="120" height="60" fill="var(--terracotta-bg)" stroke="var(--terracotta)"/>
+          <text class="node-label" x="880" y="392" fill="var(--terracotta)">Haiku 4.5</text>
+          <text class="node-sub" x="880" y="408" fill="var(--terracotta)">Anthropic · classifier</text>
+        </g>
+
+        <!-- Worker to DB (down) -->
+        <path class="arrow bi" d="M 625 410 L 625 470" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+
+        <!-- Worker to Twilio outbound (right) -->
+        <path class="arrow" d="M 750 280 Q 830 280 950 280 L 950 510" marker-end="url(#arrow)"/>
+
+        <!-- ROW 3: Outbound + recipients -->
+        <g class="node" data-kind="data" data-title="Supabase (Postgres + pgvector + Storage)" data-body="The source of truth. Holds brokerages, agents, listings, leads, messages, viewings, EOIs, off-plan projects, audit logs. pgvector powers listing semantic search. Storage holds brochure PDFs. One project per brokerage (decision #7).">
+          <rect class="node-box" x="500" y="470" width="250" height="60" fill="var(--purple-bg)" stroke="var(--purple)"/>
+          <text class="node-label" x="625" y="497" fill="var(--purple)">Supabase</text>
+          <text class="node-sub" x="625" y="513" fill="var(--purple)">Postgres + pgvector + Storage</text>
+        </g>
+
+        <g class="node" data-kind="external" data-title="Twilio (outbound)" data-body="Sends WhatsApp messages from the brokerage's number. For session messages, sends raw text. For out-of-session or operator notifications, sends pre-approved Twilio Content templates. Two-phase send protocol (H4) prevents lost outbounds.">
+          <rect class="node-box" x="890" y="500" width="130" height="60" fill="var(--terracotta-bg)" stroke="var(--terracotta)"/>
+          <text class="node-label" x="955" y="527" fill="var(--terracotta)">Twilio</text>
+          <text class="node-sub" x="955" y="543" fill="var(--terracotta)">outbound</text>
+        </g>
+
+        <path class="arrow" d="M 1020 510 L 1075 510" marker-end="url(#arrow)"/>
+
+        <g class="node" data-kind="actor" data-title="Lead's phone (reply received)" data-body="Same lead as the inbound side. Receives the bot's reply, including the per-listing RERA Trakheesi permit footer when a specific listing is quoted (Dubai compliance).">
+          <rect class="node-box" x="1075" y="475" width="105" height="50" fill="var(--blue-bg)" stroke="var(--blue)"/>
+          <text class="node-label" x="1127" y="500" fill="var(--blue)">Lead reply</text>
+          <text class="node-sub" x="1127" y="515" fill="var(--blue)">WhatsApp</text>
+        </g>
+
+        <path class="arrow" d="M 955 560 L 1075 590" marker-end="url(#arrow)"/>
+
+        <!-- ROW 4: Operator + background -->
+        <g class="node" data-kind="actor" data-title="Agent's phone (operator notifications)" data-body="Real-estate agent at the brokerage. Receives viewing-confirm DMs as Twilio Content templates with [CONFIRM] [REASSIGN] [CANCEL] buttons. Replies route back via the same brokerage number (decision #9, single-number) into agent-actions.ts.">
+          <rect class="node-box" x="1075" y="555" width="105" height="50" fill="var(--blue-bg)" stroke="var(--blue)"/>
+          <text class="node-label" x="1127" y="580" fill="var(--blue)">Agent</text>
+          <text class="node-sub" x="1127" y="595" fill="var(--blue)">team member</text>
+        </g>
+
+        <path class="arrow" d="M 955 560 L 1075 660" marker-end="url(#arrow)"/>
+
+        <g class="node" data-kind="actor" data-title="Broker's phone (admin alerts)" data-body="Brokerage owner/admin. Receives lead-escalation alerts, PII-deletion approvals, cost-cap warnings, AI-paused alerts, daily summaries, system health alerts. All via Twilio Content templates per decision #8.">
+          <rect class="node-box" x="1075" y="625" width="105" height="50" fill="var(--blue-bg)" stroke="var(--blue)"/>
+          <text class="node-label" x="1127" y="650" fill="var(--blue)">Broker</text>
+          <text class="node-sub" x="1127" y="665" fill="var(--blue)">admin</text>
+        </g>
+
+        <!-- Dashboard (operator side) -->
+        <g class="node" data-kind="actor" data-title="Operator dashboard (PWA)" data-body="The brokerage's daily-driver web app. Sidebar with Home / Leads / Agents / Listings / Off-plan / EOIs / Escalations / Settings. Mobile-installable as PWA. Role-based: admin vs agent. Includes the AI-powered Lead Analyser magic button.">
+          <rect class="node-box" x="50" y="630" width="180" height="80" fill="var(--blue-bg)" stroke="var(--blue)"/>
+          <text class="node-label" x="140" y="660" fill="var(--blue)">Operator dashboard</text>
+          <text class="node-sub" x="140" y="678" fill="var(--blue)">PWA (admin + agent)</text>
+          <text class="node-sub" x="140" y="694" fill="var(--blue)" font-style="italic">/dashboard/&lt;slug&gt;</text>
+        </g>
+
+        <path class="arrow bi" d="M 230 670 L 390 670 L 390 160" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+
+        <!-- Background crons cluster -->
+        <g class="node" data-kind="cron" data-title="Background crons (9 workers)" data-body="Running on timers inside the same Railway service: viewing-timeout (30/45/60 min escalations), viewing-reconfirmation (24h+2h reminders), followup (T+24h/72h/7d silent-lead re-engagement), listing-status (5-min scan), daily-report (8am Dubai cron), cost-alert (15-min, 80% threshold), ai-health (5-min API pings), pending-recovery (30-sec stuck-message catch), portal-inbound (Postmark webhook for portal email-bridge).">
+          <rect class="node-box" x="290" y="630" width="690" height="80" fill="var(--grey-bg)" stroke="var(--grey)"/>
+          <text class="node-label" x="635" y="660" fill="var(--grey)">Background crons (9 workers, all respect AI-paused + cost caps)</text>
+          <text class="node-sub" x="635" y="680" fill="var(--grey)">viewing-timeout · viewing-reconfirmation · followup · listing-status · daily-report</text>
+          <text class="node-sub" x="635" y="696" fill="var(--grey)">cost-alert · ai-health · pending-recovery · portal-inbound</text>
+        </g>
+
+      </svg>
+    </div>
+
+    <div class="legend">
+      <span class="swatch actor">Actor (lead, agent, broker, dashboard)</span>
+      <span class="swatch internal">Our code (API, worker)</span>
+      <span class="swatch external">External service (Twilio, Anthropic, OpenAI)</span>
+      <span class="swatch data">Data layer (Redis, Supabase)</span>
+      <span class="swatch cron">Background cron</span>
+    </div>
+  </section>
+
+  <!-- EXPLANATION SECTION -->
+  <section class="explain-card">
+    <div class="explain-head">
+      <h2>8-stage walkthrough</h2>
+      <div class="toggle" role="tablist" aria-label="Explanation depth">
+        <button id="btn-nontech" class="active" aria-pressed="true">Non-technical</button>
+        <button id="btn-tech" aria-pressed="false">Technical</button>
+      </div>
+    </div>
+
+    <div class="stage show-nontech" data-stage="1">
+      <h3><span class="stage-num">1</span>Inbound + pre-check gauntlet</h3>
+      <p class="nontech">When a lead WhatsApps the brokerage, the message first runs through eight safety checks before any AI is touched: is this really from Twilio (signature check), is the sender a lead or an agent, did they type STOP to opt out, has the broker paused the AI, is consent OK, are we under the daily spending limit, are we under the per-conversation limit, and is media (voice or photo) under the media cost limit. Only if all eight pass does the message reach the AI brain.</p>
+      <p class="tech">API path (<code>apps/api/src/routes/twilio-inbound.ts</code>) verifies <code>X-Twilio-Signature</code>, queries <code>agents.phone</code> to route lead vs agent, scans body for <code>STOP/UNSUBSCRIBE/CANCEL/END/QUIT</code>, checks <code>brokerages.ai_paused</code>, then enqueues to the <code>whatsappos-inbound</code> queue. The worker then runs <code>consent.ts</code> (<code>brokerages.consent_mode</code>), calls RPCs <code>check_daily_anthropic_spend_cap</code> (H1) and <code>check_per_conversation_hourly_cost</code> (H2), and PR #11 wraps the same caps around each Whisper + Sonnet vision call inside <code>input-normalize.ts</code>.</p>
+    </div>
+
+    <div class="stage show-nontech" data-stage="2">
+      <h3><span class="stage-num">2</span>Input normalization + 8-second debounce</h3>
+      <p class="nontech">WhatsApp leads send all kinds of inputs: text, voice notes, photos, or several rapid messages back-to-back. Everything is converted to clean text first. Voice notes go through OpenAI Whisper. Photos get described by Claude vision. And we wait 8 seconds for the lead to finish typing before responding, so rapid-fire bursts get bundled into ONE reply.</p>
+      <p class="tech"><code>apps/worker/src/agent/input-normalize.ts</code>: Whisper for <code>MessageType=audio</code>, <code>lib/vision.ts</code> <code>describeImage()</code> for <code>MessageType=image</code>. Cost caps applied before each paid call. 8-second BullMQ delayed-job debounce: new messages cancel the pending job and re-enqueue with a fresh 8s delay. Whisper writes to <code>cost_tracking.whisper_*</code> via <code>recordWhisperCost</code>; vision via existing <code>recordAnthropicCost</code>. Per locked decision #11. Debounce window is configurable as <code>brokerages.debounce_seconds</code>.</p>
+    </div>
+
+    <div class="stage show-nontech" data-stage="3">
+      <h3><span class="stage-num">3</span>Agent loop (Sonnet 4.6 + tools)</h3>
+      <p class="nontech">Sonnet 4.6 reads the entire conversation plus a long instruction sheet (the system prompt) plus a list of 13 things it can do (the "tools"). It picks tools one at a time or in parallel: search listings, ask a budget question, propose a viewing, escalate to a human, and so on. After enough back-and-forth it writes the final reply. Prompt caching makes repeat questions ~70% cheaper. The lighter Haiku model runs side-tasks like detecting the lead's language or flagging spam.</p>
+      <p class="tech"><code>apps/worker/src/agent/run.ts</code> wraps Sonnet 4.6 with <code>cache_control</code> markers on system prompt + tool catalog + interpolated brokerage variables; <code>max_tokens: 512</code> for latency; parallel tool dispatch via <code>Promise.all</code>. 13 tools in <code>tool-handlers.ts</code>: <code>search_listings</code> (pgvector semantic match), <code>request_viewing</code> (H3 fallback chain via <code>find_round_robin_agent</code> RPC), 3 picker tools (<code>ask_intent</code>, <code>ask_transaction_type</code>, <code>ask_budget_range</code>), 4 off-plan tools (<code>get_matching_off_plan</code>, <code>send_brochures</code>, <code>ask_eoi_interest</code>, <code>capture_eoi</code>), 2 escalation tools (<code>escalate_to_human</code>, <code>escalate_to_mortgage_advisor</code>), and <code>get_conversation_context</code> (H5 anonymization). Haiku 4.5 handles language detection, spam classifier, lead analyser, REASSIGN parser, grounding-guard.</p>
+    </div>
+
+    <div class="stage show-nontech" data-stage="4">
+      <h3><span class="stage-num">4</span>Outbound send + anti-hallucination guard</h3>
+      <p class="nontech">Before any reply leaves the system, we double-check the bot didn't invent any listing IDs or prices that aren't in our database. Then we save the reply, send it through Twilio, and update our record with the delivery ID. If anything fails along the way, a recovery cron picks it up within 30 seconds and retries. For Dubai compliance, the listing's RERA Trakheesi permit number is automatically appended to the reply when a specific property is quoted.</p>
+      <p class="tech"><code>apps/worker/src/agent/post-checks.ts</code> runs the Haiku-powered grounding-guard: regex-extract listing IDs + prices, cross-reference <code>grounded_listing_ids</code> against this turn's tool results AND full conversation history. Per H4, <code>sendWhatsAppTwoPhase</code> writes <code>messages</code> row with <code>status='pending'</code>, calls Twilio OUTSIDE the txn, updates row with <code>twilio_sid</code> + <code>status='sent'</code>. <code>messages.grounded_listing_ids</code> + <code>messages.agent_action_json</code> populated per operational rule #6. Per-listing RERA Trakheesi permit auto-appended. <code>pending-recovery</code> cron scans <code>pending AND created_at &lt; NOW() - 60s</code> every 30s.</p>
+    </div>
+
+    <div class="stage show-nontech" data-stage="5">
+      <h3><span class="stage-num">5</span>Operator notifications (Slack &rarr; WhatsApp)</h3>
+      <p class="nontech">When the bot needs a human (to confirm a viewing, escalate a complaint, approve PII deletion, or alert on a problem), it WhatsApps the right person on the team. The brokerage's one number handles both customer chats AND team alerts. Agents tap buttons or reply with free-text, and the system links their button-tap back to the specific viewing the bot was asking about. Per decision #8, Slack is deprecated as a notification channel.</p>
+      <p class="tech"><code>apps/worker/src/lib/notifications.ts</code> is the abstraction; <code>wa-operator-send.ts</code> directly invokes Twilio Content templates: <code>agent_viewing_confirm</code>, <code>lead_escalation_alert</code>, <code>pii_deletion_approval</code>, <code>broker_admin_alert</code>. Agent-side inbound is routed by phone-match in <code>twilio-inbound.ts</code> &rarr; <code>agent-actions.ts</code>. Button-tap correlation via Twilio's <code>OriginalRepliedMessageSid</code> &harr; <code>viewing_confirmations.provider_message_id</code>. Free-text REASSIGN parsed by Haiku with confidence threshold. Slack legacy path still wired in <code>notifications.ts</code> for back-compat; UI option removed 2026-05-20.</p>
+    </div>
+
+    <div class="stage show-nontech" data-stage="6">
+      <h3><span class="stage-num">6</span>Background crons (9 timer-based workers)</h3>
+      <p class="nontech">Nine separate workers run on timers in the background. They chase agents who don't confirm viewings, remind leads the day before and 2 hours before their viewing, re-engage silent leads at day 1/3/7, notify leads when a listing they liked changes status, send the broker a daily WhatsApp summary, alert when AI spend gets close to the cap, ping the APIs to detect outages, pick up any stuck outbound messages, and receive portal lead emails from Bayut/PF/Dubizzle.</p>
+      <p class="tech">9 BullMQ workers under <code>apps/worker/src/workers/</code>: <code>inbound</code>, <code>viewing-timeout</code> (30/45/60 min escalations), <code>viewing-reconfirmation</code> (24h+2h reminders with <code>reminder_24h_sent_at</code> + <code>reminder_2h_sent_at</code> partial indexes), <code>followup</code> (T+24h/72h/7d), <code>listing-status</code> (5-min scan of <code>listings.updated_at</code>), <code>daily-report</code> (8am Dubai cron), <code>cost-alert</code> (15-min, 80% threshold), <code>ai-health</code> (5-min pings to Anthropic/Whisper/Twilio), <code>pending-recovery</code> (30s stuck-outbound scan), <code>portal-inbound</code> (Postmark webhook; Day 1+2 shipped, Day 3+ parsers blocked on Postmark setup).</p>
+    </div>
+
+    <div class="stage show-nontech" data-stage="7">
+      <h3><span class="stage-num">7</span>Adjacent flows (off-plan EOI · mortgage · intent · multi-language)</h3>
+      <p class="nontech">Four specialized branches off the main flow. (1) Off-plan inquiries trigger a 7-step branch ending in an Expression of Interest capture (no auto-register, no chat KYC, no chat deposit). (2) Leads who mention mortgages get routed to the broker's chosen mortgage advisor for a referral fee. (3) Buy-ready leads get an investor-vs-end-user picker that drives different qualification questions. (4) The whole system speaks English, Arabic, or Hindi automatically based on what the lead writes.</p>
+      <p class="tech"><strong>Off-plan:</strong> <code>expressions_of_interest</code> table + <code>ask_eoi_interest</code> (3-button picker via <code>eoi_interest_picker</code> template) + <code>capture_eoi</code> tool. Admin dashboard <code>/dashboard/&lt;slug&gt;/eois</code> with CSV export including brokerage RERA permit. <strong>Mortgage:</strong> <code>escalate_to_mortgage_advisor</code> reads <code>brokerages.mortgage_partner_*</code> (3 cols), writes <code>audit_log.event_type='mortgage_handoff'</code>, falls back on <code>no_partner</code>. <strong>Intent:</strong> <code>leads.intent</code> enum, <code>ask_intent</code> picker, branched system prompts for investor/end_user/exploring. <strong>Multi-language:</strong> <code>SYSTEM_PROMPTS</code> registry in <code>packages/prompts/src/index.ts</code> routes by <code>conversations.detected_language</code> (Haiku detector), 39-row template seed (13 templates &times; 3 languages).</p>
+    </div>
+
+    <div class="stage show-nontech" data-stage="8">
+      <h3><span class="stage-num">8</span>Dashboard + security guards</h3>
+      <p class="nontech">The broker's dashboard is a mobile-installable web app where they manage everything: leads, agents, listings, off-plan, EOIs, viewings, settings. Admin and agent roles control who sees what. A "magic button" gives any conversation an AI-powered summary in seconds. And behind the scenes, 14 layers of security make sure none of this can be exploited.</p>
+      <p class="tech"><code>apps/api/src/routes/dashboard.ts</code> has 30+ routes under <code>/dashboard/&lt;slug&gt;/*</code>. Middleware stack: <code>dashboardAuth</code> (Supabase Auth HttpOnly cookie) &rarr; <code>requireRole("admin"|"agent")</code> &rarr; <code>tenancyGuard()</code> (PR #12). PWA via manifest + service worker + install button. Lead Analyser uses <code>analyse-lead.ts</code> (Haiku 4.5 structured output). May 16 security pass: PR #9 (OAuth refresh-token AES-256-GCM at rest, <code>OAUTH_ENCRYPTION_KEY</code> env), PR #10 (<code>/chat/*</code> 404 in prod via <code>CHAT_DEV_MODE</code>), PR #11 (Whisper+vision cost caps), PR #12 (cross-brokerage tenancy guard), PR #13 (GHA SHA pinning + Dependabot).</p>
+    </div>
+  </section>
+
+  <div class="footer-link">
+    <a href="/status">&larr; Back to the live status dashboard</a>
+  </div>
+</div>
+
+<!-- Tooltip element -->
+<div id="tooltip" role="tooltip" aria-hidden="true"></div>
+
+<script>
+  // Tooltip on hover for SVG nodes
+  (function () {
+    var tip = document.getElementById("tooltip");
+    var nodes = document.querySelectorAll("svg.flow g.node");
+
+    function showTip(e, node) {
+      var title = node.getAttribute("data-title") || "";
+      var body = node.getAttribute("data-body") || "";
+      var kind = node.getAttribute("data-kind") || "";
+      var kindLabel = ({
+        actor: "Actor",
+        internal: "Our code",
+        external: "External service",
+        data: "Data layer",
+        cron: "Background"
+      })[kind] || kind;
+      tip.innerHTML = '<span class="tip-kind kind-' + kind + '">' + kindLabel + '</span>'
+        + '<div class="tip-title">' + title + '</div>'
+        + '<div>' + body + '</div>';
+      tip.classList.add("visible");
+      moveTip(e);
+    }
+    function hideTip() {
+      tip.classList.remove("visible");
+    }
+    function moveTip(e) {
+      var pad = 14;
+      var w = tip.offsetWidth;
+      var h = tip.offsetHeight;
+      var x = e.clientX + pad;
+      var y = e.clientY + pad;
+      if (x + w + 8 > window.innerWidth) x = e.clientX - w - pad;
+      if (y + h + 8 > window.innerHeight) y = e.clientY - h - pad;
+      if (x < 4) x = 4;
+      if (y < 4) y = 4;
+      tip.style.left = x + "px";
+      tip.style.top = y + "px";
+    }
+    nodes.forEach(function (n) {
+      n.addEventListener("mouseenter", function (e) { showTip(e, n); });
+      n.addEventListener("mousemove", moveTip);
+      n.addEventListener("mouseleave", hideTip);
+      n.addEventListener("focus", function (e) { showTip(e, n); });
+      n.addEventListener("blur", hideTip);
+      // Tab-accessibility
+      n.setAttribute("tabindex", "0");
+      n.setAttribute("role", "img");
+      n.setAttribute("aria-label", n.getAttribute("data-title"));
+    });
+  })();
+
+  // Non-technical / Technical toggle
+  (function () {
+    var btnNon = document.getElementById("btn-nontech");
+    var btnTech = document.getElementById("btn-tech");
+    var stages = document.querySelectorAll(".stage");
+
+    function setMode(mode) {
+      stages.forEach(function (s) {
+        s.classList.remove("show-nontech", "show-tech");
+        s.classList.add(mode === "tech" ? "show-tech" : "show-nontech");
+      });
+      btnNon.classList.toggle("active", mode !== "tech");
+      btnTech.classList.toggle("active", mode === "tech");
+      btnNon.setAttribute("aria-pressed", mode !== "tech" ? "true" : "false");
+      btnTech.setAttribute("aria-pressed", mode === "tech" ? "true" : "false");
+      try { localStorage.setItem("project-explainer-mode", mode); } catch (_) {}
+    }
+
+    btnNon.addEventListener("click", function () { setMode("nontech"); });
+    btnTech.addEventListener("click", function () { setMode("tech"); });
+
+    // Restore on load
+    try {
+      var saved = localStorage.getItem("project-explainer-mode");
+      if (saved === "tech") setMode("tech");
+    } catch (_) {}
+  })();
+</script>
+</body>
+</html>
