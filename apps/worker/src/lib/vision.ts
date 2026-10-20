@@ -1,5 +1,6 @@
 import { type Logger, getEnv } from "@whatsappos/shared";
 import { callAnthropicWithRetry } from "./anthropic";
+import { type TokenUsage, usageFromResponse } from "./cost";
 
 export interface DescribeImageArgs {
   twilioMediaUrl: string;
@@ -15,7 +16,7 @@ export interface DescribeImageResult {
   description: string;
   matchedListingId: string | null;
   /** Token usage from the Sonnet vision call; caller records cost. */
-  usage: { inputTokens: number; outputTokens: number; model: string };
+  usage: TokenUsage & { model: string };
 }
 
 /**
@@ -90,11 +91,7 @@ ${listingsBlock}`;
 
   const block = response.content.find((c) => c.type === "text");
   const raw = block && block.type === "text" ? block.text.trim() : "";
-  const usage = {
-    inputTokens: response.usage?.input_tokens ?? 0,
-    outputTokens: response.usage?.output_tokens ?? 0,
-    model: env.ANTHROPIC_MODEL_BRAIN,
-  };
+  const usage = { ...usageFromResponse(response.usage), model: env.ANTHROPIC_MODEL_BRAIN };
   try {
     const cleaned = raw.replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/i, "");
     const parsed = JSON.parse(cleaned) as {

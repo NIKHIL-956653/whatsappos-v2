@@ -130,6 +130,8 @@ function isTrustedInteractiveReply(args: PreChecksArgs): boolean {
 
 export async function runPreChecks(args: PreChecksArgs): Promise<PreCheckResult> {
   const { ctx, inboundBody, db, log } = args;
+  // Every classifier call below is charged to this conversation (Phase 0).
+  const cost = { db, brokerageId: ctx.brokerageId, conversationId: ctx.conversationId };
 
   // Step 1: STOP keyword
   if (STOP_REGEX.test(inboundBody)) {
@@ -167,7 +169,7 @@ export async function runPreChecks(args: PreChecksArgs): Promise<PreCheckResult>
   // Otherwise Haiku misreads our own button labels like "Start with AI"
   // as injection attempts and silently kills the conversation.
   if (!isTrustedInteractiveReply(args)) {
-    const spam = await classifySpam(inboundBody, { log });
+    const spam = await classifySpam(inboundBody, { log, cost });
     if (spam.spam) {
       await db
         .update(conversations)
@@ -242,7 +244,7 @@ export async function runPreChecks(args: PreChecksArgs): Promise<PreCheckResult>
     ctx.currentStep === "qualifying" ||
     ctx.currentStep === "matching";
   if (!skipNegotiationCheck) {
-    const neg = await classifyNegotiation(inboundBody, { log });
+    const neg = await classifyNegotiation(inboundBody, { log, cost });
     if (neg.category !== "ok") {
       await escalateConversation(db, ctx.conversationId, ctx.leadId, {
         brokerageId: ctx.brokerageId,
@@ -263,7 +265,7 @@ export async function runPreChecks(args: PreChecksArgs): Promise<PreCheckResult>
   }
 
   // Step 9: prompt injection
-  const inj = await classifyInjection(inboundBody, { log });
+  const inj = await classifyInjection(inboundBody, { log, cost });
   if (inj.injection) {
     log.warn("pre-check injection attempt", { conversation_id: ctx.conversationId });
     await escalateConversation(db, ctx.conversationId, ctx.leadId, {
@@ -282,7 +284,7 @@ export async function runPreChecks(args: PreChecksArgs): Promise<PreCheckResult>
   // Step 10 (G11 right-to-erasure): deletion request -> queue in #admin
   // Slack channel for Sai's approval; do NOT auto-delete. Returns silent
   // so the lead doesn't get an automated reply confirming deletion.
-  const del = await classifyDeletionRequest(inboundBody, { log });
+  const del = await classifyDeletionRequest(inboundBody, { log, cost });
   if (del.deletion_request) {
     log.warn("pre-check deletion request detected", {
       conversation_id: ctx.conversationId,

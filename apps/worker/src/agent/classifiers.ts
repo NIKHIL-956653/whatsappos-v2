@@ -1,6 +1,8 @@
 import type Anthropic from "@anthropic-ai/sdk";
+import type { Database } from "@whatsappos/db";
 import { type Logger, getEnv } from "@whatsappos/shared";
 import { callAnthropicWithRetry } from "../lib/anthropic";
+import { recordAnthropicCost, usageFromResponse } from "../lib/cost";
 
 /**
  * Haiku-backed classifiers used by the pre-check chain and consent gate.
@@ -12,9 +14,22 @@ import { callAnthropicWithRetry } from "../lib/anthropic";
  * legitimate leads. The agent loop itself has its own H1/H2/outage guards.
  */
 
+/** Where to charge a classifier call. */
+export interface ClassifierCostContext {
+  db: Database;
+  brokerageId: string;
+  conversationId: string;
+}
+
 export interface ClassifierOpts {
   log?: Logger;
   client?: Anthropic;
+  /**
+   * When set, the call's token usage is written to cost_tracking so the H1/H2
+   * caps see classifier spend. Before Phase 0 the 4–6 Haiku calls per inbound
+   * were invisible to both caps. Production callers always pass this.
+   */
+  cost?: ClassifierCostContext;
 }
 
 const MAX_TOKENS = 80;
@@ -34,6 +49,23 @@ async function classify(
     },
     { client: opts?.client, log: opts?.log, maxRetries: 1, baseDelayMs: 200 },
   );
+  if (opts?.cost) {
+    // Accounting must never change a classification outcome. A failed insert
+    // is logged and swallowed here; letting it reach the caller's catch would
+    // return the SAFE default and silently skip the check.
+    try {
+      await recordAnthropicCost(opts.cost.db, {
+        brokerageId: opts.cost.brokerageId,
+        conversationId: opts.cost.conversationId,
+        model: env.ANTHROPIC_MODEL_CLASSIFIER,
+        ...usageFromResponse(result.usage),
+      });
+    } catch (err) {
+      opts.log?.warn("classifier cost record failed", {
+        err: err instanceof Error ? err.message : String(err),
+      });
+    }
+  }
   const block = result.content.find((c) => c.type === "text");
   return block && block.type === "text" ? block.text.trim() : "";
 }

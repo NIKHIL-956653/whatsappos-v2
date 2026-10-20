@@ -1,6 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { type Database, sql } from "@whatsappos/db";
 import { type Logger, getEnv } from "@whatsappos/shared";
+import { recordAnthropicCost, usageFromResponse } from "./cost";
 
 /**
  * One-shot Haiku-backed summary of a lead's conversation. Used by the
@@ -134,6 +135,21 @@ ${transcript || "(no messages yet)"}`;
     system: ANALYSIS_SYSTEM,
     messages: [{ role: "user", content: userMessage }],
   });
+
+  // Operator-triggered call with no lead conversation: charge the brokerage
+  // so the H1 daily cap sees it (Phase 0; previously invisible to both caps).
+  try {
+    await recordAnthropicCost(args.db, {
+      brokerageId: args.brokerageId,
+      conversationId: null,
+      model: env.ANTHROPIC_MODEL_CLASSIFIER,
+      ...usageFromResponse(response.usage),
+    });
+  } catch (err) {
+    args.log?.warn("analyse-lead cost record failed", {
+      err: err instanceof Error ? err.message : String(err),
+    });
+  }
 
   const textBlock = response.content.find((c) => c.type === "text");
   const text = (textBlock?.type === "text" ? textBlock.text : "").trim();

@@ -174,6 +174,8 @@ export async function normalizeInbound(
           model: result.usage.model,
           inputTokens: result.usage.inputTokens,
           outputTokens: result.usage.outputTokens,
+          cacheCreationTokens: result.usage.cacheCreationTokens,
+          cacheReadTokens: result.usage.cacheReadTokens,
         });
       } catch (err) {
         args.log?.error("vision failed; will escalate", {
@@ -190,7 +192,10 @@ export async function normalizeInbound(
   let languageConfidence = 0;
   let detectedLanguageRaw: DetectedLanguage | null = null;
   if (effectiveBody.trim()) {
-    const detected = await detectLanguage(effectiveBody, { log: args.log });
+    const detected = await detectLanguage(effectiveBody, {
+      log: args.log,
+      cost: { db: args.db, brokerageId: args.brokerageId, conversationId: args.conversationId },
+    });
     languageConfidence = detected.confidence;
     // confidence 0 is the detector's failure signal (see classifiers.ts) — a
     // verdict we didn't actually get must not be recorded as if we had.
