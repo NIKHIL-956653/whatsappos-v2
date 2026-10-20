@@ -1,5 +1,5 @@
 import { type Database, sql } from "@whatsappos/db";
-import type { AgentContext, AgentContextMessage } from "@whatsappos/shared";
+import type { AgentContext, AgentContextMessage, DetectedLanguage } from "@whatsappos/shared";
 
 /**
  * Loads everything the agent loop needs in one round-trip via the
@@ -81,7 +81,12 @@ function toAgentContextMessage(raw: unknown): AgentContextMessage {
     body: String(obj.body ?? ""),
     bodyAnonymized: obj.body_anonymized === true,
     sentAt: String(obj.sent_at ?? ""),
+    languageDetected: toDetectedLanguage(obj.language_detected),
   };
+}
+
+function toDetectedLanguage(value: unknown): DetectedLanguage | null {
+  return value === "en" || value === "ar" || value === "hi" || value === "other" ? value : null;
 }
 
 function pickLanguage(value: unknown, fallback: unknown): "en" | "ar" | "hi" {

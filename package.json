@@ -3,11 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "whatsappOS V2 by Thretrix — WhatsApp AI lead concierge for Dubai real estate (English + Arabic)",
-  "workspaces": [
-    "apps/*",
-    "packages/*",
-    "tools"
-  ],
+  "workspaces": ["apps/*", "packages/*", "tools"],
   "scripts": {
     "dev:api": "bun --hot run apps/api/src/index.ts",
     "dev:worker": "bun --watch run apps/worker/src/index.ts",

@@ -1,5 +1,5 @@
 import { type Database, leads, messages, sql } from "@whatsappos/db";
-import type { AgentContext, Language, Logger } from "@whatsappos/shared";
+import type { AgentContext, DetectedLanguage, Language, Logger } from "@whatsappos/shared";
 import {
   checkDailyAnthropicSpendCap,
   checkPerConversationHourlyCost,
@@ -45,8 +45,11 @@ export interface NormalizeInboundArgs {
 
 export interface NormalizeInboundResult {
   effectiveBody: string;
+  /** Language to run the turn in: the detector's verdict if supported, else the lead's current language. */
   detectedLanguage: Language;
   languageConfidence: number;
+  /** The detector's raw verdict as persisted to messages.language_detected (null if detection didn't run or failed). */
+  detectedLanguageRaw: DetectedLanguage | null;
   hasVoiceNote: boolean;
   hasImage: boolean;
   voiceTranscript: string | null;
@@ -182,33 +185,43 @@ export async function normalizeInbound(
     }
   }
 
-  // Persist transcript + description back to the message row.
-  if (voiceTranscript || imageDescription) {
-    await args.db
-      .update(messages)
-      .set({
-        body: effectiveBody,
-        voiceTranscript: voiceTranscript ?? undefined,
-        imageDescription: imageDescription ?? undefined,
-      })
-      .where(sql`${messages.id} = ${args.inboundMessageId}`);
-  }
-
   // Language detection runs against the (possibly-transcribed) text.
   let detectedLanguage: Language = args.currentLanguage;
   let languageConfidence = 0;
+  let detectedLanguageRaw: DetectedLanguage | null = null;
   if (effectiveBody.trim()) {
     const detected = await detectLanguage(effectiveBody, { log: args.log });
     languageConfidence = detected.confidence;
+    // confidence 0 is the detector's failure signal (see classifiers.ts) — a
+    // verdict we didn't actually get must not be recorded as if we had.
+    if (detected.confidence > 0) detectedLanguageRaw = detected.language;
     if (detected.language !== "other") {
       detectedLanguage = detected.language;
     }
+  }
+
+  // Persist everything learned about this message in one write: the
+  // transcript / description for media, and the detector's raw verdict.
+  // messages.language_detected has existed since migration 0000 but was
+  // never written, so no per-language metric could be computed from the DB
+  // (Phase 0 instrumentation). Written per message, deliberately NOT the
+  // lead-level preferred_language — that's what Phase 1's hysteresis reads.
+  const patch: Partial<typeof messages.$inferInsert> = {};
+  if (voiceTranscript || imageDescription) {
+    patch.body = effectiveBody;
+    if (voiceTranscript) patch.voiceTranscript = voiceTranscript;
+    if (imageDescription) patch.imageDescription = imageDescription;
+  }
+  if (detectedLanguageRaw) patch.languageDetected = detectedLanguageRaw;
+  if (Object.keys(patch).length > 0) {
+    await args.db.update(messages).set(patch).where(sql`${messages.id} = ${args.inboundMessageId}`);
   }
 
   return {
     effectiveBody,
     detectedLanguage,
     languageConfidence,
+    detectedLanguageRaw,
     hasVoiceNote: audioIdx >= 0,
     hasImage: imageIdx >= 0,
     voiceTranscript,
