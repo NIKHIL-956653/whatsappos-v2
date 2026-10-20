@@ -408,8 +408,7 @@ export async function notifyOperationalAlert(args: OperationalAlertArgs): Promis
       });
     } else {
       const { title, body } = splitOperationalText(args.text);
-      const dashboardUrl =
-        process.env.RAILWAY_PUBLIC_URL ?? "http://localhost:8080";
+      const dashboardUrl = process.env.RAILWAY_PUBLIC_URL ?? "http://localhost:8080";
       await sendOperatorTemplate({
         toPhone: args.routing.brokerPhone,
         contentSid: sid,
@@ -490,8 +489,7 @@ export async function notifyAgentViewingCancelled(args: AgentViewingCancelledArg
         agentId: args.agent.id,
       });
     } else {
-      const dashboardUrl =
-        process.env.RAILWAY_PUBLIC_URL ?? "http://localhost:8080";
+      const dashboardUrl = process.env.RAILWAY_PUBLIC_URL ?? "http://localhost:8080";
       await sendOperatorTemplate({
         toPhone: args.agent.phone,
         contentSid: sid,
@@ -577,8 +575,7 @@ function formatLocalScheduled(d: Date, timezone: string): string {
  * args, so we fall back to a brokerage-level dashboard URL).
  */
 function extractEscalationVariables(args: LeadEscalationArgs): Record<string, string> {
-  const dashboardOrigin =
-    process.env.RAILWAY_PUBLIC_URL ?? "http://localhost:8080";
+  const dashboardOrigin = process.env.RAILWAY_PUBLIC_URL ?? "http://localhost:8080";
   // Best-effort: try to pull lead name + phone from the Slack block fields.
   // The Slack block shape we built in tool-handlers/pre-checks/run is
   // `*Lead*\n{name}\n{phone}` in the first block field — we extract from the

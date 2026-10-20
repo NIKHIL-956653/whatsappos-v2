@@ -1,4 +1,6 @@
 export type Language = "en" | "ar" | "hi";
+/** Raw language-detector verdict for one message. "other" = none of the supported languages. */
+export type DetectedLanguage = Language | "other";
 
 export type MessageDirection = "inbound" | "outbound" | "system";
 export type MessageStatus = "pending" | "sent" | "failed" | "anonymized";
@@ -125,6 +127,11 @@ export interface AgentContextMessage {
   body: string;
   bodyAnonymized: boolean;
   sentAt: string;
+  /**
+   * Detector verdict recorded for this message (messages.language_detected),
+   * or null if none was recorded. Per-message, never inherited from the lead.
+   */
+  languageDetected: DetectedLanguage | null;
 }
 
 export interface AgentContextLeadSummary {
