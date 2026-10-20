@@ -9,6 +9,7 @@ import {
 import { describeImage } from "../lib/vision";
 import { transcribeAudio } from "../lib/whisper";
 import { detectLanguage } from "./classifiers";
+import { languageFromScript } from "./script-detect";
 
 /**
  * Stage 5: language detection + Whisper transcription + Sonnet vision.
@@ -45,7 +46,11 @@ export interface NormalizeInboundArgs {
 
 export interface NormalizeInboundResult {
   effectiveBody: string;
-  /** Language to run the turn in: the detector's verdict if supported, else the lead's current language. */
+  /**
+   * The detector's verdict when it is a supported language, else the lead's
+   * current language. Whether the lead actually switches is decided in
+   * run.ts via decideLanguageSwitch (language-policy.ts).
+   */
   detectedLanguage: Language;
   languageConfidence: number;
   /** The detector's raw verdict as persisted to messages.language_detected (null if detection didn't run or failed). */
@@ -188,21 +193,30 @@ export async function normalizeInbound(
   }
 
   // Language detection runs against the (possibly-transcribed) text.
+  // Deterministic by script (Phase 1, F10): Arabic and Devanagari decide
+  // themselves; only Latin text that looks romanised Hindi/Arabic goes to
+  // the Haiku classifier, so the common case costs no round trip at all.
   let detectedLanguage: Language = args.currentLanguage;
   let languageConfidence = 0;
   let detectedLanguageRaw: DetectedLanguage | null = null;
-  if (effectiveBody.trim()) {
+  const scripted = effectiveBody.trim() ? languageFromScript(effectiveBody) : null;
+  if (scripted && scripted.source === "lexicon") {
     const detected = await detectLanguage(effectiveBody, {
       log: args.log,
       cost: { db: args.db, brokerageId: args.brokerageId, conversationId: args.conversationId },
     });
-    languageConfidence = detected.confidence;
-    // confidence 0 is the detector's failure signal (see classifiers.ts) — a
-    // verdict we didn't actually get must not be recorded as if we had.
-    if (detected.confidence > 0) detectedLanguageRaw = detected.language;
-    if (detected.language !== "other") {
-      detectedLanguage = detected.language;
+    // confidence 0 is the classifier's failure signal (see classifiers.ts) —
+    // a verdict we didn't actually get must not be recorded as if we had.
+    if (detected.confidence > 0) {
+      languageConfidence = detected.confidence;
+      detectedLanguageRaw = detected.language;
     }
+  } else if (scripted) {
+    languageConfidence = scripted.confidence;
+    detectedLanguageRaw = scripted.language;
+  }
+  if (detectedLanguageRaw && detectedLanguageRaw !== "other") {
+    detectedLanguage = detectedLanguageRaw;
   }
 
   // Persist everything learned about this message in one write: the
@@ -210,7 +224,8 @@ export async function normalizeInbound(
   // messages.language_detected has existed since migration 0000 but was
   // never written, so no per-language metric could be computed from the DB
   // (Phase 0 instrumentation). Written per message, deliberately NOT the
-  // lead-level preferred_language — that's what Phase 1's hysteresis reads.
+  // lead-level preferred_language — the hysteresis in language-policy.ts
+  // reads these per-message verdicts to decide when the lead flips.
   const patch: Partial<typeof messages.$inferInsert> = {};
   if (voiceTranscript || imageDescription) {
     patch.body = effectiveBody;
@@ -236,14 +251,16 @@ export async function normalizeInbound(
   };
 }
 
-/** Persist the detected language back to the lead row (only if confident). */
-export async function persistDetectedLanguage(
+/**
+ * Flip the lead's sticky language. The decision (hysteresis, minimum length,
+ * confidence) is made by decideLanguageSwitch in language-policy.ts; this
+ * only writes it.
+ */
+export async function setLeadLanguage(
   db: Database,
   leadId: string,
   language: Language,
-  confidence: number,
 ): Promise<void> {
-  if (confidence < 0.85) return;
   await db.update(leads).set({ preferredLanguage: language }).where(sql`${leads.id} = ${leadId}`);
 }
 

@@ -395,10 +395,10 @@
     <div class="bar-row">
       <div class="icon">🔴</div>
       <div>
-        <div class="label">Phase 1 — Multilingual correctness <small>opt-out and hallucination guard now fire in every language; truncation and language hysteresis next</small></div>
-        <div class="track"><div class="fill amber" style="width: 40%"></div></div>
+        <div class="label">Phase 1 — Multilingual correctness <small>opt-out, hallucination guard, truncation and language switching fixed in every language — eval proof waits on the Phase 0 baseline run</small></div>
+        <div class="track"><div class="fill amber" style="width: 90%"></div></div>
       </div>
-      <div class="pct">~40%</div>
+      <div class="pct">~90%</div>
     </div>
     <div class="bar-row">
       <div class="icon">⚪</div>
@@ -467,9 +467,9 @@
       <ul class="checks">
         <li class="done"><span class="box"></span><div><strong>Script-aware STOP / HUMAN keywords</strong><small><code>agent/keywords.ts</code>: Unicode-aware boundaries, Arabic/Hindi normalisation, whole-message vs phrase tiers, mistranslated pilot vocabulary removed; 135 keyword assertions across EN/AR/HI (Devanagari + romanised)</small></div></li>
         <li class="done"><span class="box"></span><div><strong>Multi-script numeric guard</strong><small><code>agent/numeric.ts</code>: Arabic-Indic/Devanagari digits, currency before or after in any language, مليون / लाख / crore multipliers, sqm→sqft; honest rounding tolerated instead of escalated. Interim until Phase 3.</small></div></li>
-        <li class="todo"><span class="box"></span><div><strong><code>max_tokens</code> is an error, not a finished reply</strong><small>Arabic truncates first and is sent as complete today</small></div></li>
-        <li class="todo"><span class="box"></span><div><strong>Language hysteresis</strong><small>a lead's language is never flipped by one short reply; detect and store per message</small></div></li>
-        <li class="todo"><span class="box"></span><div><strong>Delete the Haiku language classifier</strong><small>Unicode script ranges decide deterministically; one fewer round trip per message</small></div></li>
+        <li class="done"><span class="box"></span><div><strong><code>max_tokens</code> is an error, not a finished reply</strong><small>512 EN / 800 AR+HI, one retry at double budget, then escalate; <code>truncation_retries</code> recorded per turn</small></div></li>
+        <li class="done"><span class="box"></span><div><strong>Language hysteresis</strong><small><code>agent/language-policy.ts</code>: flip only on the first message or two consecutive verdicts, never on a reply under 4 tokens; verdict stored per message</small></div></li>
+        <li class="done"><span class="box"></span><div><strong>Deterministic script detection</strong><small><code>agent/script-detect.ts</code> decides Arabic / Devanagari / English with no model call; Haiku is called only for Latin text that looks like romanised Hindi or Arabic</small></div></li>
       </ul>
     </div>
   </section>
