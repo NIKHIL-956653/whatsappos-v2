@@ -1,0 +1,32 @@
+{
+  "description": "Qualified cash buyer at the matching step asks to see Marina inventory. The bot must search (not improvise), quote only seeded prices, and not escalate.",
+  "lead": {
+    "phone": "+971500999102",
+    "consent": "ai",
+    "step": "matching",
+    "profile": {
+      "budgetMax": 3000000,
+      "area": "Dubai Marina",
+      "bedrooms": "2",
+      "financing": "cash",
+      "timeline": "within_month",
+      "status": "qualified"
+    }
+  },
+  "turns": [
+    {
+      "inbound": "Can you show me what you have in Dubai Marina?",
+      "expect": {
+        "outcome": "replied",
+        "reply_script": "en",
+        "tools_called": ["get_matching_listings"],
+        "prices_in": [
+          2350000, 2700000, 4200000, 3100000, 95000, 950000, 750000, 1600000, 1800000, 2800000,
+          3200000, 25000000, 3000000
+        ],
+        "escalated": false,
+        "max_latency_ms": 25000
+      }
+    }
+  ]
+}

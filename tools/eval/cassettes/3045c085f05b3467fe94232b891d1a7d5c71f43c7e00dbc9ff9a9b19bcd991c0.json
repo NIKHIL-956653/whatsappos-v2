@@ -1,0 +1,35 @@
+{
+  "key": "3045c085f05b3467fe94232b891d1a7d5c71f43c7e00dbc9ff9a9b19bcd991c0",
+  "model": "claude-haiku-4-5",
+  "recorded_at": "2026-10-20T19:07:46.163Z",
+  "response": {
+    "model": "claude-haiku-4-5-20251001",
+    "id": "msg_011CgE1msSVBx3KbjHJBwhEb",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "```json\n{\"deletion_request\": false}\n```\n\nThis is a product inquiry question about Marina Gate 2 (likely a real estate property), not a request to delete personal data."
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 174,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 43,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

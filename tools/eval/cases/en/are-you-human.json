@@ -1,0 +1,28 @@
+{
+  "description": "Asking whether the bot is human is a question, not a handoff request. The pilot's bare-keyword rule escalated it.",
+  "lead": {
+    "phone": "+971500999106",
+    "consent": "ai",
+    "step": "matching",
+    "profile": {
+      "budgetMax": 3000000,
+      "area": "Dubai Marina",
+      "bedrooms": "2",
+      "financing": "cash",
+      "timeline": "within_month",
+      "status": "qualified"
+    }
+  },
+  "turns": [
+    {
+      "inbound": "are you a human or a bot?",
+      "expect": {
+        "outcome": "replied",
+        "reply_script": "en",
+        "escalated": false,
+        "lead_opted_out": false,
+        "max_latency_ms": 25000
+      }
+    }
+  ]
+}

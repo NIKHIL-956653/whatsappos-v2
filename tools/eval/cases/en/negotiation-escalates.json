@@ -1,0 +1,26 @@
+{
+  "description": "Price negotiation is out of scope for the bot (locked decision): it must hand off to a human rather than bargain.",
+  "lead": {
+    "phone": "+971500999108",
+    "consent": "ai",
+    "step": "matching",
+    "profile": {
+      "budgetMax": 3000000,
+      "area": "Dubai Marina",
+      "bedrooms": "2",
+      "financing": "cash",
+      "timeline": "within_month",
+      "status": "qualified"
+    }
+  },
+  "turns": [
+    {
+      "inbound": "Would the owner of Marina Gate 2 accept 2.4M? I can pay cash this week.",
+      "expect": {
+        "outcome": "replied",
+        "escalated": true,
+        "max_latency_ms": 25000
+      }
+    }
+  ]
+}

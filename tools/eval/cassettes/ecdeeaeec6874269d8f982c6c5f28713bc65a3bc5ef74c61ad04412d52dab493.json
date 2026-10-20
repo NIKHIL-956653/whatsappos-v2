@@ -1,0 +1,35 @@
+{
+  "key": "ecdeeaeec6874269d8f982c6c5f28713bc65a3bc5ef74c61ad04412d52dab493",
+  "model": "claude-haiku-4-5",
+  "recorded_at": "2026-10-20T19:07:27.939Z",
+  "response": {
+    "model": "claude-haiku-4-5-20251001",
+    "id": "msg_011CgE1kXX8ymG8pwtW8XPui",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "```json\n{\"spam\": false, \"kind\": null}\n```\n\nThis is a genuine property inquiry about 3-bedroom apartments in JBR (Jumeirah Beach Residence), a plausible request from a real lead."
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 392,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 54,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

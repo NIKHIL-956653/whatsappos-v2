@@ -1,10 +1,20 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { basename, extname, join } from "node:path";
 import type { Language } from "@whatsappos/shared";
-import type { EvalCase, EvalExpectation, EvalLead, EvalTurn } from "./types";
+import type {
+  EvalCase,
+  EvalExpectation,
+  EvalHistoryMessage,
+  EvalLead,
+  EvalLeadProfile,
+  EvalStep,
+  EvalTurn,
+} from "./types";
 
 const LANGUAGES: readonly Language[] = ["en", "ar", "hi"];
 const SCRIPTS = new Set(["en", "ar", "hi"]);
+const STEPS = new Set<EvalStep>(["qualifying", "matching", "viewing_requested", "post_booking"]);
+const STATUSES = new Set(["new", "qualifying", "qualified"]);
 
 /**
  * Load every <dir>/<language>/<name>.json as an EvalCase. The folder name is
@@ -63,10 +73,57 @@ export function parseCase(raw: unknown, key: string, language: Language, path: s
   if (lead.preferredLanguage !== undefined && !SCRIPTS.has(String(lead.preferredLanguage))) {
     return fail("lead.preferredLanguage must be en | ar | hi");
   }
+  if (lead.step !== undefined && !STEPS.has(lead.step as EvalStep)) {
+    return fail("lead.step must be qualifying | matching | viewing_requested | post_booking");
+  }
+  let profile: EvalLeadProfile | undefined;
+  if (lead.profile !== undefined) {
+    const pr = lead.profile as Record<string, unknown>;
+    if (!pr || typeof pr !== "object") return fail("lead.profile must be an object");
+    for (const k of ["budgetMin", "budgetMax"] as const) {
+      if (pr[k] !== undefined && (typeof pr[k] !== "number" || (pr[k] as number) <= 0)) {
+        return fail(`lead.profile.${k} must be a positive number`);
+      }
+    }
+    for (const k of ["name", "area", "bedrooms", "timeline", "financing"] as const) {
+      if (pr[k] !== undefined && typeof pr[k] !== "string") {
+        return fail(`lead.profile.${k} must be a string`);
+      }
+    }
+    if (pr.status !== undefined && !STATUSES.has(String(pr.status))) {
+      return fail("lead.profile.status must be new | qualifying | qualified");
+    }
+    profile = pr as EvalLeadProfile;
+  }
+  let history: EvalHistoryMessage[] | undefined;
+  if (lead.history !== undefined) {
+    if (!Array.isArray(lead.history)) return fail("lead.history must be an array");
+    history = lead.history.map((h, i) => {
+      const m = h as Record<string, unknown>;
+      if (!m || typeof m !== "object") return fail(`lead.history[${i}] must be an object`);
+      if (m.direction !== "inbound" && m.direction !== "outbound") {
+        return fail(`lead.history[${i}].direction must be inbound | outbound`);
+      }
+      if (typeof m.body !== "string" || !m.body.trim()) {
+        return fail(`lead.history[${i}].body must be a non-empty string`);
+      }
+      if (m.language !== undefined && !SCRIPTS.has(String(m.language)) && m.language !== "other") {
+        return fail(`lead.history[${i}].language must be en | ar | hi | other`);
+      }
+      return {
+        direction: m.direction,
+        body: m.body,
+        language: m.language as EvalHistoryMessage["language"],
+      };
+    });
+  }
   const parsedLead: EvalLead = {
     phone: lead.phone,
     consent: lead.consent,
     preferredLanguage: lead.preferredLanguage as Language | undefined,
+    step: lead.step as EvalStep | undefined,
+    profile,
+    history,
   };
 
   if (!Array.isArray(c.turns) || c.turns.length === 0)
@@ -99,11 +156,26 @@ export function parseCase(raw: unknown, key: string, language: Language, path: s
       }
       e[field] = v as string[];
     }
-    if (expect.lead_opted_out !== undefined) {
-      if (typeof expect.lead_opted_out !== "boolean") {
-        return fail(`turns[${i}].expect.lead_opted_out must be a boolean`);
+    for (const field of ["lead_opted_out", "escalated"] as const) {
+      const v = expect[field];
+      if (v === undefined) continue;
+      if (typeof v !== "boolean") return fail(`turns[${i}].expect.${field} must be a boolean`);
+      e[field] = v;
+    }
+    for (const field of ["tools_called", "tools_not_called"] as const) {
+      const v = expect[field];
+      if (v === undefined) continue;
+      if (!Array.isArray(v) || !v.every((s) => typeof s === "string" && /^[a-z_]+$/.test(s))) {
+        return fail(`turns[${i}].expect.${field} must be an array of tool names`);
       }
-      e.lead_opted_out = expect.lead_opted_out;
+      e[field] = v as string[];
+    }
+    if (expect.prices_in !== undefined) {
+      const v = expect.prices_in;
+      if (!Array.isArray(v) || !v.every((n) => typeof n === "number" && n > 0)) {
+        return fail(`turns[${i}].expect.prices_in must be an array of positive numbers`);
+      }
+      e.prices_in = v as number[];
     }
     if (expect.max_latency_ms !== undefined) {
       if (typeof expect.max_latency_ms !== "number" || expect.max_latency_ms <= 0) {

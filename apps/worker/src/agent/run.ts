@@ -452,25 +452,13 @@ The lead has not seen the welcome menu. Open your reply with one short line: ide
       const toolResults: Anthropic.Messages.ToolResultBlockParam[] = [];
       for (const { tu, out } of dispatched) {
         agentActionLog.push({ tool: tu.name, input: tu.input, output: out });
-        // If the dispatcher returned listings, capture them for grounding.
-        const maybe = out as {
-          listings?: Array<{
-            id: string;
-            building?: string | null;
-            priceAed?: number | string;
-            sqft?: number | null;
-          }>;
-        };
-        if (Array.isArray(maybe?.listings)) {
-          for (const l of maybe.listings) {
-            toolListingsAccumulator.push({
-              id: String(l.id),
-              building: l.building ?? null,
-              priceAed: l.priceAed != null ? Number(l.priceAed) : undefined,
-              sqft: l.sqft ?? null,
-            });
-          }
-        }
+        // Capture every listing-like thing the tool returned for grounding.
+        // Pilot bug (found by the Phase 2 price probe): only `listings[]`
+        // was collected, so get_listing_details — a single row, the most
+        // direct factual tool — never grounded anything, and the guard
+        // blocked the bot for correctly quoting the sqft it had just read.
+        // Off-plan starting prices were missed the same way.
+        for (const l of listingsFromToolOutput(out)) toolListingsAccumulator.push(l);
         toolResults.push({
           type: "tool_result",
           tool_use_id: tu.id,
@@ -555,7 +543,26 @@ The lead has not seen the welcome menu. Open your reply with one short line: ide
     log.warn("post-check failed; escalating", {
       conversation_id: ctx.conversationId,
       reason: post.reason,
+      ungrounded_prices: post.ungroundedPrices,
+      ungrounded_sqft: post.ungroundedSqft,
     });
+    // Keep the blocked draft and what tripped the guard on the inbound row
+    // (messages.hallucination_check_result existed in the schema since day
+    // one and was never written). Without it a block is invisible after the
+    // fact: the lead gets the handoff template and nobody can see what the
+    // bot wanted to say or which number was unsupported.
+    await db
+      .update(messages)
+      .set({
+        hallucinationCheckResult: JSON.stringify({
+          layer: 1,
+          reason: post.reason ?? "ungrounded_claim",
+          ungrounded_prices: post.ungroundedPrices ?? [],
+          ungrounded_sqft: post.ungroundedSqft ?? [],
+          draft: finalText.slice(0, 2000),
+        }),
+      })
+      .where(sql`${messages.id} = ${messageId}`);
     await escalateConversation(db, ctx.conversationId, ctx.leadId);
     // Alert the brokerage's leads channel so a human can pick up. Without
     // this, post-check escalations were silent — the lead got the handoff
@@ -645,6 +652,63 @@ async function handleAnthropicOutage(
     });
   }
   return templateResult;
+}
+
+interface GroundableListing {
+  id: string;
+  building?: string | null;
+  priceAed?: number;
+  sqft?: number | null;
+}
+
+/**
+ * Normalise a tool result into listing-like records for the post-check:
+ * `listings[]` (get_matching_listings, search_listings_semantic), a single
+ * listing row (get_listing_details, camelCase or snake_case), and off-plan
+ * `projects[]` whose starting price the bot may quote.
+ */
+function listingsFromToolOutput(out: unknown): GroundableListing[] {
+  if (!out || typeof out !== "object") return [];
+  const o = out as Record<string, unknown>;
+  const num = (v: unknown): number | undefined => {
+    if (v == null || v === "") return undefined;
+    const n = Number(v);
+    return Number.isFinite(n) ? n : undefined;
+  };
+  const fromListing = (l: Record<string, unknown>): GroundableListing | null => {
+    if (l.id == null) return null;
+    const sqft = num(l.sqft);
+    return {
+      id: String(l.id),
+      building: (l.building as string | null | undefined) ?? null,
+      priceAed: num(l.priceAed ?? l.price_aed),
+      sqft: sqft ?? null,
+    };
+  };
+  const result: GroundableListing[] = [];
+  if (Array.isArray(o.listings)) {
+    for (const l of o.listings) {
+      const g = l && typeof l === "object" ? fromListing(l as Record<string, unknown>) : null;
+      if (g) result.push(g);
+    }
+  } else if (o.id != null && (o.priceAed !== undefined || o.price_aed !== undefined)) {
+    const g = fromListing(o);
+    if (g) result.push(g);
+  }
+  if (Array.isArray(o.projects)) {
+    for (const p of o.projects) {
+      if (!p || typeof p !== "object") continue;
+      const pr = p as Record<string, unknown>;
+      if (pr.id == null) continue;
+      result.push({
+        id: String(pr.id),
+        building: (pr.project_name as string | null | undefined) ?? null,
+        priceAed: num(pr.starting_price_aed ?? pr.startingPriceAed),
+        sqft: null,
+      });
+    }
+  }
+  return result;
 }
 
 async function getLeadPhone(db: Database, leadId: string): Promise<string> {

@@ -15,43 +15,77 @@ export type Script = "latin" | "arabic" | "devanagari" | "other" | "mixed" | "no
 
 export interface ScriptDetection {
   script: Script;
-  /** Share of letters per script, each 0..1; all zero when there are no letters. */
+  /** Share of counted words per script, each 0..1; all zero when there are no words. */
   shares: { latin: number; arabic: number; devanagari: number; other: number };
-  letters: number;
+  /** Words that carried letters and were counted (neutral Latin names excluded). */
+  words: number;
 }
 
 const LATIN = /[A-Za-z\u00C0-\u024F]/u;
 const ARABIC = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/u;
 const DEVANAGARI = /[\u0900-\u097F]/u;
 const LETTER = /\p{L}/u;
+const UPPER = /^\p{Lu}/u;
 
-/** 80%: a few foreign tokens (a building name, "AED") must not flip the label. */
+/** 80%: a few foreign words must not flip the label. */
 const DOMINANCE = 0.8;
 
+type WordScript = "latin" | "arabic" | "devanagari" | "other";
+
+/**
+ * Word-level, not letter-level. An Arabic or Hindi reply naturally carries
+ * Latin proper nouns and units — "*Marina Gate 2* — 2,700,000 درهم",
+ * "AED 2,700,000 की कीमत" — and counting their letters labelled honest
+ * Hindi replies "mixed". So each word is classified by the script of its
+ * letters, and when any non-Latin word is present, Latin words that start
+ * with a capital or are all capitals (names, AED, JBR) are neutral: they
+ * neither count for Latin nor against it. Lowercase Latin words — actual
+ * English prose — still count.
+ */
 export function detectScript(text: string | null | undefined): ScriptDetection {
   const zero = { latin: 0, arabic: 0, devanagari: 0, other: 0 };
-  if (!text) return { script: "none", shares: zero, letters: 0 };
-  const counts = { ...zero };
-  for (const ch of text) {
-    if (LATIN.test(ch)) counts.latin += 1;
-    else if (ARABIC.test(ch)) counts.arabic += 1;
-    else if (DEVANAGARI.test(ch)) counts.devanagari += 1;
-    else if (LETTER.test(ch)) counts.other += 1;
+  if (!text) return { script: "none", shares: zero, words: 0 };
+
+  const classified: Array<{ script: WordScript; neutralCandidate: boolean }> = [];
+  for (const raw of text.split(/[^\p{L}\p{M}\p{N}'’]+/u)) {
+    if (!raw) continue;
+    const counts = { ...zero };
+    for (const ch of raw) {
+      if (LATIN.test(ch)) counts.latin += 1;
+      else if (ARABIC.test(ch)) counts.arabic += 1;
+      else if (DEVANAGARI.test(ch)) counts.devanagari += 1;
+      else if (LETTER.test(ch)) counts.other += 1;
+    }
+    const total = counts.latin + counts.arabic + counts.devanagari + counts.other;
+    if (total === 0) continue;
+    const script = (Object.keys(counts) as WordScript[]).reduce((best, k) =>
+      counts[k] > counts[best] ? k : best,
+    );
+    const lettersOnly = raw.replace(/[^\p{L}]/gu, "");
+    const neutralCandidate =
+      script === "latin" && (UPPER.test(lettersOnly) || lettersOnly === lettersOnly.toUpperCase());
+    classified.push({ script, neutralCandidate });
   }
-  const letters = counts.latin + counts.arabic + counts.devanagari + counts.other;
-  if (letters === 0) return { script: "none", shares: zero, letters: 0 };
+  if (classified.length === 0) return { script: "none", shares: zero, words: 0 };
+
+  const hasNonLatin = classified.some((w) => w.script !== "latin");
+  const counted = hasNonLatin ? classified.filter((w) => !w.neutralCandidate) : classified;
+  const pool = counted.length > 0 ? counted : classified;
+  const tally = { ...zero };
+  for (const w of pool) tally[w.script] += 1;
+  const words = pool.length;
   const shares = {
-    latin: counts.latin / letters,
-    arabic: counts.arabic / letters,
-    devanagari: counts.devanagari / letters,
-    other: counts.other / letters,
+    latin: tally.latin / words,
+    arabic: tally.arabic / words,
+    devanagari: tally.devanagari / words,
+    other: tally.other / words,
   };
   let script: Script = "mixed";
   if (shares.latin >= DOMINANCE) script = "latin";
   else if (shares.arabic >= DOMINANCE) script = "arabic";
   else if (shares.devanagari >= DOMINANCE) script = "devanagari";
   else if (shares.other >= DOMINANCE) script = "other";
-  return { script, shares, letters };
+  return { script, shares, words };
 }
 
 /** Reply label used by the eval harness. */

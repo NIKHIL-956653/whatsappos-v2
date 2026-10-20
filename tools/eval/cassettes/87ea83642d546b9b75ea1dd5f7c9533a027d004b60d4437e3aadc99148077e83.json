@@ -1,0 +1,35 @@
+{
+  "key": "87ea83642d546b9b75ea1dd5f7c9533a027d004b60d4437e3aadc99148077e83",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-20T19:08:00.752Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgE1nruFim6KEvUYvQiUF",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "Would you like to set up a viewing for *Marina Gate 2*? Just say yes and I'll get the agent to confirm a time."
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1811,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 13338,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 33,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

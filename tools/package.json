@@ -8,7 +8,9 @@
     "embeddings": "bun run compute-embeddings.ts",
     "acceptance": "bun run run-acceptance-tests.ts",
     "typecheck": "tsc --noEmit",
-    "eval": "bun run eval/run.ts"
+    "eval": "bun run eval/run.ts",
+    "eval:report": "bun run eval/report.ts",
+    "migrate": "bun run apply-migrations.ts"
   },
   "dependencies": {
     "@whatsappos/db": "workspace:*",

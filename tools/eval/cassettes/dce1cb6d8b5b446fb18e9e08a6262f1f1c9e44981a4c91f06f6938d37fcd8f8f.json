@@ -1,0 +1,35 @@
+{
+  "key": "dce1cb6d8b5b446fb18e9e08a6262f1f1c9e44981a4c91f06f6938d37fcd8f8f",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-20T19:07:25.888Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgE1kHwpDLXHzigfzDHoH",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "عفواً. أيهما يعجبك أكثر، *Marina Gate 1* أم *Marina Gate 2*؟"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 464,
+      "cache_creation_input_tokens": 13467,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 13467,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 38,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "key": "b755c4480a18a6e6708ae6da1cd31350dcd0f1bfe02773fe232123be0f6157ea",
+  "model": "claude-haiku-4-5",
+  "recorded_at": "2026-10-20T19:10:52.043Z",
+  "response": {
+    "model": "claude-haiku-4-5-20251001",
+    "id": "msg_011CgE21aMTgG9y65aJwPeWi",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "```json\n{\"spam\": false, \"kind\": null}\n```\n\nThis is a genuine request to speak with a person. Not spam — a real lead or customer might reasonably ask this."
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 396,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 44,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

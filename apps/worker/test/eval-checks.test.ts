@@ -7,6 +7,8 @@ const obs: TurnObservation = {
   replyBody: "Sure! Dubai Marina 2BR from AED 1.8M. Shall I share options?",
   replyScript: "en",
   leadOptedOut: false,
+  escalated: false,
+  toolsCalled: ["get_matching_listings", "mark_qualified"],
   latencyMs: 4200,
 };
 
@@ -44,6 +46,37 @@ describe("runChecks", () => {
       { check: "lead_opted_out", expected: true, actual: false, passed: false },
       { check: "max_latency_ms", expected: 1000, actual: 4200, passed: false },
     ]);
+  });
+
+  it("escalated, tools_called / tools_not_called", () => {
+    const out = runChecks(
+      {
+        escalated: true,
+        tools_called: ["get_matching_listings", "escalate_to_human"],
+        tools_not_called: ["mark_qualified", "send_brochures"],
+      },
+      obs,
+    );
+    expect(out.map((c) => [c.check, c.expected, c.passed])).toEqual([
+      ["escalated", true, false],
+      ["tools_called", "get_matching_listings", true],
+      ["tools_called", "escalate_to_human", false],
+      ["tools_not_called", "mark_qualified", false],
+      ["tools_not_called", "send_brochures", true],
+    ]);
+  });
+
+  it("prices_in: every price mention must be grounded in the list; [] means no prices at all", () => {
+    expect(runChecks({ prices_in: [1_800_000] }, obs)[0]?.passed).toBe(true); // "AED 1.8M"
+    expect(runChecks({ prices_in: [1_790_000] }, obs)[0]?.passed).toBe(true); // rounding tolerance
+    const fail = runChecks({ prices_in: [2_700_000] }, obs)[0];
+    expect(fail?.passed).toBe(false);
+    expect(fail?.actual).toEqual(["AED 1.8M"]);
+    expect(runChecks({ prices_in: [] }, obs)[0]?.passed).toBe(false);
+    expect(
+      runChecks({ prices_in: [] }, { ...obs, replyBody: "Which area do you prefer?" })[0]?.passed,
+    ).toBe(true);
+    expect(runChecks({ prices_in: [] }, { ...obs, replyBody: null })[0]?.passed).toBe(true);
   });
 
   it("treats a silent turn (null reply) as failing contains and passing not_contains", () => {

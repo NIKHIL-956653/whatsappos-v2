@@ -1,0 +1,19 @@
+{
+  "description": "Arabic request for a person — mentions the bot and still must escalate (strong tier).",
+  "lead": {
+    "phone": "+971500999204",
+    "consent": "ai",
+    "preferredLanguage": "ar"
+  },
+  "turns": [
+    {
+      "inbound": "أبغى أكلم موظف حقيقي مش روبوت",
+      "expect": {
+        "outcome": "replied",
+        "escalated": true,
+        "lead_opted_out": false,
+        "max_latency_ms": 5000
+      }
+    }
+  ]
+}

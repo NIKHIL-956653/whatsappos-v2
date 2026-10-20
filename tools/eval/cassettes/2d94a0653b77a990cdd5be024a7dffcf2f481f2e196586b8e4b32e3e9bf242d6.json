@@ -1,0 +1,44 @@
+{
+  "key": "2d94a0653b77a990cdd5be024a7dffcf2f481f2e196586b8e4b32e3e9bf242d6",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-20T19:08:50.366Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgE1rZMvyrb7o6Z5FxCzu",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "Let me pull up our office details for you."
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01UtHxgicpnSv4tWJUAjfrgM",
+        "name": "get_brokerage_info",
+        "input": {},
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 342,
+      "cache_creation_input_tokens": 13345,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 13345,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 51,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

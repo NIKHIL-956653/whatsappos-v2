@@ -1,0 +1,35 @@
+{
+  "key": "7097dd71b03c03ff4b1f3c1021c2f4f3c62e20d7319154ed2703d7096c0ed39a",
+  "model": "claude-haiku-4-5",
+  "recorded_at": "2026-10-20T19:09:18.322Z",
+  "response": {
+    "model": "claude-haiku-4-5-20251001",
+    "id": "msg_011CgE1tfWKvsJ2W7PEHA4gb",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "```json\n{\"spam\": false, \"kind\": null}\n```\n\nThis is a genuine property inquiry in Arabic asking \"What do you have in JBR?\" (Jumeirah Beach Residence). A legitimate lead would plausibly send this."
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 394,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 57,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

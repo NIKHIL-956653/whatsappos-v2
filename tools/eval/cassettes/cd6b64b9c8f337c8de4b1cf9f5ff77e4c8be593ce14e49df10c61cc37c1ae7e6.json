@@ -1,0 +1,35 @@
+{
+  "key": "cd6b64b9c8f337c8de4b1cf9f5ff77e4c8be593ce14e49df10c61cc37c1ae7e6",
+  "model": "claude-haiku-4-5",
+  "recorded_at": "2026-10-20T19:10:37.682Z",
+  "response": {
+    "model": "claude-haiku-4-5-20251001",
+    "id": "msg_011CgE1zWnswwQDWCqbAakTR",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "```json\n{\"spam\": false, \"kind\": null}\n```\n\nThis is a genuine property inquiry asking about the price and size of Marina Gate 2, a real Dubai development. A legitimate lead would plausibly send this message."
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 406,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 53,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

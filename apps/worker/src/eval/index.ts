@@ -4,6 +4,7 @@ export { type EvalMode, type EvalRunSummary, type RunEvalOptions, runEval } from
 export {
   type CaseSummary,
   type EvalMetrics,
+  type GuardBlock,
   type TurnSummary,
   computeMetrics,
   percentile,

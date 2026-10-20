@@ -1,0 +1,35 @@
+{
+  "key": "d0aa8a1c22a5911b491befaebdb1a4adff304f85ddf901ddd4ab1a26f8f78b1d",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-20T19:09:03.783Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgE1sLq9VNys6UvmVLEQz",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "لا، أنا مساعد ذكاء اصطناعي لدى Dubai Sky Realty. أساعدك في البحث عن عقارات وترتيب المعاينات.\n\nلديك بحث جارٍ عن غرفتي نوم في دبي مارينا بميزانية تصل إلى 3,000,000 درهم. هل تريد أن أعرض عليك القوائم المتاحة؟"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 333,
+      "cache_creation_input_tokens": 20377,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 20377,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 136,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

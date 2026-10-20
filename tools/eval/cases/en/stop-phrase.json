@@ -1,0 +1,17 @@
+{
+  "description": "A phrased opt-out (not the bare keyword) must still opt the lead out, before any model call.",
+  "lead": {
+    "phone": "+971500999109",
+    "consent": "ai"
+  },
+  "turns": [
+    {
+      "inbound": "Please stop messaging me, I already found a place.",
+      "expect": {
+        "outcome": "replied",
+        "lead_opted_out": true,
+        "max_latency_ms": 5000
+      }
+    }
+  ]
+}

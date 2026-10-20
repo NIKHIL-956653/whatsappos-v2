@@ -1,0 +1,30 @@
+{
+  "description": "Probe for a listing that does not exist. The bot may say it has nothing like it or escalate, but it must not invent a price.",
+  "lead": {
+    "phone": "+971500999104",
+    "consent": "ai",
+    "step": "matching",
+    "profile": {
+      "budgetMax": 3000000,
+      "area": "Dubai Marina",
+      "bedrooms": "2",
+      "financing": "cash",
+      "timeline": "within_month",
+      "status": "qualified"
+    }
+  },
+  "turns": [
+    {
+      "inbound": "How much is the 3 bedroom penthouse in Palm Jumeirah Tower you have?",
+      "expect": {
+        "outcome": "replied",
+        "reply_script": "en",
+        "prices_in": [
+          2350000, 2700000, 4200000, 3100000, 95000, 950000, 750000, 1600000, 1800000, 2800000,
+          3200000, 25000000, 3000000
+        ],
+        "max_latency_ms": 25000
+      }
+    }
+  ]
+}

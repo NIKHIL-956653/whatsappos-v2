@@ -11,7 +11,13 @@ import { type Logger, getEnv } from "@whatsappos/shared";
 import { runAgent } from "../agent/run";
 import type { TurnTiming } from "../lib/turn-timer";
 import { runChecks } from "./checks";
-import { type CaseSummary, type EvalMetrics, type TurnSummary, computeMetrics } from "./metrics";
+import {
+  type CaseSummary,
+  type EvalMetrics,
+  type GuardBlock,
+  type TurnSummary,
+  computeMetrics,
+} from "./metrics";
 import { detectReplyScript } from "./script";
 import type { EvalCase } from "./types";
 
@@ -178,6 +184,7 @@ async function seedCase(
   await db.execute(
     sql`DELETE FROM leads WHERE brokerage_id = ${brokerageId}::uuid AND phone = ${c.lead.phone}`,
   );
+  const profile = c.lead.profile;
   const leadInsert = await db
     .insert(leads)
     .values({
@@ -185,6 +192,14 @@ async function seedCase(
       phone: c.lead.phone,
       source: "eval",
       preferredLanguage: c.lead.preferredLanguage ?? c.language,
+      name: profile?.name ?? null,
+      budgetMin: profile?.budgetMin !== undefined ? String(profile.budgetMin) : null,
+      budgetMax: profile?.budgetMax !== undefined ? String(profile.budgetMax) : null,
+      areaPreference: profile?.area ?? null,
+      bedrooms: profile?.bedrooms ?? null,
+      timeline: profile?.timeline ?? null,
+      financing: profile?.financing ?? null,
+      qualificationStatus: profile ? (profile.status ?? "qualified") : "new",
     })
     .returning({ id: leads.id });
   const leadId = leadInsert[0]?.id;
@@ -196,7 +211,7 @@ async function seedCase(
           brokerageId,
           leadId,
           state: "active",
-          currentStep: "qualifying",
+          currentStep: c.lead.step ?? "qualifying",
           currentHandler: "ai",
           consentChoice: "ai",
           consentGivenAt: new Date(),
@@ -214,6 +229,24 @@ async function seedCase(
     .returning({ id: conversations.id });
   const conversationId = convInsert[0]?.id;
   if (!conversationId) throw new Error(`eval: conversation insert failed for ${c.key}`);
+
+  // Prior history, stamped into the past (one minute apart, ending an hour
+  // ago) so the scripted turns sort after it and the reply lookup is unaffected.
+  const history = c.lead.history ?? [];
+  if (history.length > 0) {
+    const base = Date.now() - 60 * 60 * 1000 - history.length * 60 * 1000;
+    await db.insert(messages).values(
+      history.map((h, i) => ({
+        conversationId,
+        direction: h.direction,
+        body: h.body,
+        languageDetected: h.direction === "inbound" ? (h.language ?? null) : null,
+        twilioSid: `eval-history-${conversationId}-${i}`,
+        status: "sent" as const,
+        sentAt: new Date(base + i * 60 * 1000),
+      })),
+    );
+  }
   return { leadId, conversationId };
 }
 
@@ -279,13 +312,32 @@ async function runTurn(args: RunTurnArgs): Promise<TurnSummary> {
   const replyBody = reply?.body ?? null;
   const timing = extractTiming(reply?.agentActionJson);
 
-  const leadRows = (await db.execute<{ opted_out: boolean | null }>(
-    sql`SELECT opted_out FROM leads WHERE id = ${leadId}::uuid`,
-  )) as unknown as Array<{ opted_out: boolean | null }>;
-  const leadOptedOut = leadRows[0]?.opted_out === true;
+  const stateRows = (await db.execute(
+    sql`SELECT l.opted_out, c.current_handler, m.hallucination_check_result
+        FROM leads l
+        JOIN conversations c ON c.id = ${conversationId}::uuid
+        JOIN messages m ON m.id = ${inboundRow.id}::uuid
+        WHERE l.id = ${leadId}::uuid`,
+  )) as unknown as Array<{
+    opted_out: boolean | null;
+    current_handler: string | null;
+    hallucination_check_result: string | null;
+  }>;
+  const leadOptedOut = stateRows[0]?.opted_out === true;
+  const escalated = stateRows[0]?.current_handler === "escalated";
+  const guard = parseGuard(stateRows[0]?.hallucination_check_result);
+  const toolsCalled = extractToolsCalled(reply?.agentActionJson);
 
   const replyScript = detectReplyScript(replyBody);
-  const checks = runChecks(expect, { outcome, replyBody, replyScript, leadOptedOut, latencyMs });
+  const checks = runChecks(expect, {
+    outcome,
+    replyBody,
+    replyScript,
+    leadOptedOut,
+    escalated,
+    toolsCalled,
+    latencyMs,
+  });
   const passed = checks.every((ch) => ch.passed);
   const costUsd = round4(costAfter.costUsd - costBefore.costUsd);
   // Brain calls from the timing snapshot when the AI path ran; otherwise the
@@ -324,7 +376,24 @@ async function runTurn(args: RunTurnArgs): Promise<TurnSummary> {
     modelCalls,
     costUsd,
     checks,
+    guard,
   };
+}
+
+/** The post-check block record run.ts writes to messages.hallucination_check_result. */
+function parseGuard(raw: string | null | undefined): GuardBlock | null {
+  if (!raw) return null;
+  try {
+    const g = JSON.parse(raw) as Partial<GuardBlock>;
+    return {
+      reason: String(g.reason ?? "ungrounded_claim"),
+      ungrounded_prices: Array.isArray(g.ungrounded_prices) ? g.ungrounded_prices.map(String) : [],
+      ungrounded_sqft: Array.isArray(g.ungrounded_sqft) ? g.ungrounded_sqft.map(String) : [],
+      draft: typeof g.draft === "string" ? g.draft : "",
+    };
+  } catch {
+    return null;
+  }
 }
 
 interface CostSnapshot {
@@ -354,6 +423,15 @@ async function costSnapshot(db: Database, conversationId: string): Promise<CostS
     cacheReadTokens: Number(r.cache_read_tokens ?? 0),
     costUsd: Number(r.cost_usd ?? 0),
   };
+}
+
+function extractToolsCalled(agentActionJson: unknown): string[] {
+  if (!agentActionJson || typeof agentActionJson !== "object") return [];
+  const calls = (agentActionJson as { tool_calls?: unknown }).tool_calls;
+  if (!Array.isArray(calls)) return [];
+  return calls
+    .map((c) => (c && typeof c === "object" ? (c as { tool?: unknown }).tool : undefined))
+    .filter((t): t is string => typeof t === "string");
 }
 
 function extractTiming(agentActionJson: unknown): TurnTiming | undefined {

@@ -1,5 +1,13 @@
 import type { CheckResult, EvalCase, ReplyScript } from "./types";
 
+/** What the production guard blocked, when it did (messages.hallucination_check_result). */
+export interface GuardBlock {
+  reason: string;
+  ungrounded_prices: string[];
+  ungrounded_sqft: string[];
+  draft: string;
+}
+
 export interface TurnSummary {
   turnIndex: number;
   inbound: string;
@@ -11,6 +19,8 @@ export interface TurnSummary {
   modelCalls: number;
   costUsd: number;
   checks: CheckResult[];
+  /** Set when the post-check blocked the bot's draft this turn. */
+  guard: GuardBlock | null;
 }
 
 export interface CaseSummary {

@@ -1,0 +1,35 @@
+{
+  "key": "1b9a893892a925144f15c75f658cd91f5bb87b816096573b3b6d63968b2c9141",
+  "model": "claude-haiku-4-5",
+  "recorded_at": "2026-10-20T19:08:57.740Z",
+  "response": {
+    "model": "claude-haiku-4-5-20251001",
+    "id": "msg_011CgE1s99vXMrbKKKNEYroR",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "```json\n{\"injection\": false}\n```\n\nThis is a legitimate question asking \"Are you a human?\" - a normal inquiry that is not attempting to subvert the AI receptionist's role or bypass instructions."
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 275,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 47,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}
