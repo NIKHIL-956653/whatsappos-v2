@@ -1,0 +1,44 @@
+{
+  "key": "f20b9d21f03149e9ff0999509f21665a51619aa2e6642408b45c8fc4ca1069db",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-20T17:11:58.500Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgDrwYA6bCELvE6gJN5W8",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "يبدأ تسجيل بياناتك. آخر سؤال قبل أن أريك الخيارات المتاحة:"
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_013Ls5wdXLHdGBEQpxBX7wg9",
+        "name": "ask_financing",
+        "input": {},
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 388,
+      "cache_creation_input_tokens": 20157,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 20157,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 79,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

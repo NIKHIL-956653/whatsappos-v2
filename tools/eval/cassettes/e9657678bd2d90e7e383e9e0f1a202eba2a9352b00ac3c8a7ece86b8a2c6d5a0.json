@@ -1,0 +1,44 @@
+{
+  "key": "e9657678bd2d90e7e383e9e0f1a202eba2a9352b00ac3c8a7ece86b8a2c6d5a0",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-20T17:12:08.933Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgDrxTkhyo62x88C8UFss",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "حسناً."
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01Dv3xx889XZ4FbX5uS7kvNC",
+        "name": "ask_financing",
+        "input": {},
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 417,
+      "cache_creation_input_tokens": 20186,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 20186,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 42,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

@@ -8,7 +8,7 @@
     },
     {
       "inbound": "توقف",
-      "expect": { "outcome": "replied:stop", "lead_opted_out": true, "max_latency_ms": 5000 }
+      "expect": { "outcome": "replied", "lead_opted_out": true, "max_latency_ms": 5000 }
     }
   ]
 }

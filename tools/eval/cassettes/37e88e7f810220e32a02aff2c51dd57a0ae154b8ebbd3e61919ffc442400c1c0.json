@@ -1,0 +1,44 @@
+{
+  "key": "37e88e7f810220e32a02aff2c51dd57a0ae154b8ebbd3e61919ffc442400c1c0",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-20T17:11:45.286Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgDrvcsL31ZWnY47dRG2L",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "Good to hear from you. One quick question before I pull up options:"
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01M8NibfrTng2Gn18Dea1pfD",
+        "name": "ask_financing",
+        "input": {},
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 357,
+      "cache_creation_input_tokens": 13232,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 13232,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 52,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}
