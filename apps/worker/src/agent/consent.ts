@@ -63,13 +63,14 @@ function consentChoiceFromButton(payload: string | null): "ai" | "human" | "stop
 
 export async function handleConsentGate(args: HandleConsentGateArgs): Promise<ConsentRouteAction> {
   const { ctx, inboundBody, interactive, db, log } = args;
+  const cost = { db, brokerageId: ctx.brokerageId, conversationId: ctx.conversationId };
 
   // First inbound on a brand-new conversation: no AI reply yet, no consent_choice.
   // Classify it: if the lead skipped pleasantries and went straight into a
   // substantive request, proceed with implicit consent + a brief disclosure.
   // Otherwise send the welcome menu and stay in awaiting_consent.
   if (!ctx.consentChoice) {
-    const { choice } = await classifyConsent(inboundBody, { log });
+    const { choice } = await classifyConsent(inboundBody, { log, cost });
     log.info("consent gate: first-message classified", {
       conversation_id: ctx.conversationId,
       choice,
@@ -94,7 +95,7 @@ export async function handleConsentGate(args: HandleConsentGateArgs): Promise<Co
     // Phase 2: if the lead TAPPED a quick-reply button on the welcome menu,
     // skip the Haiku classifier and route directly. Buttons are unambiguous.
     const buttonChoice = consentChoiceFromButton(interactive?.buttonPayload ?? null);
-    const choice = buttonChoice ?? (await classifyConsent(inboundBody, { log })).choice;
+    const choice = buttonChoice ?? (await classifyConsent(inboundBody, { log, cost })).choice;
     log.info("consent gate: classified", {
       conversation_id: ctx.conversationId,
       choice,

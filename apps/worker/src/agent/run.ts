@@ -7,6 +7,7 @@ import {
   checkDailyAnthropicSpendCap,
   checkPerConversationHourlyCost,
   recordAnthropicCost,
+  usageFromResponse,
 } from "../lib/cost";
 import { loadAgentContext } from "../lib/db";
 import { notifyLeadEscalation, resolveBrokerageRouting } from "../lib/notifications";
@@ -330,14 +331,14 @@ The lead has not seen the welcome menu. Open your reply with one short line: ide
       return await handleAnthropicOutage(db, log, ctx);
     }
 
-    // Track cost on each call
+    // Track cost on each call — including the prompt-cache tokens the
+    // cache_control above produces (Phase 0; previously dropped).
     if (response.usage) {
       await recordAnthropicCost(db, {
         brokerageId: ctx.brokerageId,
         conversationId: ctx.conversationId,
         model: env.ANTHROPIC_MODEL_BRAIN,
-        inputTokens: response.usage.input_tokens,
-        outputTokens: response.usage.output_tokens,
+        ...usageFromResponse(response.usage),
       });
     }
 

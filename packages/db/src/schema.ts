@@ -812,6 +812,12 @@ export const costTracking = pgTable(
     hour: integer("hour"),
     anthropicInputTokens: bigint("anthropic_input_tokens", { mode: "number" }).default(0),
     anthropicOutputTokens: bigint("anthropic_output_tokens", { mode: "number" }).default(0),
+    // Phase 0: prompt-cache token counts (migration 0012). Billed at 1.25× /
+    // 0.1× base input and folded into anthropic_estimated_usd for H1/H2.
+    anthropicCacheCreationTokens: bigint("anthropic_cache_creation_tokens", {
+      mode: "number",
+    }).default(0),
+    anthropicCacheReadTokens: bigint("anthropic_cache_read_tokens", { mode: "number" }).default(0),
     anthropicEstimatedUsd: numeric("anthropic_estimated_usd", { precision: 10, scale: 4 }).default(
       "0",
     ),

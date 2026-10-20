@@ -1,61 +1,85 @@
 import { type Database, costTracking, sql } from "@whatsappos/db";
 
 /**
- * Per-million-token prices in USD. These are reasonable defaults as of
- * mid-2026; if Anthropic changes pricing, override via env or a settings
- * row before pilot 1 go-live.
- *
- * Sonnet 4.6 brain. Haiku 4.5 classifier. Caching is not used in pilot 1.
+ * Per-million-token base prices in USD (mid-2026). Prompt-cache rates are
+ * derived from base input: a cache WRITE bills at 1.25×, a cache READ at
+ * 0.1×. run.ts has sent cache_control on the system prompt since the pilot,
+ * so both kinds of token show up on every brain call and must be priced —
+ * before Phase 0 they were silently dropped and the H1/H2 caps under-counted.
+ * If Anthropic changes pricing, override via a settings row before go-live.
  */
 const PRICING = {
   "claude-sonnet-4-6": { input: 3.0, output: 15.0 },
   "claude-haiku-4-5": { input: 1.0, output: 5.0 },
 } as const;
+const CACHE_WRITE_MULTIPLIER = 1.25;
+const CACHE_READ_MULTIPLIER = 0.1;
 
 export type CostModel = keyof typeof PRICING;
 
-export function estimateAnthropicCostUsd(args: {
-  model: string;
+/** Token counts for one model call. Cache fields default to 0 when absent. */
+export interface TokenUsage {
   inputTokens: number;
   outputTokens: number;
-}): number {
-  const price = (PRICING as Record<string, { input: number; output: number } | undefined>)[
-    args.model
-  ];
-  if (!price) {
-    // Unknown model — estimate as Sonnet to err on the side of overspend.
-    return (
-      (args.inputTokens / 1_000_000) * PRICING["claude-sonnet-4-6"].input +
-      (args.outputTokens / 1_000_000) * PRICING["claude-sonnet-4-6"].output
-    );
-  }
+  /** Tokens written to the prompt cache on this call (billed at 1.25× input). */
+  cacheCreationTokens?: number;
+  /** Tokens served from the prompt cache on this call (billed at 0.1× input). */
+  cacheReadTokens?: number;
+}
+
+export function estimateAnthropicCostUsd(args: { model: string } & TokenUsage): number {
+  // Unknown model — price as Sonnet to err on the side of overspend.
+  const price =
+    (PRICING as Record<string, { input: number; output: number } | undefined>)[args.model] ??
+    PRICING["claude-sonnet-4-6"];
+  const perTok = 1 / 1_000_000;
   return (
-    (args.inputTokens / 1_000_000) * price.input + (args.outputTokens / 1_000_000) * price.output
+    args.inputTokens * perTok * price.input +
+    args.outputTokens * perTok * price.output +
+    (args.cacheCreationTokens ?? 0) * perTok * price.input * CACHE_WRITE_MULTIPLIER +
+    (args.cacheReadTokens ?? 0) * perTok * price.input * CACHE_READ_MULTIPLIER
   );
 }
 
-export interface RecordAnthropicCostArgs {
+/**
+ * Reads token counts off an Anthropic response's `usage`. The API returns
+ * cache_creation_input_tokens / cache_read_input_tokens whenever
+ * cache_control is in play, but SDK 0.32's non-beta `Usage` type does not
+ * declare them (same situation as cache_control itself in run.ts) — so read
+ * the object defensively rather than trusting the type.
+ */
+export function usageFromResponse(usage: unknown): TokenUsage {
+  const u = (usage ?? {}) as Record<string, unknown>;
+  const num = (v: unknown): number => (typeof v === "number" && Number.isFinite(v) ? v : 0);
+  return {
+    inputTokens: num(u.input_tokens),
+    outputTokens: num(u.output_tokens),
+    cacheCreationTokens: num(u.cache_creation_input_tokens),
+    cacheReadTokens: num(u.cache_read_input_tokens),
+  };
+}
+
+export interface RecordAnthropicCostArgs extends TokenUsage {
   brokerageId: string;
-  conversationId: string;
+  /**
+   * Null for operator-triggered calls with no lead conversation (analyse-lead).
+   * The H1 daily cap still sees the spend; the H2 per-conversation cap doesn't.
+   */
+  conversationId: string | null;
   model: string;
-  inputTokens: number;
-  outputTokens: number;
 }
 
 /**
  * Inserts a cost_tracking row for one Anthropic call. H2 relies on
  * (conversation_id, recorded_at) being indexed for hourly per-conversation
- * cap checks.
+ * cap checks. Cache tokens are stored separately (Phase 5 asserts cache
+ * reads > 0) and folded into the USD the H1/H2 RPCs sum.
  */
 export async function recordAnthropicCost(
   db: Database,
   args: RecordAnthropicCostArgs,
 ): Promise<void> {
-  const usd = estimateAnthropicCostUsd({
-    model: args.model,
-    inputTokens: args.inputTokens,
-    outputTokens: args.outputTokens,
-  });
+  const usd = estimateAnthropicCostUsd(args);
   const now = new Date();
   await db.insert(costTracking).values({
     brokerageId: args.brokerageId,
@@ -64,6 +88,8 @@ export async function recordAnthropicCost(
     hour: now.getUTCHours(),
     anthropicInputTokens: args.inputTokens,
     anthropicOutputTokens: args.outputTokens,
+    anthropicCacheCreationTokens: args.cacheCreationTokens ?? 0,
+    anthropicCacheReadTokens: args.cacheReadTokens ?? 0,
     anthropicEstimatedUsd: usd.toFixed(4),
     totalEstimatedUsd: usd.toFixed(4),
   });
