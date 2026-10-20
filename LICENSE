@@ -1,0 +1,23 @@
+Copyright (c) 2026 Thretrix. All rights reserved.
+
+This repository contains two bodies of work:
+
+  (a) the "whatsappOS" pilot codebase, copyright Autometa AI, included here
+      with the author's permission and preserved as the tag `baseline-v1`; and
+
+  (b) all V2 modifications, additions and documentation, copyright Thretrix.
+
+No licence is granted. You may view the source on GitHub for evaluation.
+You may NOT use, copy, modify, merge, publish, distribute, sublicense, sell,
+or create derivative works from this software or any part of it, for any
+purpose, commercial or non-commercial, without prior written permission from
+Thretrix.
+
+Permission requests: open an issue on this repository or contact Thretrix
+directly.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OF THE SOFTWARE.
