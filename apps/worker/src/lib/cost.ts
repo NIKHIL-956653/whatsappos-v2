@@ -1,19 +1,43 @@
 import { type Database, costTracking, sql } from "@whatsappos/db";
 
 /**
- * Per-million-token base prices in USD (mid-2026). Prompt-cache rates are
- * derived from base input: a cache WRITE bills at 1.25×, a cache READ at
- * 0.1×. run.ts has sent cache_control on the system prompt since the pilot,
- * so both kinds of token show up on every brain call and must be priced —
- * before Phase 0 they were silently dropped and the H1/H2 caps under-counted.
- * If Anthropic changes pricing, override via a settings row before go-live.
+ * Per-million-token prices in USD from the Anthropic pricing page, read
+ * 2026-10-21 (platform.claude.com/docs/en/about-claude/pricing). Cache rates
+ * are listed per model rather than derived: the 4.x generation bills a
+ * cache WRITE at 1.25× input and a READ at 0.1×, but the 5.5 generation
+ * reads cheaper than that (Sonnet 5.5 $0.10 on $2 input, Fable 5.1 $0.25 on
+ * $10), so a multiplier would over-count exactly the models the Phase 5
+ * caching work is meant to make cheap. `cacheWrite` is the 5-minute rate,
+ * which is what run.ts's cache_control uses.
+ *
+ * run.ts has sent cache_control on the system prompt since the pilot, so
+ * both kinds of cache token show up on every brain call and must be priced
+ * — before Phase 0 they were silently dropped and the H1/H2 caps
+ * under-counted. If Anthropic changes pricing, override via a settings row
+ * before go-live.
+ *
+ * Haiku 5.5 has a second, 5× tier for prompts over 100K tokens; nothing in
+ * this product sends a prompt that long, so only the base tier is listed.
  */
 const PRICING = {
-  "claude-sonnet-4-6": { input: 3.0, output: 15.0 },
-  "claude-haiku-4-5": { input: 1.0, output: 5.0 },
+  "claude-sonnet-4-6": { input: 3.0, output: 15.0, cacheWrite: 3.75, cacheRead: 0.3 },
+  "claude-haiku-4-5": { input: 1.0, output: 5.0, cacheWrite: 1.25, cacheRead: 0.1 },
+  "claude-haiku-5-5": { input: 0.1, output: 0.5, cacheWrite: 0.125, cacheRead: 0.01 },
+  "claude-sonnet-5-5": { input: 2.0, output: 10.0, cacheWrite: 2.5, cacheRead: 0.1 },
+  "claude-opus-5-5": { input: 4.0, output: 20.0, cacheWrite: 5.0, cacheRead: 0.2 },
+  "claude-fable-5-1": { input: 10.0, output: 50.0, cacheWrite: 12.5, cacheRead: 0.25 },
 } as const;
-const CACHE_WRITE_MULTIPLIER = 1.25;
-const CACHE_READ_MULTIPLIER = 0.1;
+
+type Price = { input: number; output: number; cacheWrite: number; cacheRead: number };
+
+/**
+ * Unknown model → the most expensive listed price, so a typo or an
+ * unlisted model trips the spend caps early rather than quietly
+ * under-counting (the safe direction for a cap).
+ */
+const FALLBACK_PRICE: Price = Object.values(PRICING as Record<string, Price>).reduce((a, b) =>
+  b.output > a.output ? b : a,
+);
 
 export type CostModel = keyof typeof PRICING;
 
@@ -21,24 +45,26 @@ export type CostModel = keyof typeof PRICING;
 export interface TokenUsage {
   inputTokens: number;
   outputTokens: number;
-  /** Tokens written to the prompt cache on this call (billed at 1.25× input). */
+  /** Tokens written to the prompt cache on this call (per-model cache-write rate). */
   cacheCreationTokens?: number;
-  /** Tokens served from the prompt cache on this call (billed at 0.1× input). */
+  /** Tokens served from the prompt cache on this call (per-model cache-read rate). */
   cacheReadTokens?: number;
 }
 
 export function estimateAnthropicCostUsd(args: { model: string } & TokenUsage): number {
-  // Unknown model — price as Sonnet to err on the side of overspend.
-  const price =
-    (PRICING as Record<string, { input: number; output: number } | undefined>)[args.model] ??
-    PRICING["claude-sonnet-4-6"];
+  const price = (PRICING as Record<string, Price | undefined>)[args.model] ?? FALLBACK_PRICE;
   const perTok = 1 / 1_000_000;
   return (
     args.inputTokens * perTok * price.input +
     args.outputTokens * perTok * price.output +
-    (args.cacheCreationTokens ?? 0) * perTok * price.input * CACHE_WRITE_MULTIPLIER +
-    (args.cacheReadTokens ?? 0) * perTok * price.input * CACHE_READ_MULTIPLIER
+    (args.cacheCreationTokens ?? 0) * perTok * price.cacheWrite +
+    (args.cacheReadTokens ?? 0) * perTok * price.cacheRead
   );
+}
+
+/** Models the cost table knows; the eval runner refuses to record against any other. */
+export function isPricedModel(model: string): model is CostModel {
+  return model in PRICING;
 }
 
 /**

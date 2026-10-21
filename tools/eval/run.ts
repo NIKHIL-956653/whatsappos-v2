@@ -18,7 +18,7 @@ import { mkdirSync, readdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { createDb } from "@whatsappos/db";
 import { createLogger, getEnv } from "@whatsappos/shared";
-import { type EvalMode, loadCases, runEval } from "@whatsappos/worker/eval";
+import { type EvalMode, isPricedModel, loadCases, runEval } from "@whatsappos/worker/eval";
 
 const args = parseArgs(process.argv.slice(2));
 const mode = (args.mode ?? "replay") as EvalMode;
@@ -63,6 +63,17 @@ if (args.fresh !== undefined) {
   console.log(`--fresh: removed ${removed} cassette(s) from ${dir}`);
 }
 
+for (const [role, model] of [
+  ["brain", env.ANTHROPIC_MODEL_BRAIN],
+  ["gate", env.ANTHROPIC_MODEL_CLASSIFIER],
+] as const) {
+  if (!isPricedModel(model)) {
+    console.warn(
+      `warning: ${role} model ${model} is not in lib/cost.ts PRICING — its cost will be billed at the fallback (most expensive) rate`,
+    );
+  }
+}
+
 const summary = await runEval({
   db,
   log,
@@ -83,7 +94,7 @@ process.exit(summary.casesPassed === summary.casesTotal ? 0 : 1);
 
 function printSummary(s: Awaited<ReturnType<typeof runEval>>): void {
   console.log(
-    `\neval run ${s.runId} — mode=${s.mode} — cases ${s.casesPassed}/${s.casesTotal} passed, turns ${s.turnsPassed}/${s.turnsTotal}`,
+    `\neval run ${s.runId} — mode=${s.mode} — brain ${env.ANTHROPIC_MODEL_BRAIN} · gate ${env.ANTHROPIC_MODEL_CLASSIFIER} — cases ${s.casesPassed}/${s.casesTotal} passed, turns ${s.turnsPassed}/${s.turnsTotal}`,
   );
   for (const c of s.cases) {
     console.log(`\n${c.passed ? "PASS" : "FAIL"}  ${c.key}`);

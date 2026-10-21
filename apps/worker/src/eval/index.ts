@@ -10,6 +10,7 @@ export {
   percentile,
 } from "./metrics";
 export { detectReplyScript } from "./script";
+export { isPricedModel } from "../lib/cost";
 export type {
   CheckResult,
   EvalCase,
