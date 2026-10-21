@@ -9,12 +9,37 @@ export interface BuildSystemPromptArgs {
 }
 
 /**
- * Build the system prompt for one agent invocation. Substitutes the
- * placeholders defined in packages/prompts/system-{lang}.md with values from
- * the loaded AgentContext. The message list (buildMessages) is built
- * separately and passed to anthropic.messages.create alongside this string.
+ * Where each system template splits into the cacheable prefix and the
+ * per-turn suffix. Everything above the marker must depend only on the
+ * brokerage and the language; everything below may change every turn.
  */
-export function buildSystemPrompt(args: BuildSystemPromptArgs): string {
+export const TURN_CONTEXT_MARKER = "<!-- turn-context -->";
+
+export interface SystemPromptParts {
+  /**
+   * Instructions, tools guidance, brokerage facts, inventory snapshot. Same
+   * bytes for every turn of every conversation of one brokerage in one
+   * language, so Anthropic's prompt cache can serve it (run.ts puts the
+   * cache breakpoint here). Empty only if a template lost its marker.
+   */
+  static: string;
+  /** Conversation state, lead summary, clock — rebuilt every turn, never cached. */
+  dynamic: string;
+}
+
+/**
+ * Build the system prompt for one agent invocation, split at the template's
+ * turn-context marker (Phase 5). The pilot sent one block carrying a
+ * timestamp with seconds and the last ten messages, with cache_control on
+ * the whole thing — a cache write (1.25× input) on every turn and a hit only
+ * within the turn's own tool loop. The split makes the prefix identical
+ * across turns and conversations, so it is written once per five minutes
+ * per brokerage-language and read (0.05–0.1× input) thereafter.
+ *
+ * The messages array (buildMessages) is passed alongside; the dynamic block
+ * no longer repeats the recent history the array already carries.
+ */
+export function buildSystemPrompt(args: BuildSystemPromptArgs): SystemPromptParts {
   const { ctx } = args;
   const template = SYSTEM_PROMPTS[ctx.language] ?? SYSTEM_PROMPTS.en;
   const now = args.now ?? new Date();
@@ -29,15 +54,21 @@ export function buildSystemPrompt(args: BuildSystemPromptArgs): string {
     preferred_language: ctx.language,
     business_hours: `${ctx.brokerageInfo.businessHoursStart}–${ctx.brokerageInfo.businessHoursEnd}`,
     timezone: ctx.brokerageInfo.timezone,
+    listings_snapshot: formatListingsSnapshot(ctx),
     current_step: ctx.currentStep,
     lead_summary: formatLeadSummary(ctx),
-    recent_messages: formatRecentMessages(ctx),
-    listings_snapshot: formatListingsSnapshot(ctx),
     now_local: formatLocalTime(now, ctx.brokerageInfo.timezone),
     business_hours_today: businessHoursToday(ctx, now),
   };
+  const render = (text: string): string =>
+    text.replace(/\{\{(\w+)\}\}/g, (_match, key) => replacements[key] ?? "").trim();
 
-  return template.replace(/\{\{(\w+)\}\}/g, (_match, key) => replacements[key] ?? "");
+  const at = template.indexOf(TURN_CONTEXT_MARKER);
+  if (at < 0) return { static: "", dynamic: render(template) };
+  return {
+    static: render(template.slice(0, at)),
+    dynamic: render(template.slice(at + TURN_CONTEXT_MARKER.length)),
+  };
 }
 
 export interface BuildMessagesArgs {
@@ -122,14 +153,6 @@ function formatLeadSummary(ctx: AgentContext): string {
   return parts.length ? parts.join(", ") : "(none yet)";
 }
 
-function formatRecentMessages(ctx: AgentContext): string {
-  if (ctx.recentMessages.length === 0) return "(no prior turns)";
-  return ctx.recentMessages
-    .slice(-10)
-    .map((m) => `${m.direction === "outbound" ? "assistant" : "user"}: ${m.body}`)
-    .join("\n");
-}
-
 function formatListingsSnapshot(ctx: AgentContext): string {
   if (ctx.listingsSnapshot.length === 0) return "(no active listings)";
   return ctx.listingsSnapshot
@@ -141,11 +164,26 @@ function formatListingsSnapshot(ctx: AgentContext): string {
     .join("\n");
 }
 
-function formatLocalTime(now: Date, timezone: string): string {
+/**
+ * Minute granularity, with the weekday: "Tue, 20/10/2026, 10:00". The pilot
+ * printed seconds, so no two turns ever shared a prompt; this block is not
+ * cached any more, but the weekday is what "tomorrow" / "Sunday" reasoning
+ * actually needs, and seconds were noise.
+ */
+export function formatLocalTime(now: Date, timezone: string): string {
   try {
-    return now.toLocaleString("en-GB", { timeZone: timezone });
+    return now.toLocaleString("en-GB", {
+      timeZone: timezone,
+      weekday: "short",
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    });
   } catch {
-    return now.toISOString();
+    return now.toISOString().slice(0, 16);
   }
 }
 

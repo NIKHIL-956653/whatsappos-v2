@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { type CaseSummary, computeMetrics, percentile } from "../src/eval/metrics";
+import { type CaseSummary, cacheReadPct, computeMetrics, percentile } from "../src/eval/metrics";
 
 function turn(partial: Partial<CaseSummary["turns"][number]>): CaseSummary["turns"][number] {
   return {
@@ -11,6 +11,9 @@ function turn(partial: Partial<CaseSummary["turns"][number]>): CaseSummary["turn
     passed: true,
     latencyMs: 1000,
     modelCalls: 1,
+    inputTokens: 0,
+    cacheWriteTokens: 0,
+    cacheReadTokens: 0,
     costUsd: 0.01,
     checks: [],
     guard: null,
@@ -63,7 +66,17 @@ describe("computeMetrics", () => {
       by_language: {},
       latency_ms: { p50: 0, p95: 0, max: 0 },
       cost_usd_total: 0,
+      cache: { input_tokens: 0, write_tokens: 0, read_tokens: 0, read_pct: 0 },
       model_calls_total: 0,
     });
+  });
+});
+
+describe("cacheReadPct", () => {
+  it("is reads over all input tokens, rounded, and 0 with no tokens", () => {
+    expect(cacheReadPct(0, 0, 0)).toBe(0);
+    expect(cacheReadPct(100, 900, 0)).toBe(0);
+    expect(cacheReadPct(100, 100, 800)).toBe(80);
+    expect(cacheReadPct(1, 1, 1)).toBe(33);
   });
 });

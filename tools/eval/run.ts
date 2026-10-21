@@ -7,6 +7,7 @@
  *   bun run tools/eval/run.ts --mode=live --only=ar/qualify-2br-marina
  *
  * Flags: --mode=live|record|replay (default replay), --label=<text>,
+ *        --min-cache-read-pct=<n> (fail the run if prompt-cache reads are under n% of input tokens),
  *        --only=<case-key,...>, --brokerage=<uuid> (default DEMO_BROKERAGE_ID),
  *        --cases=<dir> (default tools/eval/cases), --json (print the summary as JSON),
  *        --fresh (record mode only: empty the cassette directory first, so recordings
@@ -90,7 +91,19 @@ if (args.json !== undefined) {
   printSummary(summary);
 }
 await db.$client.end();
-process.exit(summary.casesPassed === summary.casesTotal ? 0 : 1);
+const minCacheReadPct =
+  args["min-cache-read-pct"] !== undefined ? Number(args["min-cache-read-pct"]) : 0;
+const cacheOk = summary.metrics.cache.read_pct >= minCacheReadPct;
+if (!cacheOk) {
+  console.error(
+    `\nFAIL prompt cache: ${summary.metrics.cache.read_pct}% read, below --min-cache-read-pct=${minCacheReadPct}. A cache-boundary regression silently reverts to full price; see agent/prompts.ts.`,
+  );
+}
+process.exit(summary.casesPassed === summary.casesTotal && cacheOk ? 0 : 1);
+
+function fmtK(n: number): string {
+  return n >= 1000 ? `${(n / 1000).toFixed(1)}k` : String(n);
+}
 
 function printSummary(s: Awaited<ReturnType<typeof runEval>>): void {
   console.log(
@@ -120,6 +133,9 @@ function printSummary(s: Awaited<ReturnType<typeof runEval>>): void {
   const m = s.metrics;
   console.log(
     `\nlatency p50=${m.latency_ms.p50}ms p95=${m.latency_ms.p95}ms max=${m.latency_ms.max}ms · cost $${m.cost_usd_total.toFixed(4)} · brain calls ${m.model_calls_total}`,
+  );
+  console.log(
+    `prompt cache: ${m.cache.read_pct}% read (uncached ${fmtK(m.cache.input_tokens)} · written ${fmtK(m.cache.write_tokens)} · read ${fmtK(m.cache.read_tokens)} tokens)`,
   );
   for (const [lang, b] of Object.entries(m.by_language)) {
     console.log(`  ${lang}: ${b.passed}/${b.turns} turns (${Math.round(b.pass_rate * 100)}%)`);

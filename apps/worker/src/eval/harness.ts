@@ -362,6 +362,7 @@ async function runTurn(args: RunTurnArgs): Promise<TurnSummary> {
     inputTokens: costAfter.inputTokens - costBefore.inputTokens,
     outputTokens: costAfter.outputTokens - costBefore.outputTokens,
     cacheReadTokens: costAfter.cacheReadTokens - costBefore.cacheReadTokens,
+    cacheWriteTokens: costAfter.cacheWriteTokens - costBefore.cacheWriteTokens,
     costUsd: costUsd.toFixed(4),
   });
 
@@ -375,6 +376,9 @@ async function runTurn(args: RunTurnArgs): Promise<TurnSummary> {
     latencyMs,
     modelCalls,
     costUsd,
+    inputTokens: costAfter.inputTokens - costBefore.inputTokens,
+    cacheWriteTokens: costAfter.cacheWriteTokens - costBefore.cacheWriteTokens,
+    cacheReadTokens: costAfter.cacheReadTokens - costBefore.cacheReadTokens,
     checks,
     guard,
   };
@@ -401,6 +405,7 @@ interface CostSnapshot {
   inputTokens: number;
   outputTokens: number;
   cacheReadTokens: number;
+  cacheWriteTokens: number;
   costUsd: number;
 }
 
@@ -411,6 +416,7 @@ async function costSnapshot(db: Database, conversationId: string): Promise<CostS
                COALESCE(SUM(anthropic_input_tokens), 0)::bigint AS input_tokens,
                COALESCE(SUM(anthropic_output_tokens), 0)::bigint AS output_tokens,
                COALESCE(SUM(anthropic_cache_read_tokens), 0)::bigint AS cache_read_tokens,
+               COALESCE(SUM(anthropic_cache_creation_tokens), 0)::bigint AS cache_write_tokens,
                COALESCE(SUM(anthropic_estimated_usd), 0)::numeric AS cost_usd
         FROM cost_tracking
         WHERE conversation_id = ${conversationId}::uuid`,
@@ -421,6 +427,7 @@ async function costSnapshot(db: Database, conversationId: string): Promise<CostS
     inputTokens: Number(r.input_tokens ?? 0),
     outputTokens: Number(r.output_tokens ?? 0),
     cacheReadTokens: Number(r.cache_read_tokens ?? 0),
+    cacheWriteTokens: Number(r.cache_write_tokens ?? 0),
     costUsd: Number(r.cost_usd ?? 0),
   };
 }
