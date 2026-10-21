@@ -1,0 +1,47 @@
+{
+  "key": "1b0e28fd803707d49a6e2b9b91e1b7ae1790d4c2e1c13f8e59fd195daae95e70",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-21T16:25:13.584Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgFhBZjL6tKukRLNnVLQ7",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "Our brokerage info doesn't include a physical office address in the system, so I can't confirm walk-in details. I'll get a human agent to reach out with the address and confirm if tomorrow works.\n\nIn the meantime, I can share everything about *Marina Gate 2* right here. Want me to pull the full listing details?"
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_013F6NBWysW2vNnM86Da6k8L",
+        "name": "escalate_to_human",
+        "input": {
+          "reason": "lead_requested",
+          "summary": "Qualified lead wants to visit the office tomorrow to pick up a brochure for Marina Gate 2 (2BR, AED 2,700,000, Dubai Marina). Needs office address and walk-in confirmation."
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1008,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 13226,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 195,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

@@ -202,6 +202,11 @@ This is common (lead asks for an area or budget we don't carry). **Do NOT escala
 
 Never invent properties to fill the gap. Only suggest what's in the inventory snapshot or that `search_listings_semantic` returned.
 
+## Inventory snapshot
+
+Active listings for this brokerage. Search tools return the full records; this is only what exists:
+{{listings_snapshot}}
+
 ## Working hours
 
 WORKING HOURS: {{business_hours}} {{timezone}}.
@@ -258,11 +263,10 @@ The `(selection_id: ...)` marker carries the structured value (an ISO date, ISO 
 
 If the lead types a free-text reply instead of tapping, there will be no marker. Parse the text normally.
 
+<!-- turn-context -->
 ## Context
 
 - Conversation state: {{current_step}}
 - Lead so far: {{lead_summary}}
-- Last messages: {{recent_messages}}
-- Active listings snapshot: {{listings_snapshot}}
 - Time now (lead-local): {{now_local}}
 - Business hours today: {{business_hours_today}}

@@ -1,19 +1,19 @@
 {
   "key": "23b1cc10667ec8757a29d10aa03f832558ce0ac466b89f705646f68df251f202",
   "model": "claude-haiku-5-5",
-  "recorded_at": "2026-10-21T15:59:45.584Z",
+  "recorded_at": "2026-10-21T16:25:55.743Z",
   "response": {
     "model": "claude-haiku-5-5",
-    "id": "msg_011CgFfFEQ7bP99qqAePY6H3",
+    "id": "msg_011CgFhEtyZ2wxWqb61mYmn2",
     "type": "message",
     "role": "assistant",
     "content": [
       {
         "type": "tool_use",
-        "id": "toolu_01TqbTCjzmhPoqq5qtGk1h8u",
+        "id": "toolu_01Tbi7uibcSunf2tSX7h5jja",
         "name": "gate_verdict",
         "input": {
-          "rationale": "The lead (in Gulf Arabic) asks to speak with a real human employee instead of the bot.",
+          "rationale": "Lead (Arabic/Gulf dialect) asks to speak with a real human agent instead of the bot.",
           "spam": false,
           "spam_kind": null,
           "scope": "ok",
@@ -37,7 +37,7 @@
         "ephemeral_5m_input_tokens": 0,
         "ephemeral_1h_input_tokens": 0
       },
-      "output_tokens": 182,
+      "output_tokens": 185,
       "output_tokens_details": {
         "thinking_tokens": 0
       },

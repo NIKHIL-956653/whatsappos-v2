@@ -1,19 +1,19 @@
 {
   "key": "535b2e5b95378ca8e5beb9e93d74cf2fe5d3e16a08ee4e430aa8c495b473528e",
   "model": "claude-haiku-5-5",
-  "recorded_at": "2026-10-21T16:00:36.060Z",
+  "recorded_at": "2026-10-21T16:26:34.255Z",
   "response": {
     "model": "claude-haiku-5-5",
-    "id": "msg_011CgFfJwcS7zorxzKDpHysK",
+    "id": "msg_011CgFhHpK5xvfUo2bd7qnKr",
     "type": "message",
     "role": "assistant",
     "content": [
       {
         "type": "tool_use",
-        "id": "toolu_01X7DXsUMLjMNccGxcjnSHqj",
+        "id": "toolu_01WvQ5bTeoysQCAzCPgZG8be",
         "name": "gate_verdict",
         "input": {
-          "rationale": "Lead (in Hindi) asks to speak with a human agent.",
+          "rationale": "The lead (in Hindi) asks to speak with a human agent.",
           "spam": false,
           "spam_kind": null,
           "scope": "ok",

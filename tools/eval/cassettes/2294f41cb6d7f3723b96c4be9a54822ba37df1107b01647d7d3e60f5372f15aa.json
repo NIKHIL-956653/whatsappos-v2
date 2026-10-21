@@ -1,0 +1,44 @@
+{
+  "key": "2294f41cb6d7f3723b96c4be9a54822ba37df1107b01647d7d3e60f5372f15aa",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-21T16:24:50.318Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgFh9y1Foi5tz2pWExSuk",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "Good timing, we have a couple of 2BR listings in Dubai Marina around that budget. Let me ask a couple of quick things to pull the best matches."
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01AN3LtzGqVzeE298zv6wmyW",
+        "name": "ask_financing",
+        "input": {},
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 441,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 13226,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 70,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

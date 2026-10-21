@@ -1,0 +1,35 @@
+{
+  "key": "5ba8a3431762bcc3ed7f13119115aec19fc62e50ce1d7da3f610bee2004523e5",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-21T16:26:31.759Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgFhHLKLz2oSexRsZXzXG",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "*मरीना गेट 2* की डिटेल्स:\n\n- *कीमत:* AED 2,700,000\n- *साइज़:* 1,410 sqft\n- 2 बेडरूम, 3 बाथरूम\n- पूरा समुद्री व्यू, अपग्रेडेड फ़िनिश, 2 कवर्ड पार्किंग स्पॉट\n\nक्या इसे देखना चाहेंगे?"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 916,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 23448,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 149,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

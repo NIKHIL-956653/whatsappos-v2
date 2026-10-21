@@ -315,15 +315,35 @@ async function runAgentInner(args: RunAgentArgs, timer: TurnTimer): Promise<Agen
   // 6. Build prompt + messages. One clock reading per turn (pinned by
   //    EVAL_FIXED_NOW under the eval harness) so prompt and post-checks agree.
   const now = turnNow();
-  let systemPrompt = buildSystemPrompt({ ctx, now });
+  const prompt = buildSystemPrompt({ ctx, now });
+  let turnContext = prompt.dynamic;
   if (implicitConsentDisclosure) {
     // Lead skipped the welcome menu and went straight to a substantive
     // request. Open with one short line acknowledging you're the AI
     // receptionist before answering the question they actually asked.
-    systemPrompt += `\n\n## This turn only
+    turnContext += `\n\n## This turn only
 
 The lead has not seen the welcome menu. Open your reply with one short line: identify yourself as the AI receptionist for the brokerage and note that an agent will take over once free. Then immediately address what they asked. Do not paste the menu; do not ask them to pick 1 or 2.`;
   }
+  // Two system blocks (Phase 5): the static prefix carries the cache
+  // breakpoint — tools + instructions + brokerage + inventory are identical
+  // for every turn of every conversation in this brokerage and language, so
+  // after the first call in a five-minute window they are read from cache at
+  // a tenth of the price or less. The per-turn block (state, lead summary,
+  // clock) follows the breakpoint and is never cached. The pilot cached one
+  // block containing a timestamp with seconds: a cache write on every call.
+  //
+  // cache_control isn't in the SDK's TextBlockParam type yet but is
+  // supported by the API. Cast through unknown to preserve runtime.
+  const systemBlocks: Anthropic.Messages.TextBlockParam[] = [];
+  if (prompt.static) {
+    systemBlocks.push({
+      type: "text",
+      text: prompt.static,
+      cache_control: { type: "ephemeral" },
+    } as unknown as Anthropic.Messages.TextBlockParam);
+  }
+  systemBlocks.push({ type: "text", text: turnContext });
   const baseMessages = buildMessages({ ctx });
   timer.mark("prompt");
 
@@ -352,18 +372,7 @@ The lead has not seen the welcome menu. Open your reply with one short line: ide
             // generation and discourages rambling. Arabic/Hindi get more
             // (denser tokenisation), and a truncation retry doubles it.
             max_tokens: maxTokensFor(ctx.language, truncationRetries),
-            // Cache the system prompt for 5min — same prompt across every
-            // conversation in this brokerage, so we get a ~10x reduction in
-            // input cost after the first call within the cache window.
-            // cache_control isn't in the SDK's TextBlockParam type yet but is
-            // supported by the API. Cast through unknown to preserve runtime.
-            system: [
-              {
-                type: "text",
-                text: systemPrompt,
-                cache_control: { type: "ephemeral" },
-              } as unknown as Anthropic.Messages.TextBlockParam,
-            ],
+            system: systemBlocks,
             tools: TOOLS,
             messages: convMessages,
           },

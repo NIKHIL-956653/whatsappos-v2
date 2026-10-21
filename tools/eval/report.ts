@@ -28,6 +28,7 @@ interface RunRow {
     latency_ms?: { p50: number; p95: number; max: number };
     cost_usd_total?: number;
     model_calls_total?: number;
+    cache?: { input_tokens: number; write_tokens: number; read_tokens: number; read_pct: number };
   };
 }
 
@@ -75,6 +76,9 @@ const fmt = (n: number | undefined, d = 0): string => (n === undefined ? "—" :
 const pct = (r: number | undefined): string => (r === undefined ? "—" : `${Math.round(r * 100)}%`);
 const name = (r: RunRow): string => `${r.label ?? "(no label)"} @ ${r.git_sha ?? "?"}`;
 
+const pctOf = (c: RunRow["metrics"]["cache"]): string =>
+  c ? `${c.read_pct}%` : "— (not recorded)";
+
 function summaryTable(a: RunRow, b: RunRow): string {
   const langs = Array.from(
     new Set([
@@ -104,6 +108,7 @@ function summaryTable(a: RunRow, b: RunRow): string {
     ["latency p50", `${fmt(a.metrics.latency_ms?.p50)} ms`, `${fmt(b.metrics.latency_ms?.p50)} ms`],
     ["latency p95", `${fmt(a.metrics.latency_ms?.p95)} ms`, `${fmt(b.metrics.latency_ms?.p95)} ms`],
     ["brain calls", fmt(a.metrics.model_calls_total), fmt(b.metrics.model_calls_total)],
+    ["prompt cache read", pctOf(a.metrics.cache), pctOf(b.metrics.cache)],
     ["cost (USD)", fmt(a.metrics.cost_usd_total, 4), fmt(b.metrics.cost_usd_total, 4)],
   ];
   const out = [`| | ${name(a)} | ${name(b)} |`, "|---|---|---|"];

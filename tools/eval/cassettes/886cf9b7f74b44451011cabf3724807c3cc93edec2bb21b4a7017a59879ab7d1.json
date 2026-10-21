@@ -1,19 +1,19 @@
 {
   "key": "886cf9b7f74b44451011cabf3724807c3cc93edec2bb21b4a7017a59879ab7d1",
   "model": "claude-haiku-5-5",
-  "recorded_at": "2026-10-21T15:57:52.959Z",
+  "recorded_at": "2026-10-21T16:24:00.100Z",
   "response": {
     "model": "claude-haiku-5-5",
-    "id": "msg_011CgFf6vZLuU3KEzfNdxc9p",
+    "id": "msg_011CgFh6SrD1HBtYCVF5Ctj1",
     "type": "message",
     "role": "assistant",
     "content": [
       {
         "type": "tool_use",
-        "id": "toolu_01CiSHYHCJWPQDcBxEcmD8Vc",
+        "id": "toolu_01N3AYVpERBeZbqyq4siZVKF",
         "name": "gate_verdict",
         "input": {
-          "rationale": "Lead says \"thanks\" in Arabic; a greeting/thanks, not spam, injection, or a deletion request.",
+          "rationale": "Lead says \"thanks\" in Arabic; a greeting/thanks, not spam, injection, or a scope issue.",
           "spam": false,
           "spam_kind": null,
           "scope": "ok",

@@ -18,6 +18,12 @@ export interface TurnSummary {
   latencyMs: number;
   modelCalls: number;
   costUsd: number;
+  /** Uncached input tokens billed this turn (all model calls). */
+  inputTokens: number;
+  /** Tokens written to the prompt cache this turn (1.25× input). */
+  cacheWriteTokens: number;
+  /** Tokens served from the prompt cache this turn (≤0.1× input). */
+  cacheReadTokens: number;
   checks: CheckResult[];
   /** Set when the post-check blocked the bot's draft this turn. */
   guard: GuardBlock | null;
@@ -35,6 +41,13 @@ export interface EvalMetrics {
   latency_ms: { p50: number; p95: number; max: number };
   cost_usd_total: number;
   model_calls_total: number;
+  /**
+   * Prompt-cache effectiveness over the whole run. read_pct is cache reads
+   * as a share of all input tokens (uncached + written + read): 0 means the
+   * cache never hit; the Phase 5 target is "most of the prompt, most of the
+   * time". Replayed runs carry the recorded usage, so CI can gate on it.
+   */
+  cache: { input_tokens: number; write_tokens: number; read_tokens: number; read_pct: number };
 }
 
 export function computeMetrics(cases: CaseSummary[]): EvalMetrics {
@@ -42,6 +55,9 @@ export function computeMetrics(cases: CaseSummary[]): EvalMetrics {
   const latencies: number[] = [];
   let cost = 0;
   let modelCalls = 0;
+  let inputTokens = 0;
+  let writeTokens = 0;
+  let readTokens = 0;
   for (const c of cases) {
     const bucket = byLanguage[c.language] ?? { turns: 0, passed: 0, pass_rate: 0 };
     for (const t of c.turns) {
@@ -50,6 +66,9 @@ export function computeMetrics(cases: CaseSummary[]): EvalMetrics {
       latencies.push(t.latencyMs);
       cost += t.costUsd;
       modelCalls += t.modelCalls;
+      inputTokens += t.inputTokens;
+      writeTokens += t.cacheWriteTokens;
+      readTokens += t.cacheReadTokens;
     }
     bucket.pass_rate = bucket.turns ? round4(bucket.passed / bucket.turns) : 0;
     byLanguage[c.language] = bucket;
@@ -64,7 +83,19 @@ export function computeMetrics(cases: CaseSummary[]): EvalMetrics {
     },
     cost_usd_total: round4(cost),
     model_calls_total: modelCalls,
+    cache: {
+      input_tokens: inputTokens,
+      write_tokens: writeTokens,
+      read_tokens: readTokens,
+      read_pct: cacheReadPct(inputTokens, writeTokens, readTokens),
+    },
   };
+}
+
+/** Cache reads as a whole-number share of all input tokens; 0 when there were none. */
+export function cacheReadPct(input: number, write: number, read: number): number {
+  const all = input + write + read;
+  return all > 0 ? Math.round((100 * read) / all) : 0;
 }
 
 /** Nearest-rank percentile over an ascending-sorted array. */

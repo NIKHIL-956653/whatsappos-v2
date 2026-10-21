@@ -1,0 +1,44 @@
+{
+  "key": "819bf2e0c326d735747620895b426a9212ab1c89872156eb80f1ee2543491eff",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-21T16:27:00.720Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgFhKayTaWyEsBZxtEHb8",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "ठीक है, दुबई मरीना में 2BR ख़रीदने के लिए — दो चीज़ें और जाननी हैं।"
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01MbTDCFSrDgafBaiGmCo4s6",
+        "name": "ask_intent",
+        "input": {},
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 538,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 23448,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 84,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

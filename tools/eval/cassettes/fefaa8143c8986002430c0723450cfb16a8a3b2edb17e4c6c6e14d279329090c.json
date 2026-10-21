@@ -1,0 +1,44 @@
+{
+  "key": "fefaa8143c8986002430c0723450cfb16a8a3b2edb17e4c6c6e14d279329090c",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-21T16:27:04.787Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgFhKsX8KT63oUth9fPGE",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "यह अपार्टमेंट किस मक़सद के लिए चाहिए — ख़ुद रहने के लिए, किराये पर देने के लिए, या जल्दी बेचने के लिए?"
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01TcwACRX6j96o6f11VWXZX3",
+        "name": "ask_financing",
+        "input": {},
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 641,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 23448,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 106,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}
