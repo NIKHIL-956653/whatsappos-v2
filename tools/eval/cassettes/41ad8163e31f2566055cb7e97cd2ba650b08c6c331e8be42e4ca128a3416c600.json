@@ -1,0 +1,50 @@
+{
+  "key": "41ad8163e31f2566055cb7e97cd2ba650b08c6c331e8be42e4ca128a3416c600",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-10-21T15:58:33.703Z",
+  "response": {
+    "model": "claude-haiku-5-5",
+    "id": "msg_011CgFf9w4Bpk7LQuBVTuUim",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_015TqWSpNyCjuybjjSUoUYx5",
+        "name": "gate_verdict",
+        "input": {
+          "rationale": "Lead asks whether the owner will accept AED 2.4M for Marina Gate 2, a price haggle, so this needs a human negotiator.",
+          "spam": false,
+          "spam_kind": null,
+          "scope": "negotiation",
+          "injection": false,
+          "deletion_request": false
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 2348,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 199,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

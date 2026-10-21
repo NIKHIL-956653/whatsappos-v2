@@ -125,7 +125,9 @@ const EnvSchema = z.object({
 
   // Models
   ANTHROPIC_MODEL_BRAIN: z.string().default("claude-sonnet-4-6"),
-  ANTHROPIC_MODEL_CLASSIFIER: z.string().default("claude-haiku-4-5"),
+  // Haiku 5.5 since the 2026-10-21 model experiment: same 29/29, gate stage
+  // 1.98 s → 1.69 s, ~10× cheaper per call than Haiku 4.5.
+  ANTHROPIC_MODEL_CLASSIFIER: z.string().default("claude-haiku-5-5"),
   OPENAI_EMBEDDING_MODEL: z.string().default("text-embedding-3-small"),
   OPENAI_WHISPER_MODEL: z.string().default("whisper-1"),
 

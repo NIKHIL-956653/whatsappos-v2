@@ -1,0 +1,35 @@
+{
+  "key": "03fcb556a4be91b365164ec6026cb18c75a3ea14b02bfa5477817d32c5acbe70",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-21T15:58:00.965Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgFf7Sq1PXPQmRRHw6s5x",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "We have one in JBR, though it's above your original budget:\n\n*Bahar (JBR)* — 3 bedrooms, AED 4,200,000.\n\nWould you like to see the details, or would you prefer to stick with the Dubai Marina options?"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 519,
+      "cache_creation_input_tokens": 13522,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 13522,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 67,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

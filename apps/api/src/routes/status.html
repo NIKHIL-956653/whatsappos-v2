@@ -530,6 +530,7 @@
           <li class="todo"><span class="box"></span><div><strong>Split static/cacheable prompt prefix from dynamic suffix</strong><small>pilot injects a timestamp with seconds into the cached block — 0% cache hits, write premium on every call</small></div></li>
           <li class="todo"><span class="box"></span><div><strong>Conversation summarisation into <code>context_summary</code></strong><small>field exists, never written; memory ends at 20 messages</small></div></li>
           <li class="done"><span class="box"></span><div><strong>One batched inbound gate</strong><small><code>agent/gate.ts</code> — spam, scope, injection and erasure in a single forced-tool Haiku call with a think-first rationale; was four sequential calls, ~3.5 s of every reply. Every verdict is logged even when an earlier step short-circuits, so classifier false-positive rates are measurable from production logs</small></div></li>
+          <li class="done"><span class="box"></span><div><strong>Model experiment, measured</strong><small>five live suite runs on one commit: gate Haiku 4.5 → 5.5 (same 29/29, gate stage 1.98 s → 1.69 s, ~10× cheaper per call — adopted as the default); brain Sonnet 4.6 vs Sonnet 5.5 / Opus 5.5 / Fable 5.1 — all grounded, Arabic near-identical; Sonnet 5.5 is 16% cheaper per run but 2.3 s slower at p50 (more tool calls per turn), Fable the only 29/29 at 3.8× the cost. Brain stays on Sonnet 4.6 until the caching PR changes the economics; re-run then</small></div></li>
           <li class="todo"><span class="box"></span><div><strong>Per-call cost caps</strong><small>H1/H2 checked on every loop iteration, not once per turn</small></div></li>
         </ul>
       </div>
@@ -541,7 +542,7 @@
     <div class="section-head" onclick="this.parentElement.classList.toggle('open')">
       <div class="section-title">
         <span>⚪ Phases 6–8 — Arabic quality · RTL dashboard · Hardening</span>
-        <span class="badge">7</span>
+        <span class="badge">8</span>
       </div>
       <span class="chev">▶</span>
     </div>
@@ -550,6 +551,7 @@
         <li class="todo"><span class="box"></span><div><strong>Native Arabic prompt rewrite with register/dialect policy</strong><small>current prompt is a literal translation of the English one, down to the banned-phrase list</small></div></li>
         <li class="todo"><span class="box"></span><div><strong>Native-speaker rubric: 50 turns per language, 2 raters</strong></div></li>
         <li class="todo"><span class="box"></span><div><strong>Replace 13 placeholder templates in all languages</strong></div></li>
+        <li class="todo"><span class="box"></span><div><strong>Language picker on first contact</strong><small>backup for when the first message doesn't settle it — Arabic or Devanagari script is already a 99% verdict; a Latin-script or letterless opener ("hi", 👋, a button tap) gets a trilingual one-liner with <code>English · العربية · हिन्दी</code> buttons before the consent welcome. Skipping the buttons and typing a question must still work. Per-brokerage choice of which languages to offer</small></div></li>
         <li class="todo"><span class="box"></span><div><strong>RTL + i18n dashboard</strong><small>logical CSS, <code>dir</code> by locale, bidi isolates, locale formatting, mirrored icons — requires a style-token layer out of <code>dashboard.ts</code></small></div></li>
         <li class="todo"><span class="box"></span><div><strong>Operator live-translation view</strong><small>Arabic thread rendered in English for a non-Arabic supervisor, and back</small></div></li>
         <li class="todo"><span class="box"></span><div><strong>Webhook rate limiting; provider fallback; resumable tool loop</strong></div></li>

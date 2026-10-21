@@ -63,7 +63,7 @@ describe("classifiers — cost accounting (Phase 0)", () => {
     expect(vi.mocked(recordAnthropicCost).mock.calls[0]?.[1]).toEqual({
       brokerageId: "b1",
       conversationId: "c1",
-      model: "claude-haiku-4-5",
+      model: "claude-haiku-5-5",
       inputTokens: 120,
       outputTokens: 9,
       cacheCreationTokens: 0,

@@ -41,7 +41,7 @@ flowchart LR
     end
 
     subgraph AI["AI Providers"]
-        CLAUDE[Anthropic API<br/>Claude Sonnet 4.6<br/>Claude Haiku 4.5]
+        CLAUDE[Anthropic API<br/>Claude Sonnet 4.6<br/>Claude Haiku 5.5]
         WHISP[OpenAI Whisper<br/>voice → text]
     end
 
@@ -193,11 +193,11 @@ The same stack, summarised by layer:
 - **Why Supabase Storage:** Co-located with the DB, public-read URLs out of the box, no extra credentials.
 - **Connected to:** Hono api (uploads via admin dashboard), Twilio (consumer of public URLs).
 
-### 2.11 Anthropic API (Claude Sonnet 4.6 + Haiku 4.5)
+### 2.11 Anthropic API (Claude Sonnet 4.6 + Haiku 5.5)
 - **Role:** The brain (Sonnet) and the cheap classifier/post-check pool (Haiku).
 - **Functionality:**
   - **Sonnet 4.6** — main agent loop, **21 tools** (11 action + 10 picker/interactive), vision (listing photos sent by leads), multi-language replies (en live; ar+hi placeholders awaiting translation).
-  - **Haiku 4.5** — the inbound gate (`agent/gate.ts`: spam, scope, prompt injection and right-to-erasure in one forced-tool call), consent classifier, romanised-language detection (only when the lexicon flags Latin text), lead-summary analyser (`analyse-lead.ts` for the dashboard "Analyse conversation" button).
+  - **Haiku 5.5** (since the 2026-10-21 model experiment; was 4.5) — the inbound gate (`agent/gate.ts`: spam, scope, prompt injection and right-to-erasure in one forced-tool call), consent classifier, romanised-language detection (only when the lexicon flags Latin text), lead-summary analyser (`analyse-lead.ts` for the dashboard "Analyse conversation" button).
 - **Performance wins applied:** `max_tokens` 512, parallel tool dispatch, `cache_control: ephemeral` prompt caching, 4s debounce window.
 - **Cost guardrails:** Every Sonnet call is gated by H1 (daily brokerage cap) and H2 (per-conversation hourly cap), checked via Postgres RPCs *before* the request and recorded in `cost_tracking` *after*.
 - **Connected to:** `inbound_worker` (primary caller), `analyse-lead.ts` (dashboard caller), `ai_health_worker` (recovery prober), Postgres (cost recording), pgvector (embeddings sink).

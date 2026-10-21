@@ -77,7 +77,7 @@ describe("gate — one batched call (Phase 5)", () => {
 
     expect(callAnthropicWithRetry).toHaveBeenCalledTimes(1);
     const params = vi.mocked(callAnthropicWithRetry).mock.calls[0]?.[0];
-    expect(params?.model).toBe("claude-haiku-4-5");
+    expect(params?.model).toBe("claude-haiku-5-5");
     expect(params?.tool_choice).toEqual({ type: "tool", name: GATE_TOOL_NAME });
     expect(params?.tools?.map((t) => t.name)).toEqual([GATE_TOOL_NAME]);
     expect(params?.messages).toEqual([
@@ -103,7 +103,7 @@ describe("gate — one batched call (Phase 5)", () => {
     expect(vi.mocked(recordAnthropicCost).mock.calls[0]?.[1]).toEqual({
       brokerageId: "b1",
       conversationId: "c1",
-      model: "claude-haiku-4-5",
+      model: "claude-haiku-5-5",
       inputTokens: 900,
       outputTokens: 40,
       cacheCreationTokens: 0,

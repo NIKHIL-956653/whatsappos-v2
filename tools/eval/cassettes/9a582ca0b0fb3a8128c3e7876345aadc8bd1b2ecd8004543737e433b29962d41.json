@@ -1,16 +1,16 @@
 {
   "key": "9a582ca0b0fb3a8128c3e7876345aadc8bd1b2ecd8004543737e433b29962d41",
   "model": "claude-sonnet-4-6",
-  "recorded_at": "2026-10-21T13:51:58.427Z",
+  "recorded_at": "2026-10-21T15:57:50.146Z",
   "response": {
     "model": "claude-sonnet-4-6",
-    "id": "msg_011CgFVVurez4TrTHXC7PRBP",
+    "id": "msg_011CgFf6b5KrPrayfYBdqNfn",
     "type": "message",
     "role": "assistant",
     "content": [
       {
         "type": "text",
-        "text": "I'm an AI assistant for Dubai Sky Realty. I help with property searches, viewings, and connecting you with the right agent.\n\nYou're already qualified for a 2-bed in Dubai Marina up to AED 3,000,000. Want me to pull up the matching listings now?"
+        "text": "I'm an AI assistant for Dubai Sky Realty. A real agent is always a tap away if you'd prefer to speak with a person.\n\nBased on your details, I found two 2-bedroom options in Dubai Marina within your budget:\n\n1. *Marina Gate 1* — 2 bed, AED 2,350,000\n\n2. *Marina Gate 2* — 2 bed, sea view, AED 2,700,000\n\nWhich one would you like more details on, or would you like to arrange a viewing?"
       }
     ],
     "container": null,
@@ -25,7 +25,7 @@
         "ephemeral_5m_input_tokens": 13333,
         "ephemeral_1h_input_tokens": 0
       },
-      "output_tokens": 67,
+      "output_tokens": 122,
       "service_tier": "standard",
       "inference_geo": "global",
       "speed": "standard"

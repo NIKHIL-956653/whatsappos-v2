@@ -25,7 +25,7 @@ describe("parseEnv", () => {
     expect(env.DEFAULT_DAILY_ANTHROPIC_SPEND_CAP_USD).toBe(10);
     expect(env.DEFAULT_PER_CONVERSATION_HOURLY_COST_CAP_USD).toBe(1);
     expect(env.ANTHROPIC_MODEL_BRAIN).toBe("claude-sonnet-4-6");
-    expect(env.ANTHROPIC_MODEL_CLASSIFIER).toBe("claude-haiku-4-5");
+    expect(env.ANTHROPIC_MODEL_CLASSIFIER).toBe("claude-haiku-5-5");
     expect(env.OPENAI_EMBEDDING_MODEL).toBe("text-embedding-3-small");
   });
 
