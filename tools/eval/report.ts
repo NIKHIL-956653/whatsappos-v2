@@ -16,6 +16,8 @@ interface RunRow {
   label: string | null;
   git_sha: string | null;
   mode: string;
+  brain_model: string;
+  classifier_model: string;
   started_at: string;
   cases_total: number;
   cases_passed: number;
@@ -81,6 +83,9 @@ function summaryTable(a: RunRow, b: RunRow): string {
     ]),
   ).sort();
   const rows: Array<[string, string, string]> = [
+    ["mode", a.mode, b.mode],
+    ["brain", a.brain_model, b.brain_model],
+    ["gate / classifiers", a.classifier_model, b.classifier_model],
     [
       "cases passed",
       `${a.cases_passed} / ${a.cases_total}`,
