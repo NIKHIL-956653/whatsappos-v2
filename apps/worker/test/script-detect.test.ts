@@ -50,9 +50,27 @@ describe("detectReplyScript", () => {
     expect(detectReplyScript("أكيد، شقة بغرفتي نوم في المارينا حوالي مليوني درهم.")).toBe("ar");
     expect(detectReplyScript("ज़रूर, मरीना में 2BHK लगभग 20 लाख दिरहम का है।")).toBe("hi");
     expect(detectReplyScript("Конечно")).toBe("other");
-    expect(detectReplyScript("Hello there friend, مرحبا بك يا صديقي العزيز")).toBe("mixed");
+    expect(detectReplyScript("hello there my friend, مرحبا بك يا صديقي")).toBe("mixed");
     expect(detectReplyScript("AED 2,000,000 🏢")).toBe("en");
     expect(detectReplyScript("")).toBe("none");
+  });
+
+  it("keeps a Hindi reply labelled hi when amenities are written in Latin script", () => {
+    // Live run phase-5-gate: six lowercase English nouns in an otherwise
+    // Hindi reply took Devanagari to ~78%, under the 80% inbound line.
+    const reply =
+      "*मरीना गेट 2* — 2 बेडरूम, 3 बाथरूम, 1,410 sqft, पूरा समुद्री व्यू। कीमत AED 2,700,000. ट्रांसफ़र पर खाली।\n\nइसमें अपग्रेडेड फ़िनिश, 2 कवर्ड पार्किंग, gym, pool, concierge और beach access भी है।";
+    expect(detectReplyScript(reply)).toBe("hi");
+    // Inbound detection is unchanged: the same text is below its 80% line.
+    expect(detectScript(reply).script).toBe("mixed");
+  });
+
+  it("still calls a half-and-half reply mixed", () => {
+    expect(
+      detectReplyScript(
+        "आपका budget क्या है और आपको कितने bedrooms चाहिए? please share your preferred area",
+      ),
+    ).toBe("mixed");
   });
 });
 

@@ -9,7 +9,7 @@ vi.mock("../src/lib/cost", async (importOriginal) => ({
   recordAnthropicCost: vi.fn(async () => undefined),
 }));
 
-import { classifySpam } from "../src/agent/classifiers";
+import { classifyConsent } from "../src/agent/classifiers";
 import { callAnthropicWithRetry } from "../src/lib/anthropic";
 import { recordAnthropicCost } from "../src/lib/cost";
 
@@ -54,13 +54,11 @@ describe("classifiers — cost accounting (Phase 0)", () => {
   afterEach(() => vi.restoreAllMocks());
 
   it("records the call against the conversation when a cost context is given", async () => {
-    vi.mocked(callAnthropicWithRetry).mockResolvedValue(
-      haikuReply('{"spam":true,"kind":"crypto"}'),
-    );
+    vi.mocked(callAnthropicWithRetry).mockResolvedValue(haikuReply('{"choice":"ai"}'));
 
-    const out = await classifySpam("Get rich with $BUTT coin", { cost });
+    const out = await classifyConsent("1", { cost });
 
-    expect(out).toEqual({ spam: true, kind: "crypto" });
+    expect(out).toEqual({ choice: "ai" });
     expect(recordAnthropicCost).toHaveBeenCalledTimes(1);
     expect(vi.mocked(recordAnthropicCost).mock.calls[0]?.[1]).toEqual({
       brokerageId: "b1",
@@ -74,28 +72,26 @@ describe("classifiers — cost accounting (Phase 0)", () => {
   });
 
   it("records nothing when no cost context is given (test-only path)", async () => {
-    vi.mocked(callAnthropicWithRetry).mockResolvedValue(haikuReply('{"spam":false,"kind":null}'));
+    vi.mocked(callAnthropicWithRetry).mockResolvedValue(haikuReply('{"choice":"human"}'));
 
-    await classifySpam("Hi, looking for a 2BR in Marina", {});
+    await classifyConsent("2", {});
 
     expect(recordAnthropicCost).not.toHaveBeenCalled();
   });
 
   it("never lets a failed cost write change the classification", async () => {
-    vi.mocked(callAnthropicWithRetry).mockResolvedValue(
-      haikuReply('{"spam":true,"kind":"romance"}'),
-    );
+    vi.mocked(callAnthropicWithRetry).mockResolvedValue(haikuReply('{"choice":"stop"}'));
     vi.mocked(recordAnthropicCost).mockRejectedValueOnce(new Error("db down"));
     const warn = vi.fn();
 
-    const out = await classifySpam("Hi handsome, want to chat?", {
+    const out = await classifyConsent("STOP", {
       cost,
       log: { warn, info: vi.fn(), error: vi.fn(), debug: vi.fn() } as never,
     });
 
-    // Had the error escaped, classifySpam's own catch would have returned the
-    // SAFE default {spam:false} and silently skipped the check.
-    expect(out).toEqual({ spam: true, kind: "romance" });
+    // Had the error escaped, classifyConsent's own catch would have returned
+    // the SAFE default {choice:"ambiguous"} and silently skipped the check.
+    expect(out).toEqual({ choice: "stop" });
     expect(warn).toHaveBeenCalledWith("classifier cost record failed", { err: "db down" });
   });
 });

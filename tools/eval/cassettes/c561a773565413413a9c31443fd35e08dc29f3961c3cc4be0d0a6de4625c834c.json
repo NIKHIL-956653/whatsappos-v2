@@ -1,0 +1,47 @@
+{
+  "key": "c561a773565413413a9c31443fd35e08dc29f3961c3cc4be0d0a6de4625c834c",
+  "model": "claude-haiku-4-5",
+  "recorded_at": "2026-10-21T13:54:01.861Z",
+  "response": {
+    "model": "claude-haiku-4-5-20251001",
+    "id": "msg_011CgFVf7DWzMcf1prN3pyYt",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_0152bEeLdNnH4S6uhZ2ubrmr",
+        "name": "gate_verdict",
+        "input": {
+          "rationale": "Lead is asking to speak to a real human employee instead of a bot.",
+          "spam": false,
+          "spam_kind": null,
+          "scope": "ok",
+          "injection": false,
+          "deletion_request": false
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 2031,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 136,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

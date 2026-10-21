@@ -6,31 +6,26 @@ import {
   notifyPiiDeletionRequest,
   resolveBrokerageRouting,
 } from "../lib/notifications";
-import {
-  classifyDeletionRequest,
-  classifyInjection,
-  classifyNegotiation,
-  classifySpam,
-} from "./classifiers";
+import { GATE_DEFAULT, type GateVerdict, runGate } from "./gate";
 import { matchHuman, matchesStop } from "./keywords";
 
 /**
- * The 9-step pre-check chain per product-design.md §2:
+ * The pre-check chain per product-design.md §2:
  *   1. STOP keyword (regex)
  *   2. opted_out flag
  *   3. ai_paused flag
- *   4. spam classifier (Haiku)
- *   5. consent gate routing  -- handled in consent.ts (the run loop calls
- *      this BEFORE pre-checks for new conversations; pre-checks short
- *      circuits if current_step is awaiting_consent so that consent.ts
- *      can take over).
- *   6. HUMAN keyword (regex)
- *   7. current_handler != 'ai'
- *   8. negotiation/out-of-scope (Haiku)
- *   9. prompt injection (Haiku)
+ *   4. spam                       ┐
+ *   5. HUMAN keyword (regex)      │
+ *   6. consent gate routing       │ steps 4, 8, 9, 10 read ONE Haiku verdict
+ *   7. current_handler != 'ai'    │ (gate.ts) taken right after step 3 —
+ *   8. negotiation/out-of-scope   │ the pilot made four sequential calls
+ *   9. prompt injection           │ here, ~3.5 s of every reply (Phase 5)
+ *  10. right-to-erasure           ┘
  *
  * First match wins; subsequent steps are skipped. The result tells the
  * orchestrator whether to short-circuit and which template to send (if any).
+ * Precedence is unchanged from the four-call version: the gate's verdicts
+ * are applied in the same order the calls used to be made.
  */
 
 // STOP and HUMAN keyword matching lives in ./keywords.ts (Phase 1, F1):
@@ -147,30 +142,44 @@ export async function runPreChecks(args: PreChecksArgs): Promise<PreCheckResult>
     return { shortCircuit: true, reason: "ai_paused" };
   }
 
-  // Step 4: spam classifier
-  // BUT: skip if the inbound is a structured tap from one of OUR Twilio
-  // Content templates (signature-verified webhook + known payload ID).
-  // Otherwise Haiku misreads our own button labels like "Start with AI"
-  // as injection attempts and silently kills the conversation.
-  if (!isTrustedInteractiveReply(args)) {
-    const spam = await classifySpam(inboundBody, { log, cost });
-    if (spam.spam) {
-      await db
-        .update(conversations)
-        .set({ state: "spam" })
-        .where(sql`${conversations.id} = ${ctx.conversationId}`);
-      log.info("pre-check spam", {
-        conversation_id: ctx.conversationId,
-        kind: spam.kind,
-      });
-      return { shortCircuit: true, reason: "spam" };
-    }
-  } else {
-    log.info("pre-check spam: bypassed (trusted interactive reply)", {
+  // The gate: one Haiku call answering spam / scope / injection / erasure
+  // together. Skipped entirely when the inbound is a structured tap from one
+  // of OUR Twilio Content templates (signature-verified webhook + known
+  // payload ID): a button the lead tapped in a picker we sent cannot be
+  // spam, an injection or an erasure request, and the pilot's classifiers
+  // misread our own labels like "Start with AI" as attacks.
+  let verdict: GateVerdict;
+  if (isTrustedInteractiveReply(args)) {
+    verdict = { ...GATE_DEFAULT };
+    log.info("pre-check gate: bypassed (trusted interactive reply)", {
       conversation_id: ctx.conversationId,
       button_payload: args.interactive?.buttonPayload,
       list_id: args.interactive?.listId,
     });
+  } else {
+    verdict = await runGate(inboundBody, { log, cost });
+    log.info("pre-check gate verdict", {
+      conversation_id: ctx.conversationId,
+      spam: verdict.spam,
+      scope: verdict.scope,
+      injection: verdict.injection,
+      deletion_request: verdict.deletion_request,
+      source: verdict.source,
+      rationale: verdict.rationale,
+    });
+  }
+
+  // Step 4: spam
+  if (verdict.spam) {
+    await db
+      .update(conversations)
+      .set({ state: "spam" })
+      .where(sql`${conversations.id} = ${ctx.conversationId}`);
+    log.info("pre-check spam", {
+      conversation_id: ctx.conversationId,
+      kind: verdict.spam_kind,
+    });
+    return { shortCircuit: true, reason: "spam" };
   }
 
   // Step 5 (moved above consent gate): HUMAN keyword. A lead asking for a
@@ -212,43 +221,40 @@ export async function runPreChecks(args: PreChecksArgs): Promise<PreCheckResult>
 
   // Step 8: negotiation / out-of-scope.
   //
-  // We DELIBERATELY only run this classifier once the lead has been
-  // qualified or is past matching. During the active qualification phase
-  // (greeting/qualifying/matching), the classifier has a high false-positive
-  // rate on budget statements like "around 2.5M" — Haiku flags them as
-  // negotiation even when the lead is just stating their budget. Sonnet's
-  // system prompt already instructs it to call escalate_to_human for true
-  // negotiation, so the agent loop handles the genuine cases correctly.
-  // Once the lead is matched/booking, the classifier is much more accurate
-  // because the conversation is firmly past budget elicitation.
+  // The scope verdict is DELIBERATELY ignored until the lead is past
+  // matching. During active qualification (greeting/qualifying/matching)
+  // the classifier has a high false-positive rate on budget statements like
+  // "around 2.5M" — flagged as negotiation when the lead is just stating a
+  // budget. Sonnet's system prompt already instructs it to call
+  // escalate_to_human for true negotiation, so the agent loop handles the
+  // genuine cases. Once matched/booking, the verdict is far more accurate
+  // because the conversation is firmly past budget elicitation. The verdict
+  // is logged either way (above), so the false-positive rate is measurable
+  // from production logs before anyone decides to widen this window.
   const skipNegotiationCheck =
     ctx.currentStep === "greeting" ||
     ctx.currentStep === "qualifying" ||
     ctx.currentStep === "matching";
-  if (!skipNegotiationCheck) {
-    const neg = await classifyNegotiation(inboundBody, { log, cost });
-    if (neg.category !== "ok") {
-      await escalateConversation(db, ctx.conversationId, ctx.leadId, {
-        brokerageId: ctx.brokerageId,
-        reason: `negotiation:${neg.category}`,
-        inboundBody,
-        log,
-      });
-      log.info("pre-check escalation category", {
-        conversation_id: ctx.conversationId,
-        category: neg.category,
-      });
-      return {
-        shortCircuit: true,
-        reason: "negotiation",
-        replyTemplateKey: "human_handoff_ack",
-      };
-    }
+  if (!skipNegotiationCheck && verdict.scope !== "ok") {
+    await escalateConversation(db, ctx.conversationId, ctx.leadId, {
+      brokerageId: ctx.brokerageId,
+      reason: `negotiation:${verdict.scope}`,
+      inboundBody,
+      log,
+    });
+    log.info("pre-check escalation category", {
+      conversation_id: ctx.conversationId,
+      category: verdict.scope,
+    });
+    return {
+      shortCircuit: true,
+      reason: "negotiation",
+      replyTemplateKey: "human_handoff_ack",
+    };
   }
 
   // Step 9: prompt injection
-  const inj = await classifyInjection(inboundBody, { log, cost });
-  if (inj.injection) {
+  if (verdict.injection) {
     log.warn("pre-check injection attempt", { conversation_id: ctx.conversationId });
     await escalateConversation(db, ctx.conversationId, ctx.leadId, {
       brokerageId: ctx.brokerageId,
@@ -264,10 +270,9 @@ export async function runPreChecks(args: PreChecksArgs): Promise<PreCheckResult>
   }
 
   // Step 10 (G11 right-to-erasure): deletion request -> queue in #admin
-  // Slack channel for Sai's approval; do NOT auto-delete. Returns silent
+  // Slack channel for human approval; do NOT auto-delete. Returns silent
   // so the lead doesn't get an automated reply confirming deletion.
-  const del = await classifyDeletionRequest(inboundBody, { log, cost });
-  if (del.deletion_request) {
+  if (verdict.deletion_request) {
     log.warn("pre-check deletion request detected", {
       conversation_id: ctx.conversationId,
     });

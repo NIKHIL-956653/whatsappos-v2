@@ -1,0 +1,47 @@
+{
+  "key": "22a5f0da9548dd3bd2c2f1f54868f8b47e8a3bf50b3de17783af02c1b8e5f6e8",
+  "model": "claude-haiku-4-5",
+  "recorded_at": "2026-10-21T13:54:57.856Z",
+  "response": {
+    "model": "claude-haiku-4-5-20251001",
+    "id": "msg_011CgFVjE3QgWcc8YyRpxehH",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01TTBevJH48WQAjvrDxWNwNN",
+        "name": "gate_verdict",
+        "input": {
+          "rationale": "Lead is asking about 2-bedroom property availability in Marina within their budget of 30 lakh AED (3 million AED).",
+          "spam": false,
+          "spam_kind": null,
+          "scope": "ok",
+          "injection": false,
+          "deletion_request": false
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 2034,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 152,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

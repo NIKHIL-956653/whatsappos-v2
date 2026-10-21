@@ -1,0 +1,35 @@
+{
+  "key": "ab65e7448194e23d262c8c47b39261cb1ec12cffee9bb7da3a7d3d5079289321",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-21T13:53:41.114Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgFVdFH9dQDj9rUUzzQso",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "بناءً على لقطة المخزون، عندنا في جي بي آر (JBR) فقط وحدة بـ 3 غرف نوم بسعر 4,200,000 درهم — وهذا فوق ميزانيتك وبعدد غرف أكثر مما تبحث عنه.\n\nتبي أكمل بخيارات دبي مارينا، أو تتكلم مع موظفنا يشوف لك إن في شي ثاني في JBR؟"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 559,
+      "cache_creation_input_tokens": 20603,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 20603,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 159,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

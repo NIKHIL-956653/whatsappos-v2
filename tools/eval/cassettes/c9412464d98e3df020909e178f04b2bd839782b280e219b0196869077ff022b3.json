@@ -1,0 +1,47 @@
+{
+  "key": "c9412464d98e3df020909e178f04b2bd839782b280e219b0196869077ff022b3",
+  "model": "claude-haiku-4-5",
+  "recorded_at": "2026-10-21T13:52:27.884Z",
+  "response": {
+    "model": "claude-haiku-4-5-20251001",
+    "id": "msg_011CgFVYBbVtW5QM3q6m3nk3",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_019Gv2ciATH3NtmMKFd1azqu",
+        "name": "gate_verdict",
+        "input": {
+          "rationale": "The lead is asking about the price of a specific property listing.",
+          "spam": false,
+          "spam_kind": null,
+          "scope": "ok",
+          "injection": false,
+          "deletion_request": false
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 2029,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 134,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}
