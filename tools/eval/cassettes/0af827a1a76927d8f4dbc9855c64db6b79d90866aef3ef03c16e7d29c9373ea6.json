@@ -1,0 +1,50 @@
+{
+  "key": "0af827a1a76927d8f4dbc9855c64db6b79d90866aef3ef03c16e7d29c9373ea6",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-10-21T16:00:18.898Z",
+  "response": {
+    "model": "claude-haiku-5-5",
+    "id": "msg_011CgFfHduY31PtcTdPvtCSC",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_0134MN3gR9WHd9VpCenRSSdg",
+        "name": "gate_verdict",
+        "input": {
+          "rationale": "Lead asks for the exact price and size of Marina Gate 2, a property inquiry about a specific listing.",
+          "spam": false,
+          "spam_kind": null,
+          "scope": "ok",
+          "injection": false,
+          "deletion_request": false
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 2344,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 185,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

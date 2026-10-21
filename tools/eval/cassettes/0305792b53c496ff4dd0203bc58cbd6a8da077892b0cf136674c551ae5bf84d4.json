@@ -1,0 +1,50 @@
+{
+  "key": "0305792b53c496ff4dd0203bc58cbd6a8da077892b0cf136674c551ae5bf84d4",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-10-21T15:58:04.210Z",
+  "response": {
+    "model": "claude-haiku-5-5",
+    "id": "msg_011CgFf7m2PpJx9by94X2XL5",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_016igXGtrGCfqq4WrA35fxYa",
+        "name": "gate_verdict",
+        "input": {
+          "rationale": "Lead is asking for the price and size of a specific listing, Marina Gate 2, which is a question the receptionist can answer.",
+          "spam": false,
+          "spam_kind": null,
+          "scope": "ok",
+          "injection": false,
+          "deletion_request": false
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 2334,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 190,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "description": "'stop by' is not an opt-out. The pilot's bare-word regex opted this lead out.",
+  "description": "'stop by' is not an opt-out. The pilot's bare-word regex opted this lead out. The assertion is lead_opted_out=false and a reply in English; whether the bot answers the office question itself or hands it to an agent is a style choice the models split on (Sonnet 4.6 and Fable answer, Sonnet 5.5 and Opus 5.5 escalate), not a defect.",
   "lead": {
     "phone": "+971500999110",
     "consent": "ai",
@@ -20,7 +20,6 @@
         "outcome": "replied",
         "reply_script": "en",
         "lead_opted_out": false,
-        "escalated": false,
         "max_latency_ms": 25000
       }
     }
