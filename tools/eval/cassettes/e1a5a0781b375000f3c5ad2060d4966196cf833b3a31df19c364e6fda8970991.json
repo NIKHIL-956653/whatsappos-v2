@@ -1,0 +1,44 @@
+{
+  "key": "e1a5a0781b375000f3c5ad2060d4966196cf833b3a31df19c364e6fda8970991",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-21T13:55:14.280Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgFVkMqjadTbCuCn6i7y9",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "ठीक है। तो आप दुबई मरीना में 2 बेडरूम खरीदना चाहते हैं, बजट AED 2,000,000, अगले दो महीने में।\n\nएक आखिरी सवाल — कैश से खरीदेंगे या मॉर्गेज से?"
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_019nDdNwq5Ubp7i3gLKyxFbZ",
+        "name": "ask_financing",
+        "input": {},
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 510,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 23599,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 136,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

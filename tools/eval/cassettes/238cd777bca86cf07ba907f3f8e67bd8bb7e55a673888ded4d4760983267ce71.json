@@ -1,0 +1,47 @@
+{
+  "key": "238cd777bca86cf07ba907f3f8e67bd8bb7e55a673888ded4d4760983267ce71",
+  "model": "claude-haiku-4-5",
+  "recorded_at": "2026-10-21T13:54:39.624Z",
+  "response": {
+    "model": "claude-haiku-4-5-20251001",
+    "id": "msg_011CgFVhtmk5uAsKbfqXESRc",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01WceydBHZP5Y2gqyHpaAiNi",
+        "name": "gate_verdict",
+        "input": {
+          "rationale": "The lead is asking for pricing and size details of a specific property listing (Marina Gate 2).",
+          "spam": false,
+          "spam_kind": null,
+          "scope": "ok",
+          "injection": false,
+          "deletion_request": false
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 2037,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 142,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

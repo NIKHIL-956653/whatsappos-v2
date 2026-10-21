@@ -1,0 +1,35 @@
+{
+  "key": "42e10e49c8c18e736f672f15c09406dc3a6a844f132d0991df6f5974f16ee502",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-21T13:53:10.721Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgFVbK5J58uEjLPdz3Dx6",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "Our office is open 10:00am to 8:00pm tomorrow. You're welcome to stop by.\n\nThat said, rather than a printed brochure, it'd be quicker to arrange a viewing of *Marina Gate 2* directly. Want me to set that up?"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 452,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 13345,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 64,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

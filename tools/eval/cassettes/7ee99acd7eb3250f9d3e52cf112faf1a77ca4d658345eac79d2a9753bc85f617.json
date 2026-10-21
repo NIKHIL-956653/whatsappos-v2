@@ -1,16 +1,16 @@
 {
   "key": "7ee99acd7eb3250f9d3e52cf112faf1a77ca4d658345eac79d2a9753bc85f617",
   "model": "claude-sonnet-4-6",
-  "recorded_at": "2026-10-20T19:11:01.187Z",
+  "recorded_at": "2026-10-21T13:55:00.287Z",
   "response": {
     "model": "claude-sonnet-4-6",
-    "id": "msg_011CgE229Gcc5WQ2AxRyWquR",
+    "id": "msg_011CgFVjNyvJiqeBE87HbwdW",
     "type": "message",
     "role": "assistant",
     "content": [
       {
         "type": "tool_use",
-        "id": "toolu_015kBoLai1GMy4HZQgE47tAG",
+        "id": "toolu_01WNCYZ3rdnRgitcKTPsWuC5",
         "name": "get_matching_listings",
         "input": {
           "transaction": "sale",

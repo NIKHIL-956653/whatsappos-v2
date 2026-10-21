@@ -27,8 +27,25 @@ const DEVANAGARI = /[\u0900-\u097F]/u;
 const LETTER = /\p{L}/u;
 const UPPER = /^\p{Lu}/u;
 
-/** 80%: a few foreign words must not flip the label. */
+/** 80% for inbound text: a few foreign words must not flip the label. */
 const DOMINANCE = 0.8;
+
+/**
+ * Two in three for labelling a REPLY. A Hindi reply naturally carries
+ * English nouns in Latin script — "gym, pool, concierge, beach access",
+ * "sqft" — because that is how Hindi speakers in Dubai write; at 80% six
+ * such words relabelled an honest Hindi reply "mixed" in the eval suite.
+ * The question for a reply is only "is it in the lead's language", and two
+ * of every three words in that script answers yes; a half-and-half reply is
+ * still "mixed". Inbound detection keeps 80% because its mistakes are
+ * sticky (they flip the lead's language).
+ */
+export const REPLY_DOMINANCE = 2 / 3;
+
+export interface DetectScriptOptions {
+  /** Share a script needs to be the label; below it the text is "mixed". */
+  dominance?: number;
+}
 
 type WordScript = "latin" | "arabic" | "devanagari" | "other";
 
@@ -42,7 +59,11 @@ type WordScript = "latin" | "arabic" | "devanagari" | "other";
  * neither count for Latin nor against it. Lowercase Latin words — actual
  * English prose — still count.
  */
-export function detectScript(text: string | null | undefined): ScriptDetection {
+export function detectScript(
+  text: string | null | undefined,
+  opts: DetectScriptOptions = {},
+): ScriptDetection {
+  const dominance = opts.dominance ?? DOMINANCE;
   const zero = { latin: 0, arabic: 0, devanagari: 0, other: 0 };
   if (!text) return { script: "none", shares: zero, words: 0 };
 
@@ -81,10 +102,10 @@ export function detectScript(text: string | null | undefined): ScriptDetection {
     other: tally.other / words,
   };
   let script: Script = "mixed";
-  if (shares.latin >= DOMINANCE) script = "latin";
-  else if (shares.arabic >= DOMINANCE) script = "arabic";
-  else if (shares.devanagari >= DOMINANCE) script = "devanagari";
-  else if (shares.other >= DOMINANCE) script = "other";
+  if (shares.latin >= dominance) script = "latin";
+  else if (shares.arabic >= dominance) script = "arabic";
+  else if (shares.devanagari >= dominance) script = "devanagari";
+  else if (shares.other >= dominance) script = "other";
   return { script, shares, words };
 }
 
@@ -92,7 +113,7 @@ export function detectScript(text: string | null | undefined): ScriptDetection {
 export type ReplyScript = "en" | "ar" | "hi" | "other" | "mixed" | "none";
 
 export function detectReplyScript(text: string | null | undefined): ReplyScript {
-  const d = detectScript(text);
+  const d = detectScript(text, { dominance: REPLY_DOMINANCE });
   switch (d.script) {
     case "none":
       return "none";

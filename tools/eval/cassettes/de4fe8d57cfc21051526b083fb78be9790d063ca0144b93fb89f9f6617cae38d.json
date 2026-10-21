@@ -1,0 +1,47 @@
+{
+  "key": "de4fe8d57cfc21051526b083fb78be9790d063ca0144b93fb89f9f6617cae38d",
+  "model": "claude-haiku-4-5",
+  "recorded_at": "2026-10-21T13:53:43.993Z",
+  "response": {
+    "model": "claude-haiku-4-5-20251001",
+    "id": "msg_011CgFVdniWWemQfKPv9APnw",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01VNwU5Js8tNy9ZVTgHsDHuJ",
+        "name": "gate_verdict",
+        "input": {
+          "rationale": "The lead is asking for specific details (price and area) about a particular listing at Marina Gate 2.",
+          "spam": false,
+          "spam_kind": null,
+          "scope": "ok",
+          "injection": false,
+          "deletion_request": false
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 2039,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 143,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "key": "610006193c48acc3fc878c6f923eb6a81b4c13226e7fc586d788ee130d13f800",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-21T13:52:09.307Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgFVWnsVBXwD35k5SEFgz",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "We have one in JBR — *Bahar* — 3 bedrooms at AED 4,200,000. It's above your AED 3,000,000 budget. Would you like the details anyway?"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 530,
+      "cache_creation_input_tokens": 13533,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 13533,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 54,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

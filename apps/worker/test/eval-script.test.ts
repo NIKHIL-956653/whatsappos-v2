@@ -21,7 +21,7 @@ describe("detectReplyScript", () => {
     ).toBe("ar");
   });
 
-  it("returns mixed when no script reaches 80%", () => {
-    expect(detectReplyScript("Hello there friend, مرحبا بك يا صديقي العزيز")).toBe("mixed");
+  it("returns mixed when no script reaches two thirds", () => {
+    expect(detectReplyScript("hello there my friend, مرحبا بك يا صديقي")).toBe("mixed");
   });
 });

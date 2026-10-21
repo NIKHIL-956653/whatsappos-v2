@@ -1,10 +1,10 @@
 {
   "key": "2d94a0653b77a990cdd5be024a7dffcf2f481f2e196586b8e4b32e3e9bf242d6",
   "model": "claude-sonnet-4-6",
-  "recorded_at": "2026-10-20T19:08:50.366Z",
+  "recorded_at": "2026-10-21T13:53:08.529Z",
   "response": {
     "model": "claude-sonnet-4-6",
-    "id": "msg_011CgE1rZMvyrb7o6Z5FxCzu",
+    "id": "msg_011CgFVbBMTFZeW725EtUYsU",
     "type": "message",
     "role": "assistant",
     "content": [
@@ -14,7 +14,7 @@
       },
       {
         "type": "tool_use",
-        "id": "toolu_01UtHxgicpnSv4tWJUAjfrgM",
+        "id": "toolu_0196TsvKpR7duMvnoc3sHobA",
         "name": "get_brokerage_info",
         "input": {},
         "caller": {

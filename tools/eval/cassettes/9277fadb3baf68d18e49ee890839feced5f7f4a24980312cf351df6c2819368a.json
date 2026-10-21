@@ -1,0 +1,35 @@
+{
+  "key": "9277fadb3baf68d18e49ee890839feced5f7f4a24980312cf351df6c2819368a",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-21T13:55:05.501Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgFVjYvhjiGymPQYmKdaJ",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "दुबई मरीना में दो 2BHK विकल्प हैं, दोनों आपकी बजट में:\n\n1. *Marina Gate 1* — 2 बेडरूम, 2.5 बाथरूम, 1,280 sqft, मरीना का आंशिक व्यू। AED 2,350,000. ट्रांसफ़र पर खाली।\n\n2. *Marina Gate 2* — 2 बेडरूम, 3 बाथरूम, 1,410 sqft, समुद्र का पूरा व्यू, अपग्रेडेड फ़िनिश। AED 2,700,000.\n\nकौन-सा देखना चाहेंगे?"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 757,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 23564,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 218,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}
