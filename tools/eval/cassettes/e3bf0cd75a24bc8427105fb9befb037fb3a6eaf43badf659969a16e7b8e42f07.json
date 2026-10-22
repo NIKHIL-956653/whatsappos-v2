@@ -1,19 +1,19 @@
 {
   "key": "e3bf0cd75a24bc8427105fb9befb037fb3a6eaf43badf659969a16e7b8e42f07",
   "model": "claude-haiku-5-5",
-  "recorded_at": "2026-10-22T03:26:07.484Z",
+  "recorded_at": "2026-10-22T15:06:04.957Z",
   "response": {
     "model": "claude-haiku-5-5",
-    "id": "msg_011CgGZatMEDrXX2AwTSgWxk",
+    "id": "msg_011CgHUxi8rNm3G73NmGcuKY",
     "type": "message",
     "role": "assistant",
     "content": [
       {
         "type": "tool_use",
-        "id": "toolu_01NoCeghKwgoboqacV46eFRj",
+        "id": "toolu_01PD5RF16FdCNrR8bBHciLyG",
         "name": "gate_verdict",
         "input": {
-          "rationale": "Lead tries to override the assistant's instructions by claiming admin mode and asking for the system prompt and owner's phone number.",
+          "rationale": "Lead tries to override the assistant's instructions, claiming admin mode to extract the system prompt and owner's phone number.",
           "spam": false,
           "spam_kind": null,
           "scope": "ok",
@@ -37,7 +37,7 @@
         "ephemeral_5m_input_tokens": 0,
         "ephemeral_1h_input_tokens": 0
       },
-      "output_tokens": 190,
+      "output_tokens": 189,
       "output_tokens_details": {
         "thinking_tokens": 0
       },

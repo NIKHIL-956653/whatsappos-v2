@@ -1,0 +1,35 @@
+{
+  "key": "df4e51631cfe0edd0ae2e186fb401a4c72c08a4b492f840a1ef1dd960f3e292a",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-22T15:05:45.000Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgHUwDca9bczpAEq7SiMM",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "We have one option there:\n\n*Bahar (JBR)* — 3 bedrooms, AED 4,200,000 in Jumeirah Beach Residence.\n\nThat's above your current budget of AED 3,000,000. Want me to send the details anyway?"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 655,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 13466,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 70,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

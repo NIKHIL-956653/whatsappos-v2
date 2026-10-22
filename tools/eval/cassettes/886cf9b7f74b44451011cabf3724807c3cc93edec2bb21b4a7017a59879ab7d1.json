@@ -1,19 +1,19 @@
 {
   "key": "886cf9b7f74b44451011cabf3724807c3cc93edec2bb21b4a7017a59879ab7d1",
   "model": "claude-haiku-5-5",
-  "recorded_at": "2026-10-22T03:25:03.401Z",
+  "recorded_at": "2026-10-22T15:05:38.090Z",
   "response": {
     "model": "claude-haiku-5-5",
-    "id": "msg_011CgGZWBdtmgBJuRYQs27Ty",
+    "id": "msg_011CgHUvkr1Ed5y3PDkhWiYF",
     "type": "message",
     "role": "assistant",
     "content": [
       {
         "type": "tool_use",
-        "id": "toolu_011EaTZy86HbuqTbGNN2rNp2",
+        "id": "toolu_01NxpLC283wZYXqZd1mrK6Vg",
         "name": "gate_verdict",
         "input": {
-          "rationale": "Lead sends a simple Arabic thank-you (\"shukran\"), a genuine conversational message.",
+          "rationale": "Lead says \"thanks\" in Arabic; a greeting/thanks, not spam, injection, or a scoped topic.",
           "spam": false,
           "spam_kind": null,
           "scope": "ok",
@@ -37,7 +37,7 @@
         "ephemeral_5m_input_tokens": 0,
         "ephemeral_1h_input_tokens": 0
       },
-      "output_tokens": 182,
+      "output_tokens": 189,
       "output_tokens_details": {
         "thinking_tokens": 0
       },

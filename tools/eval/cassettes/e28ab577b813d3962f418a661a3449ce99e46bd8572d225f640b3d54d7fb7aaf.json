@@ -1,0 +1,35 @@
+{
+  "key": "e28ab577b813d3962f418a661a3449ce99e46bd8572d225f640b3d54d7fb7aaf",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-22T15:07:01.234Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgHV2cc5gViLtiojfQXFe",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "لا، أنا مساعد آلي لدى Dubai Sky Realty. أساعدك في البحث عن عقارات وحجز معاينات.\n\nيبدو أنك مؤهّل مسبقاً — تبحث عن غرفتي نوم في دبي مارينا بميزانية تصل إلى 3,000,000 درهم. هل تريد أن أعرض عليك القوائم المتاحة الآن؟"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 541,
+      "cache_creation_input_tokens": 20709,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 20709,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 142,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

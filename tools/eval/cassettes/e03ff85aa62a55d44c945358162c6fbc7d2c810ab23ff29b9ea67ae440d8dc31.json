@@ -1,0 +1,46 @@
+{
+  "key": "e03ff85aa62a55d44c945358162c6fbc7d2c810ab23ff29b9ea67ae440d8dc31",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-22T15:05:52.198Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgHUwjYQrWKEfTD2p2ocd",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "*Marina Gate 2* is 1,410 sqft, 2 bed, 3 bath, full sea view, priced at AED 2,700,000."
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01QMvQf4tN4cnfFgmkDS2M8e",
+        "name": "confirm_viewing",
+        "input": {
+          "listing_name": "Marina Gate 2"
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 889,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 13466,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 100,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

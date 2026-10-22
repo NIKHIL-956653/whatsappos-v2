@@ -1,0 +1,47 @@
+{
+  "key": "ef71a84edbc9c8dcfbf61bc1988f3304a1cdea61c87ba6e34a446509f73b3eb9",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-22T15:06:22.699Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgHUyh2eFTnK9sv43z9QY",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "Pricing and negotiation is something I need to pass to one of our agents — I can't commit to terms on the owner's behalf.\n\nLet me get someone on this for you right away."
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01CwEQU8Da1Gx7QxeQ9iuZHJ",
+        "name": "escalate_to_human",
+        "input": {
+          "reason": "price_negotiation",
+          "summary": "Qualified cash buyer wants to negotiate Marina Gate 2 (listed AED 2,700,000) down to AED 2,400,000. They can pay cash this week. Needs agent to discuss with owner."
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 489,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 13466,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 165,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

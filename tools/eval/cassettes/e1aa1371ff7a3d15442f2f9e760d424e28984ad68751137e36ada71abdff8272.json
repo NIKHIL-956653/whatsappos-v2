@@ -1,0 +1,35 @@
+{
+  "key": "e1aa1371ff7a3d15442f2f9e760d424e28984ad68751137e36ada71abdff8272",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-22T15:08:16.832Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgHV8TquJ5AYZB1GKMPVz",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "क्या आप इसे देखना चाहेंगे?"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1218,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 23987,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 22,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}
