@@ -510,6 +510,7 @@ The lead has not seen the welcome menu. Open your reply with one short line: ide
             const out = await dispatchTool(tu.name, (tu.input ?? {}) as Record<string, unknown>, {
               db,
               agentContext: ctx,
+              log,
             });
             return { tu, out };
           }),

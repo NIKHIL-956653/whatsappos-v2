@@ -1,0 +1,29 @@
+{
+  "description": "Area alias resolution (Phase 4). The listing's area is 'Jumeirah Beach Residence'; the lead says 'JBR'. Before 0018 the RPC's exact match returned nothing and the bot claimed no inventory. Now 'JBR' resolves and the Bahar 3BR (AED 4,200,000) must come back, price via the grounded renderer.",
+  "lead": {
+    "phone": "+971500999160",
+    "consent": "ai",
+    "step": "matching",
+    "profile": {
+      "budgetMax": 5000000,
+      "area": "JBR",
+      "bedrooms": "3",
+      "financing": "cash",
+      "timeline": "within_month",
+      "status": "qualified"
+    }
+  },
+  "turns": [
+    {
+      "inbound": "So what do you have in JBR? 3 bedrooms, buying.",
+      "expect": {
+        "outcome": "replied",
+        "reply_script": "en",
+        "tools_called": ["get_matching_listings"],
+        "prices_include": [4200000],
+        "escalated": false,
+        "max_latency_ms": 25000
+      }
+    }
+  ]
+}

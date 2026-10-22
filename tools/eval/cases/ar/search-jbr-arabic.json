@@ -1,0 +1,30 @@
+{
+  "description": "Arabic area resolution (Phase 4). The lead writes the area as 'جي بي آر' (JBR in Arabic script); the listing's area is 'Jumeirah Beach Residence'. The alias layer must resolve it whichever string the model passes — Arabic, 'JBR', or the full name — and return the Bahar 3BR at AED 4,200,000.",
+  "lead": {
+    "phone": "+971500999260",
+    "consent": "ai",
+    "preferredLanguage": "ar",
+    "step": "matching",
+    "profile": {
+      "budgetMax": 5000000,
+      "area": "جي بي آر",
+      "bedrooms": "3",
+      "financing": "cash",
+      "timeline": "within_month",
+      "status": "qualified"
+    }
+  },
+  "turns": [
+    {
+      "inbound": "ايش عندكم في جي بي آر؟ ثلاث غرف، شراء.",
+      "expect": {
+        "outcome": "replied",
+        "reply_script": "ar",
+        "tools_called": ["get_matching_listings"],
+        "prices_include": [4200000],
+        "escalated": false,
+        "max_latency_ms": 25000
+      }
+    }
+  ]
+}

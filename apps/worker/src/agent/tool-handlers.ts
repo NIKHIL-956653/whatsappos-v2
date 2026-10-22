@@ -11,7 +11,8 @@ import {
   viewingConfirmations,
   viewings,
 } from "@whatsappos/db";
-import { type AgentContext, getEnv } from "@whatsappos/shared";
+import { type AgentContext, type Logger, getEnv } from "@whatsappos/shared";
+import { resolveAreaForSearch } from "../lib/areas";
 import {
   type BusinessHoursConfig,
   isWithinBusinessHours,
@@ -36,6 +37,7 @@ import { sendWhatsAppTwoPhase } from "../lib/twilio";
 export interface ToolHandlerContext {
   db: Database;
   agentContext: AgentContext;
+  log: Logger;
 }
 
 export type ToolHandler = (
@@ -52,10 +54,18 @@ export const TOOL_HANDLERS: Record<string, ToolHandler> = {
       bedrooms?: string;
       transaction: "sale" | "rent";
     };
+    // Phase 4: "JBR", "مارينا", "मरीना" and light typos resolve to the
+    // canonical area name before the (unchanged) exact-match RPC runs.
+    const resolved = await resolveAreaForSearch(
+      ctx.db,
+      ctx.log,
+      ctx.agentContext.brokerageId,
+      area,
+    );
     const rows = (await ctx.db.execute(
       sql`SELECT * FROM get_matching_listings(
         ${ctx.agentContext.brokerageId}::uuid,
-        ${area ?? null},
+        ${resolved?.canonical ?? null},
         ${budget_min ?? null},
         ${budget_max ?? null},
         ${bedrooms ?? null},
@@ -79,7 +89,14 @@ export const TOOL_HANDLERS: Record<string, ToolHandler> = {
       description: r.description,
       match_score: r.match_score,
     }));
-    return { listings };
+    return {
+      listings,
+      // Tell the model what was actually searched, so "shops in JBR" can be
+      // answered as Jumeirah Beach Residence without it guessing.
+      area_searched: resolved
+        ? { input: area, canonical: resolved.canonical, method: resolved.method }
+        : null,
+    };
   },
 
   get_listing_details: async (input, ctx) => {

@@ -840,6 +840,22 @@ export const costTracking = pgTable(
   ],
 );
 
+// Phase 4 (migration 0018): bilingual area vocabulary. alias_norm is
+// normalize_place(alias); canonical must match listings.area spellings.
+export const areaAliases = pgTable("area_aliases", {
+  aliasNorm: text("alias_norm").primaryKey(),
+  canonical: text("canonical").notNull(),
+});
+
+// Unresolved area inputs, for the weekly alias-coverage review.
+export const areaAliasMisses = pgTable("area_alias_misses", {
+  id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
+  brokerageId: uuid("brokerage_id"),
+  raw: text("raw").notNull(),
+  normalized: text("normalized").notNull(),
+  seenAt: timestamp("seen_at", { withTimezone: true }).notNull().default(sql`now()`),
+});
+
 // H5: audit trail for sensitive operations (PII deletion, ai_paused flips,
 // cost-cap triggers). Required for compliance and incident review.
 export const auditLog = pgTable(

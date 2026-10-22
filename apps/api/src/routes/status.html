@@ -521,6 +521,7 @@
       <div class="subgroup">
         <h3>Phase 4 — Retrieval</h3>
         <ul class="checks">
+        <li class="done"><span class="box"></span><div><strong>Bilingual area aliases (F4)</strong><small>migration 0018 — <code>normalize_place</code> (Arabic diacritics/alef variants, Devanagari, punctuation) + <code>area_aliases</code> seed in EN/AR/HI + trigram fuzzy fallback. "JBR", "جي بي آر", "मरीना" and "jumeira beach" all resolve to the canonical listing area before the exact-match RPC runs; unresolved inputs land in <code>area_alias_misses</code> for the weekly coverage review, and the tool result reports <code>area_searched</code>. Before this, "JBR" returned no inventory. Eval: <code>en/search-jbr-alias</code>, <code>ar/search-jbr-arabic</code></small></div></li>
           <li class="todo"><span class="box"></span><div><strong>Canonical area vocabulary with bilingual aliases</strong><small>"Marina" ≠ "Dubai Marina" today; no Arabic place name matches anything</small></div></li>
           <li class="todo"><span class="box"></span><div><strong>Real hybrid search</strong><small>pgvector cosine + pg_trgm, RRF-fused, reranked. The pilot's "semantic search" is an ILIKE; the vector column is never queried.</small></div></li>
           <li class="todo"><span class="box"></span><div><strong>Embedding refresh on listing update</strong></div></li>

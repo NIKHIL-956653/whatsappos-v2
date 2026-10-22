@@ -1,0 +1,35 @@
+{
+  "key": "b4cc3e4c0c6bb92950d5a386edfef59886d61c5d29c2024c785b1bafd0be97db",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-22T17:15:15.970Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgHeoyMoJc4k4KxXuCevJ",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "We don't have any listings in Palm Jumeirah, and we don't carry a 3-bedroom penthouse there.\n\nIn Dubai Marina, we do have two 2-bedroom options that might interest you — would you like to see those instead, or are you open to other areas?"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 486,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 13685,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 65,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "key": "c25f24424fbeef60b74fcc12e27c1504eeb6c215aff8938b3aba6f3ddb98e655",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-22T17:15:56.768Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgHes3Aq76HRixj2gB2wH",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01UP3JXZrDXrkv9wNWw2oBRT",
+        "name": "get_matching_listings",
+        "input": {
+          "area": "JBR",
+          "bedrooms": "3",
+          "budget_max": 5000000,
+          "transaction": "sale"
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 485,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 13685,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 114,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}
