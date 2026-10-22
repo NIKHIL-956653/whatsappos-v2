@@ -1,5 +1,5 @@
 import type Anthropic from "@anthropic-ai/sdk";
-import { SYSTEM_PROMPTS } from "@whatsappos/prompts";
+import { NUMBERS_POLICY, SYSTEM_PROMPTS } from "@whatsappos/prompts";
 import type { AgentContext } from "@whatsappos/shared";
 
 export interface BuildSystemPromptArgs {
@@ -55,6 +55,9 @@ export function buildSystemPrompt(args: BuildSystemPromptArgs): SystemPromptPart
     business_hours: `${ctx.brokerageInfo.businessHoursStart}–${ctx.brokerageInfo.businessHoursEnd}`,
     timezone: ctx.brokerageInfo.timezone,
     listings_snapshot: formatListingsSnapshot(ctx),
+    numbers_policy: (NUMBERS_POLICY[ctx.brokerageInfo.groundingMode] ?? NUMBERS_POLICY.guard)[
+      ctx.language
+    ],
     current_step: ctx.currentStep,
     lead_summary: formatLeadSummary(ctx),
     conversation_summary: ctx.conversationSummary

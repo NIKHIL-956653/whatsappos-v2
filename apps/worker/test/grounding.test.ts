@@ -190,6 +190,7 @@ describe("groundingRecordsFromToolOutput", () => {
         id: "a",
         refNo: "R-1",
         name: "T1",
+        building: null,
         priceAed: 100,
         sqft: 10,
         bedrooms: "2",

@@ -22,6 +22,7 @@ export async function loadAgentContext(
     // RPC's jsonb contract stays as the pilot shipped it.
     db.execute(
       sql`SELECT c.context_summary AS summary,
+                 (SELECT b.grounding_mode FROM brokerages b WHERE b.id = c.brokerage_id) AS grounding_mode,
                  c.context_summary_through AS through,
                  (SELECT COUNT(*)::int FROM messages m WHERE m.conversation_id = c.id) AS message_count,
                  (SELECT COUNT(*)::int FROM messages m
@@ -32,6 +33,7 @@ export async function loadAgentContext(
     ) as unknown as Promise<
       Array<{
         summary: string | null;
+        grounding_mode: string | null;
         through: string | Date | null;
         message_count: number;
         unsummarised: number;
@@ -110,6 +112,8 @@ export async function loadAgentContext(
       timezone: String(brokerage.timezone ?? "Asia/Dubai"),
       defaultLanguage: pickLanguage(brokerage.default_language, "en"),
       consentMode: (brokerage.consent_mode ?? "always") as never,
+      // Fail-safe: anything unexpected reads as the pilot behaviour.
+      groundingMode: memory?.grounding_mode === "placeholders" ? "placeholders" : "guard",
     },
   };
 }

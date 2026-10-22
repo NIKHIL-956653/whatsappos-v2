@@ -1,0 +1,35 @@
+{
+  "key": "ace44908a4d8702f1ef07ae3ab23afdbbb378312d25b48bd1fe1b92371019bf0",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-22T16:11:55.502Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgHZynep7pwiTrVMJ7u3n",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "You mentioned 2 parking spaces and a building that allows cats.\n\nWorth knowing before Sunday: Marina Gate 1 has 1 covered parking spot, not 2. And the cat policy hasn't been confirmed yet. I'd suggest checking both with the agent when they confirm the viewing."
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1044,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 13647,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 64,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}
