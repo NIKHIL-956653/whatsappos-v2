@@ -22,7 +22,7 @@ export const TOOLS: Anthropic.Messages.Tool[] = [
         area: {
           type: "string",
           description:
-            "The Dubai area or community the lead is interested in (e.g., 'Dubai Marina', 'Downtown Dubai', 'Jumeirah Beach Residence'). Match the spelling the lead used.",
+            "The area or community exactly as the lead said it, in their language — 'JBR', 'مارينا', 'मरीना', 'Downtown' are all fine. The system resolves aliases, Arabic/Hindi names and light typos to the canonical area; the result includes area_searched showing what was resolved. Do not translate or expand it yourself.",
         },
         budget_min: {
           type: "number",

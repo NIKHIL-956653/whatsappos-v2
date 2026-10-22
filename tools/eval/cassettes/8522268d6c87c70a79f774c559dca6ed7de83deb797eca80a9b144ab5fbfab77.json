@@ -1,0 +1,35 @@
+{
+  "key": "8522268d6c87c70a79f774c559dca6ed7de83deb797eca80a9b144ab5fbfab77",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-22T17:18:51.289Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgHf5wtCS4Fp4Ys5QoZZZ",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "कैश से लेंगे या मॉर्गेज से?"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 871,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 24203,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 23,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

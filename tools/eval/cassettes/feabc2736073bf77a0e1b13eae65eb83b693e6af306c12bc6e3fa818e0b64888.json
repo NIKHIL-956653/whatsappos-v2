@@ -1,0 +1,35 @@
+{
+  "key": "feabc2736073bf77a0e1b13eae65eb83b693e6af306c12bc6e3fa818e0b64888",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-22T17:16:03.105Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgHesZDqjTSjJ3axz55pv",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "Want to set up a viewing, see other options, or talk to an agent?"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1009,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 13685,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 20,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

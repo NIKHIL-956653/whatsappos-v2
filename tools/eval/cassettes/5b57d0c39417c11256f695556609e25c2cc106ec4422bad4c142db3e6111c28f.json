@@ -1,0 +1,35 @@
+{
+  "key": "5b57d0c39417c11256f695556609e25c2cc106ec4422bad4c142db3e6111c28f",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-22T17:14:49.920Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgHen9VhNJJXr1v6yBPmd",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "على الرحب. أي من الشقتين يناسبك أكثر، *Marina Gate 1* أو *Marina Gate 2*؟"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 608,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 13685,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 43,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}
