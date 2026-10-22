@@ -1,38 +1,75 @@
 import { type Logger, getEnv } from "@whatsappos/shared";
-import OpenAI from "openai";
 import { recordToCassette, replayFromCassette } from "./cassette";
 
 /**
- * Query embeddings for hybrid retrieval (Phase 4B).
+ * Query embeddings for hybrid retrieval (Phase 4B), via Gemini.
  *
  * Listings are embedded offline by tools/compute-embeddings.ts
- * (text-embedding-3-small, 1536 dims — matches the schema's vector column).
- * This module embeds the *lead's query* at request time so the vector leg of
- * search_listings_semantic can run. text-embedding-3 is multilingual, which
- * is the whole point: an Arabic query lands near English listing text, where
- * trigram matching scores ~0.
+ * (gemini-embedding-001, truncated to 1536 dims — matches the schema's
+ * vector column). This module embeds the *lead's query* at request time so
+ * the vector leg of search_listings_semantic can run. The model is
+ * multilingual, which is the whole point: an Arabic query lands near English
+ * listing text, where trigram matching scores ~0.
  *
- * Fail-open: no OPENAI_API_KEY, or a failed call, returns null and the
+ * Gemini specifics: queries use taskType RETRIEVAL_QUERY and documents
+ * RETRIEVAL_DOCUMENT (asymmetric embedding, tuned for exactly this shape of
+ * search), and vectors truncated below 3072 dims are not pre-normalized, so
+ * both sides L2-normalize here before use. Cosine distance is scale-
+ * invariant either way; normalizing keeps stored vectors comparable if a
+ * different distance is ever used.
+ *
+ * Fail-open: no GEMINI_API_KEY, or a failed call, returns null and the
  * caller searches on the trigram leg alone — a worse answer, never a failed
  * turn. The one loud path is a cassette miss in replay mode, same contract
  * as the Anthropic cassette: a "deterministic" eval run must never silently
  * produce different retrieval than the recording did.
  *
- * Cost: ~$0.00000002 per query (negligible; logged, not cost-tracked).
+ * Cost: free tier covers pilot volume; logged, not cost-tracked.
  */
 
-let cachedClient: OpenAI | undefined;
+/** Matches the schema's vector(1536) column. */
+export const EMBEDDING_DIMS = 1536;
 
-function getClient(): OpenAI | null {
-  const env = getEnv();
-  if (!env.OPENAI_API_KEY) return null;
-  if (!cachedClient) cachedClient = new OpenAI({ apiKey: env.OPENAI_API_KEY });
-  return cachedClient;
+const GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta/models";
+
+/** L2-normalize; returns the vector unchanged when its norm is 0. */
+export function l2Normalize(vec: number[]): number[] {
+  const norm = Math.sqrt(vec.reduce((s, v) => s + v * v, 0));
+  return norm === 0 ? vec : vec.map((v) => v / norm);
 }
 
-/** Test hook, mirroring resetWhisperClient. */
-export function resetEmbeddingsClient(): void {
-  cachedClient = undefined;
+export type EmbeddingTaskType = "RETRIEVAL_QUERY" | "RETRIEVAL_DOCUMENT";
+
+/**
+ * One Gemini embedContent call, normalized. Throws on HTTP/shape errors —
+ * callers decide whether that is fatal (backfill) or degradable (queries).
+ */
+export async function embedWithGemini(
+  text: string,
+  taskType: EmbeddingTaskType,
+  apiKey: string,
+  model: string,
+): Promise<number[]> {
+  const res = await fetch(`${GEMINI_BASE}/${model}:embedContent`, {
+    method: "POST",
+    headers: { "content-type": "application/json", "x-goog-api-key": apiKey },
+    body: JSON.stringify({
+      content: { parts: [{ text }] },
+      taskType,
+      outputDimensionality: EMBEDDING_DIMS,
+    }),
+  });
+  if (!res.ok) {
+    throw new Error(`gemini embedContent ${res.status}: ${(await res.text()).slice(0, 200)}`);
+  }
+  const body = (await res.json()) as { embedding?: { values?: number[] } };
+  const values = body.embedding?.values;
+  if (!Array.isArray(values) || values.length !== EMBEDDING_DIMS) {
+    throw new Error(
+      `gemini embedContent returned ${values?.length ?? 0} dims, wanted ${EMBEDDING_DIMS}`,
+    );
+  }
+  return l2Normalize(values);
 }
 
 /**
@@ -43,27 +80,27 @@ export function resetEmbeddingsClient(): void {
 export async function embedQuery(text: string, log: Logger): Promise<number[] | null> {
   const env = getEnv();
   const params = {
-    provider: "openai-embeddings",
-    model: env.OPENAI_EMBEDDING_MODEL,
+    provider: "gemini-embeddings",
+    model: env.GEMINI_EMBEDDING_MODEL,
+    task_type: "RETRIEVAL_QUERY",
     input: text,
   };
 
   const replayed = replayFromCassette<number[]>(params);
   if (replayed) return replayed;
 
-  const client = getClient();
-  if (!client) {
-    log.warn("OPENAI_API_KEY not set; semantic search runs trigram-only");
+  if (!env.GEMINI_API_KEY) {
+    log.warn("GEMINI_API_KEY not set; semantic search runs trigram-only");
     return null;
   }
   try {
-    const res = await client.embeddings.create({
-      model: env.OPENAI_EMBEDDING_MODEL,
-      input: text,
-    });
-    const vec = res.data[0]?.embedding ?? null;
-    if (vec) recordToCassette(params, vec);
-    else log.warn("embedding response had no vector; semantic search runs trigram-only");
+    const vec = await embedWithGemini(
+      text,
+      "RETRIEVAL_QUERY",
+      env.GEMINI_API_KEY,
+      env.GEMINI_EMBEDDING_MODEL,
+    );
+    recordToCassette(params, vec);
     return vec;
   } catch (err) {
     log.warn("embedding call failed; semantic search runs trigram-only", {

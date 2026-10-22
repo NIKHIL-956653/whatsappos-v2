@@ -21,8 +21,11 @@ const EnvSchema = z.object({
   // Anthropic
   ANTHROPIC_API_KEY: z.string().startsWith("sk-ant-"),
 
-  // OpenAI (Whisper + embeddings)
+  // OpenAI (Whisper)
   OPENAI_API_KEY: z.string().startsWith("sk-").optional(),
+
+  // Gemini (embeddings — Phase 4B hybrid retrieval)
+  GEMINI_API_KEY: z.string().optional(),
 
   // Twilio
   TWILIO_ACCOUNT_SID: z.string().startsWith("AC"),
@@ -128,7 +131,10 @@ const EnvSchema = z.object({
   // Haiku 5.5 since the 2026-10-21 model experiment: same 29/29, gate stage
   // 1.98 s → 1.69 s, ~10× cheaper per call than Haiku 4.5.
   ANTHROPIC_MODEL_CLASSIFIER: z.string().default("claude-haiku-5-5"),
-  OPENAI_EMBEDDING_MODEL: z.string().default("text-embedding-3-small"),
+  // gemini-embedding-001 truncated to 1536 dims (matches the schema's
+  // vector(1536)); truncated MRL vectors are not pre-normalized, so the
+  // embeddings module L2-normalizes before storing/querying.
+  GEMINI_EMBEDDING_MODEL: z.string().default("gemini-embedding-001"),
   OPENAI_WHISPER_MODEL: z.string().default("whisper-1"),
 
   // Portal email-bridge (Postmark Inbound) — Phase 1 of broker-fit portal
