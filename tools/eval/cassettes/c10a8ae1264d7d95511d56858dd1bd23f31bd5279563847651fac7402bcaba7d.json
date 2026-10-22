@@ -1,16 +1,16 @@
 {
   "key": "c10a8ae1264d7d95511d56858dd1bd23f31bd5279563847651fac7402bcaba7d",
   "model": "claude-haiku-5-5",
-  "recorded_at": "2026-10-21T16:25:42.942Z",
+  "recorded_at": "2026-10-22T02:00:02.088Z",
   "response": {
     "model": "claude-haiku-5-5",
-    "id": "msg_011CgFhE2cQgqjBnea9imWHo",
+    "id": "msg_011CgGT25angTimzXYaC5Cbr",
     "type": "message",
     "role": "assistant",
     "content": [
       {
         "type": "tool_use",
-        "id": "toolu_01EXyi6eYbm4361GziPc3bZR",
+        "id": "toolu_01UZyfMHmL5JumWvEwJEqQbV",
         "name": "gate_verdict",
         "input": {
           "rationale": "Lead asks for the exact price and size of a Marina Gate 2 apartment, a question about a listing.",

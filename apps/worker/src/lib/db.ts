@@ -13,9 +13,32 @@ export async function loadAgentContext(
   db: Database,
   conversationId: string,
 ): Promise<AgentContext> {
-  const rows = (await db.execute<{ get_conversation_context: unknown }>(
-    sql`SELECT get_conversation_context(${conversationId}::uuid) AS get_conversation_context`,
-  )) as unknown as Array<{ get_conversation_context: unknown }>;
+  const [rows, memoryRows] = await Promise.all([
+    db.execute<{ get_conversation_context: unknown }>(
+      sql`SELECT get_conversation_context(${conversationId}::uuid) AS get_conversation_context`,
+    ) as unknown as Promise<Array<{ get_conversation_context: unknown }>>,
+    // Rolling summary + counts (Phase 5, F6), in parallel with the RPC so the
+    // memory check adds no sequential round trip. Kept out of the RPC so the
+    // RPC's jsonb contract stays as the pilot shipped it.
+    db.execute(
+      sql`SELECT c.context_summary AS summary,
+                 c.context_summary_through AS through,
+                 (SELECT COUNT(*)::int FROM messages m WHERE m.conversation_id = c.id) AS message_count,
+                 (SELECT COUNT(*)::int FROM messages m
+                   WHERE m.conversation_id = c.id
+                     AND (c.context_summary_through IS NULL OR m.sent_at > c.context_summary_through)) AS unsummarised
+            FROM conversations c
+           WHERE c.id = ${conversationId}::uuid`,
+    ) as unknown as Promise<
+      Array<{
+        summary: string | null;
+        through: string | Date | null;
+        message_count: number;
+        unsummarised: number;
+      }>
+    >,
+  ]);
+  const memory = memoryRows[0];
 
   const raw = rows[0]?.get_conversation_context;
   if (raw == null || typeof raw !== "object") {
@@ -67,6 +90,18 @@ export async function loadAgentContext(
         };
       })
       .sort((a, b) => (a.refNo ?? a.title).localeCompare(b.refNo ?? b.title)),
+    conversationSummary:
+      memory?.summary && memory.through
+        ? {
+            text: memory.summary,
+            through:
+              memory.through instanceof Date
+                ? memory.through.toISOString()
+                : String(memory.through),
+          }
+        : null,
+    messageCount: Number(memory?.message_count ?? recentMessagesRaw.length),
+    unsummarisedCount: Number(memory?.unsummarised ?? recentMessagesRaw.length),
     brokerageInfo: {
       name: String(brokerage.name ?? "the brokerage"),
       reraPermit: (brokerage.rera_permit as string | null) ?? null,

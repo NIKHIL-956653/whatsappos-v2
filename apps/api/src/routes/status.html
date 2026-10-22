@@ -528,10 +528,10 @@
         <h3>Phase 5 — Context, caching, cost</h3>
         <ul class="checks">
           <li class="done"><span class="box"></span><div><strong>Cacheable prompt prefix, per-turn suffix</strong><small>templates split at a <code>turn-context</code> marker: instructions + tools + brokerage + inventory are one cached block, identical across every turn and conversation of a brokerage-language; state, lead summary and a minute-granular clock follow uncached. The duplicated last-10-messages block is gone (the messages array carries history). The suite reports <code>prompt cache: N% read</code> and <code>--min-cache-read-pct</code> fails CI if a boundary regression quietly reverts to full price</small></div></li>
-          <li class="todo"><span class="box"></span><div><strong>Conversation summarisation into <code>context_summary</code></strong><small>field exists, never written; memory ends at 20 messages</small></div></li>
+          <li class="done"><span class="box"></span><div><strong>Rolling memory in <code>context_summary</code></strong><small><code>agent/summary.ts</code> — once the unsummarised tail reaches the 20-message window, everything but the last 10 is folded into a ≤150-word memory (previous memory + new messages, one Haiku call, after the reply is sent so it costs no latency) and injected into the per-turn prompt block. Eval case <code>en/memory-past-20-turns</code>: must-haves stated in message 1 of 26, recalled at message 27</small></div></li>
           <li class="done"><span class="box"></span><div><strong>One batched inbound gate</strong><small><code>agent/gate.ts</code> — spam, scope, injection and erasure in a single forced-tool Haiku call with a think-first rationale; was four sequential calls, ~3.5 s of every reply. Every verdict is logged even when an earlier step short-circuits, so classifier false-positive rates are measurable from production logs</small></div></li>
           <li class="done"><span class="box"></span><div><strong>Model experiment, measured</strong><small>five live suite runs on one commit: gate Haiku 4.5 → 5.5 (same 29/29, gate stage 1.98 s → 1.69 s, ~10× cheaper per call — adopted as the default); brain Sonnet 4.6 vs Sonnet 5.5 / Opus 5.5 / Fable 5.1 — all grounded, Arabic near-identical; Sonnet 5.5 is 16% cheaper per run but 2.3 s slower at p50 (more tool calls per turn), Fable the only 29/29 at 3.8× the cost. Brain stays on Sonnet 4.6 until the caching PR changes the economics; re-run then</small></div></li>
-          <li class="todo"><span class="box"></span><div><strong>Per-call cost caps</strong><small>H1/H2 checked on every loop iteration, not once per turn</small></div></li>
+          <li class="done"><span class="box"></span><div><strong>Honest cost caps</strong><small>H1/H2 checked before every brain call, not once per turn (F8); <code>cost_tracking.date</code> is the brokerage's local day via trigger and the H1 cap reads the same day — it used to reset at 04:00 Dubai (F13); prompts no longer tell leads the agent confirms "in Slack" or render an empty agent name (F14, F15)</small></div></li>
         </ul>
       </div>
     </div>
@@ -580,7 +580,7 @@
         <li class="done"><span class="box"></span><div><strong>Off-plan flow + EOI capture with RERA code attribution</strong></div></li>
         <li class="done"><span class="box"></span><div><strong>Operator dashboard, auth, tenancy guard, PWA</strong></div></li>
         <li class="done"><span class="box"></span><div><strong>Notification routing abstraction (WhatsApp / Slack)</strong></div></li>
-        <li class="done"><span class="box"></span><div><strong>Daily + per-conversation spend caps (H1/H2)</strong><small>to be made per-call and cache-aware in Phase 5</small></div></li>
+        <li class="done"><span class="box"></span><div><strong>Daily + per-conversation spend caps (H1/H2)</strong><small>per-call, cache-aware and on the brokerage's local day since Phase 5</small></div></li>
         <li class="done"><span class="box"></span><div><strong>PII erasure with human approval; audit log</strong></div></li>
         <li class="done"><span class="box"></span><div><strong>117 unit tests, 20 acceptance tests, CI with pinned actions</strong></div></li>
       </ul>

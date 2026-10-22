@@ -1,0 +1,35 @@
+{
+  "key": "e927207f9122faf52b412a7f3ebea5aba42dda961ec8bedcc87aec93098f219f",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-22T02:02:53.878Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgGTEfGAuBmx6DUi8Qhfo",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "ठीक है, तो आप *खरीदना* चाहते हैं — क्या यह अपने रहने के लिए है, या निवेश के लिए?"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 695,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 23470,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 55,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

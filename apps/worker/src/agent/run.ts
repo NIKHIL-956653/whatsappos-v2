@@ -21,6 +21,7 @@ import { MAX_TRUNCATION_RETRIES, decideLanguageSwitch, maxTokensFor } from "./la
 import { runPostChecks } from "./post-checks";
 import { runPreChecks } from "./pre-checks";
 import { buildMessages, buildSystemPrompt } from "./prompts";
+import { maybeRefreshConversationSummary, needsSummaryRefresh } from "./summary";
 import { dispatchTool } from "./tool-handlers";
 import { TOOLS } from "./tools";
 
@@ -93,6 +94,18 @@ async function runAgentInner(args: RunAgentArgs, timer: TurnTimer): Promise<Agen
 
   // 1. Load context
   const ctx = await loadAgentContext(db, conversationId);
+  // Memory catch-up (Phase 5, F6): only when the thread overflows the window
+  // and the post-reply refresh has not covered it yet. Decided from counts
+  // loadAgentContext already fetched, so the common case costs nothing.
+  if (needsSummaryRefresh(ctx.messageCount, ctx.unsummarisedCount)) {
+    const memory = await maybeRefreshConversationSummary(db, log, {
+      conversationId,
+      brokerageId: ctx.brokerageId,
+    });
+    if (memory.refreshed && memory.summary && memory.through) {
+      ctx.conversationSummary = { text: memory.summary, through: memory.through };
+    }
+  }
 
   // 2. Pull the inbound row's body + media
   const inboundRows = await db
@@ -251,65 +264,10 @@ async function runAgentInner(args: RunAgentArgs, timer: TurnTimer): Promise<Agen
   }
   timer.mark("prechecks");
 
-  // 5. H1 + H2 cost caps BEFORE invoking Sonnet
-  const daily = await checkDailyAnthropicSpendCap(db, ctx.brokerageId);
-  if (daily.exceeded) {
-    log.warn("H1 daily cap exceeded", {
-      brokerage_id: ctx.brokerageId,
-      today_usd: daily.today_usd,
-      cap_usd: daily.cap_usd,
-    });
-    await markAiPaused(db, ctx.brokerageId, "daily_spend_cap_hit");
-    await writeAudit(db, {
-      brokerageId: ctx.brokerageId,
-      eventType: "daily_spend_cap_hit",
-      actor: "system",
-      targetConversationId: ctx.conversationId,
-      metadata: { today_usd: daily.today_usd, cap_usd: daily.cap_usd },
-    });
-    captureEvent({
-      brokerageId: ctx.brokerageId,
-      event: "cap_hit",
-      properties: {
-        kind: "daily_spend",
-        today_usd: daily.today_usd,
-        cap_usd: daily.cap_usd,
-      },
-      log,
-    });
-    return await sendTemplate(db, log, ctx, "ai_outage_fallback", {
-      kind: "fallback",
-      reason: "cap_hit",
-    });
-  }
-  const hourly = await checkPerConversationHourlyCost(db, ctx.conversationId);
-  if (hourly.exceeded) {
-    log.warn("H2 per-conv hourly cap exceeded", {
-      conversation_id: ctx.conversationId,
-      last_hour_usd: hourly.last_hour_usd,
-      cap_usd: hourly.cap_usd,
-    });
-    await escalateConversation(db, ctx.conversationId, ctx.leadId);
-    await writeAudit(db, {
-      brokerageId: ctx.brokerageId,
-      eventType: "per_conversation_cap_hit",
-      actor: "system",
-      targetConversationId: ctx.conversationId,
-      targetLeadId: ctx.leadId,
-      metadata: { last_hour_usd: hourly.last_hour_usd, cap_usd: hourly.cap_usd },
-    });
-    captureEvent({
-      brokerageId: ctx.brokerageId,
-      event: "cap_hit",
-      properties: {
-        kind: "per_conversation",
-        last_hour_usd: hourly.last_hour_usd,
-        cap_usd: hourly.cap_usd,
-      },
-      log,
-    });
-    return await sendTemplate(db, log, ctx, "human_handoff_ack");
-  }
+  // 5. H1 + H2 cost caps BEFORE invoking Sonnet — and again before every
+  //    further iteration of the tool loop (enforceSpendCaps).
+  const capped = await enforceSpendCaps(db, log, ctx, 0);
+  if (capped) return capped;
   timer.mark("caps");
 
   // 6. Build prompt + messages. One clock reading per turn (pinned by
@@ -362,6 +320,12 @@ The lead has not seen the welcome menu. Open your reply with one short line: ide
   // then escalated — never sent to the lead as if it were complete.
   let truncationRetries = 0;
   for (let iter = 0; iter < MAX_TOOL_ITERATIONS; iter++) {
+    if (iter > 0) {
+      // Every brain call is preceded by the caps, not just the first (F8).
+      // The cost of the previous iteration is already in cost_tracking.
+      const cappedMidLoop = await enforceSpendCaps(db, log, ctx, iter);
+      if (cappedMidLoop) return cappedMidLoop;
+    }
     let response: Awaited<ReturnType<typeof callAnthropicWithRetry>>;
     try {
       response = await timer.model(() =>
@@ -727,6 +691,82 @@ async function getLeadPhone(db: Database, leadId: string): Promise<string> {
   const phone = rows[0]?.phone;
   if (!phone) throw new Error(`lead ${leadId} has no phone`);
   return phone;
+}
+
+/**
+ * H1 (brokerage daily) and H2 (per-conversation hourly) spend caps. Returns
+ * the result to send when a cap is hit, null when the call may proceed.
+ * Called before the first brain call AND before every further loop
+ * iteration (Phase 5, F8): the pilot checked once per turn and then made up
+ * to six Sonnet calls past a cap that was already at $0.99 of $1.00.
+ */
+async function enforceSpendCaps(
+  db: Database,
+  log: Logger,
+  ctx: AgentContext,
+  iteration: number,
+): Promise<AgentResult | null> {
+  const daily = await checkDailyAnthropicSpendCap(db, ctx.brokerageId);
+  if (daily.exceeded) {
+    log.warn("H1 daily cap exceeded", {
+      brokerage_id: ctx.brokerageId,
+      iteration,
+      today_usd: daily.today_usd,
+      cap_usd: daily.cap_usd,
+    });
+    await markAiPaused(db, ctx.brokerageId, "daily_spend_cap_hit");
+    await writeAudit(db, {
+      brokerageId: ctx.brokerageId,
+      eventType: "daily_spend_cap_hit",
+      actor: "system",
+      targetConversationId: ctx.conversationId,
+      metadata: { today_usd: daily.today_usd, cap_usd: daily.cap_usd },
+    });
+    captureEvent({
+      brokerageId: ctx.brokerageId,
+      event: "cap_hit",
+      properties: {
+        kind: "daily_spend",
+        today_usd: daily.today_usd,
+        cap_usd: daily.cap_usd,
+      },
+      log,
+    });
+    return await sendTemplate(db, log, ctx, "ai_outage_fallback", {
+      kind: "fallback",
+      reason: "cap_hit",
+    });
+  }
+  const hourly = await checkPerConversationHourlyCost(db, ctx.conversationId);
+  if (hourly.exceeded) {
+    log.warn("H2 per-conv hourly cap exceeded", {
+      conversation_id: ctx.conversationId,
+      iteration,
+      last_hour_usd: hourly.last_hour_usd,
+      cap_usd: hourly.cap_usd,
+    });
+    await escalateConversation(db, ctx.conversationId, ctx.leadId);
+    await writeAudit(db, {
+      brokerageId: ctx.brokerageId,
+      eventType: "per_conversation_cap_hit",
+      actor: "system",
+      targetConversationId: ctx.conversationId,
+      targetLeadId: ctx.leadId,
+      metadata: { last_hour_usd: hourly.last_hour_usd, cap_usd: hourly.cap_usd },
+    });
+    captureEvent({
+      brokerageId: ctx.brokerageId,
+      event: "cap_hit",
+      properties: {
+        kind: "per_conversation",
+        last_hour_usd: hourly.last_hour_usd,
+        cap_usd: hourly.cap_usd,
+      },
+      log,
+    });
+    return await sendTemplate(db, log, ctx, "human_handoff_ack");
+  }
+  return null;
 }
 
 async function markAiPaused(db: Database, brokerageId: string, reason: string): Promise<void> {
