@@ -56,7 +56,7 @@ export const TOOLS: Anthropic.Messages.Tool[] = [
         listing_id: {
           type: "string",
           description:
-            "The listing's UUID — must be the EXACT `id` field from a prior get_matching_listings or search_listings_semantic result. Looks like '00000000-0000-0000-0000-0000000001a1'. NEVER invent or guess a slug like 'marina-gate-1' — the tool will reject it.",
+            "The listing's UUID, copied EXACTLY from the `id` field of a prior get_matching_listings or search_listings_semantic result in THIS conversation — never from this description, never remembered, never invented. Format example only (not a real id): '123e4567-e89b-12d3-a456-426614174000'. A slug like 'marina-gate-1' is rejected.",
         },
       },
       required: ["listing_id"],
@@ -268,7 +268,7 @@ export const TOOLS: Anthropic.Messages.Tool[] = [
         listing_id: {
           type: "string",
           description:
-            "The listing's UUID — must be the EXACT `id` field from a prior get_matching_listings result. Looks like '00000000-0000-0000-0000-0000000001a1'. NEVER invent a slug.",
+            "The listing's UUID, copied EXACTLY from the `id` field of a prior get_matching_listings result in THIS conversation — never from this description, never remembered. Format example only (not a real id): '123e4567-e89b-12d3-a456-426614174000'. A slug is rejected.",
         },
         preferred_at_iso: {
           type: "string",

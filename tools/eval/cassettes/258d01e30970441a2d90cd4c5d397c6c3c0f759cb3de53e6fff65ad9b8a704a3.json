@@ -1,0 +1,35 @@
+{
+  "key": "258d01e30970441a2d90cd4c5d397c6c3c0f759cb3de53e6fff65ad9b8a704a3",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-22T15:05:59.071Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgHUxEEK9W9LwDF6cKeZ7",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "We don't have any listings in Palm Jumeirah Tower. Our current inventory doesn't include that property.\n\nWe do have two 2-bedroom options in Dubai Marina within your budget if you'd like to take a look, or I can search more broadly. What would you prefer?"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 486,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 13466,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 63,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

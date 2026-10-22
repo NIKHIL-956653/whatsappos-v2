@@ -1,0 +1,46 @@
+{
+  "key": "fe865cd52b7ae6bd819be4e7c605f592a951de4978382bfdcf327347acf2f85e",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-22T15:07:30.893Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgHV4rJ9TDDdNmzLpG27q",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "*مارينا جيت 2* — غرفتا نوم، 3 حمامات، 1,410 قدم مربع، بسعر 2,700,000 درهم.\n\nإطلالة بحرية كاملة، تشطيبات مطوّرة، موقفان مسقوفان، جاهزة للسكن."
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01Mgbk34TEd6ntnk6Uw4kMvH",
+        "name": "confirm_viewing",
+        "input": {
+          "listing_name": "Marina Gate 2"
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 970,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 20709,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 164,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}
