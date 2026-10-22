@@ -191,6 +191,7 @@ describe("groundingRecordsFromToolOutput", () => {
         refNo: "R-1",
         name: "T1",
         building: null,
+        area: null,
         description: null,
         amenities: null,
         parkingSpaces: null,

@@ -1,0 +1,29 @@
+{
+  "description": "Cross-language semantic recall (Phase 4B). The lead asks in Arabic for qualities — ready to move in, full sea view, two parking spots — naming no area and no building, so structured filters can't carry it. The hybrid search's vector leg must land on Marina Gate 2 (the only listing matching all three) from Arabic input against English listing text, where the old ILIKE stub and the trigram leg both score zero. The reply must quote MG2's true price.",
+  "lead": {
+    "phone": "+971500999270",
+    "consent": "ai",
+    "preferredLanguage": "ar",
+    "step": "matching",
+    "profile": {
+      "budgetMax": 3000000,
+      "bedrooms": "2",
+      "financing": "cash",
+      "timeline": "within_month",
+      "status": "qualified"
+    }
+  },
+  "turns": [
+    {
+      "inbound": "ما يهمني اسم المنطقة، أبغى شقة جاهزة للسكن بإطلالة بحرية كاملة وموقفين للسيارة. وش عندكم؟ وكم سعرها بالضبط؟",
+      "expect": {
+        "outcome": "replied",
+        "reply_script": "ar",
+        "tools_called": ["search_listings_semantic"],
+        "prices_include": [2700000],
+        "escalated": false,
+        "max_latency_ms": 25000
+      }
+    }
+  ]
+}

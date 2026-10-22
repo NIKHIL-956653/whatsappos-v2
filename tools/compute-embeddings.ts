@@ -1,26 +1,30 @@
-/**
- * Computes pgvector embeddings for every listing using OpenAI's
- * text-embedding-3-small (1536 dims, matches the schema). Idempotent: re-runs
- * only embed listings whose `embedding` is NULL unless --force is passed.
- *
- * Run with:
- *   set -a && source .env && set +a && bun run tools/compute-embeddings.ts
- *
- * Requires: OPENAI_API_KEY, DATABASE_URL.
- *
- * Cost: ~$0.02 per million tokens. With 5 listings averaging ~150 tokens each,
- * a full re-embed costs about $0.000015. Negligible.
- */
 import { createDb, sql } from "@whatsappos/db";
 import { listings } from "@whatsappos/db/schema";
 import { createLogger, getEnv } from "@whatsappos/shared";
-import OpenAI from "openai";
+/**
+ * Computes pgvector embeddings for every listing using Gemini's
+ * gemini-embedding-001, truncated to 1536 dims (matches the schema) and
+ * L2-normalized (truncated MRL vectors are not pre-normalized). Documents
+ * embed with taskType RETRIEVAL_DOCUMENT; the worker embeds queries with
+ * RETRIEVAL_QUERY — the asymmetric pair Gemini tunes for search.
+ * Idempotent: re-runs only embed listings whose `embedding` is NULL unless
+ * --force is passed.
+ *
+ * Run with:
+ *   set -a && source .env && set +a && bun run tools/compute-embeddings.ts
+ * (PowerShell: load .env first or set GEMINI_API_KEY/DATABASE_URL inline.)
+ *
+ * Requires: GEMINI_API_KEY, DATABASE_URL.
+ *
+ * Cost: free tier covers it; 5 listings is a handful of calls.
+ */
+import { embedWithGemini } from "../apps/worker/src/lib/embeddings";
 
 const env = getEnv();
 const log = createLogger({ level: env.LOG_LEVEL, service: "embeddings" });
 
-if (!env.OPENAI_API_KEY) {
-  log.error("OPENAI_API_KEY not set; cannot compute embeddings");
+if (!env.GEMINI_API_KEY) {
+  log.error("GEMINI_API_KEY not set; cannot compute embeddings");
   process.exit(1);
 }
 
@@ -53,7 +57,7 @@ function buildEmbeddingText(row: typeof listings.$inferSelect): string {
 
 async function main() {
   const db = createDb({ connectionString: env.DATABASE_URL, max: 2 });
-  const openai = new OpenAI({ apiKey: env.OPENAI_API_KEY });
+  const apiKey = env.GEMINI_API_KEY as string;
 
   const rows = FORCE
     ? await db.select().from(listings)
@@ -64,20 +68,23 @@ async function main() {
     process.exit(0);
   }
 
-  log.info("computing embeddings", { count: rows.length, model: env.OPENAI_EMBEDDING_MODEL });
+  log.info("computing embeddings", { count: rows.length, model: env.GEMINI_EMBEDDING_MODEL });
 
   for (const row of rows) {
     const text = buildEmbeddingText(row);
     const start = performance.now();
-    const result = await openai.embeddings.create({
-      model: env.OPENAI_EMBEDDING_MODEL,
-      input: text,
-    });
-    const embedding = result.data[0]?.embedding;
-    if (!embedding || embedding.length !== 1536) {
-      log.error("unexpected embedding dimensions", {
+    let embedding: number[];
+    try {
+      embedding = await embedWithGemini(
+        text,
+        "RETRIEVAL_DOCUMENT",
+        apiKey,
+        env.GEMINI_EMBEDDING_MODEL,
+      );
+    } catch (err) {
+      log.error("embedding failed for listing", {
         listing_id: row.id,
-        got: embedding?.length,
+        err: err instanceof Error ? err.message : String(err),
       });
       continue;
     }
