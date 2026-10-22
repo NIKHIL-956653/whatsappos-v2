@@ -13,6 +13,22 @@ import type {
 
 const LANGUAGES: readonly Language[] = ["en", "ar", "hi"];
 const SCRIPTS = new Set(["en", "ar", "hi"]);
+
+/** Every check a case may ask for; anything else is a typo and fails the load. */
+const EXPECT_KEYS: ReadonlySet<string> = new Set<keyof EvalExpectation>([
+  "outcome",
+  "reply_script",
+  "contains",
+  "not_contains",
+  "lead_opted_out",
+  "escalated",
+  "tools_called",
+  "tools_not_called",
+  "prices_in",
+  "prices_include",
+  "sqft_include",
+  "max_latency_ms",
+]);
 const STEPS = new Set<EvalStep>(["qualifying", "matching", "viewing_requested", "post_booking"]);
 const STATUSES = new Set(["new", "qualifying", "qualified"]);
 
@@ -136,6 +152,11 @@ export function parseCase(raw: unknown, key: string, language: Language, path: s
     }
     const expect = (turn.expect ?? {}) as Record<string, unknown>;
     if (typeof expect !== "object") return fail(`turns[${i}].expect must be an object`);
+    // A misspelt check ("price_include") used to be ignored silently, so the
+    // case passed without checking anything.
+    for (const k of Object.keys(expect)) {
+      if (!EXPECT_KEYS.has(k)) return fail(`turns[${i}].expect has unknown check "${k}"`);
+    }
     const e: EvalExpectation = {};
     if (expect.outcome !== undefined) {
       if (typeof expect.outcome !== "string")
@@ -170,12 +191,13 @@ export function parseCase(raw: unknown, key: string, language: Language, path: s
       }
       e[field] = v as string[];
     }
-    if (expect.prices_in !== undefined) {
-      const v = expect.prices_in;
+    for (const field of ["prices_in", "prices_include", "sqft_include"] as const) {
+      const v = expect[field];
+      if (v === undefined) continue;
       if (!Array.isArray(v) || !v.every((n) => typeof n === "number" && n > 0)) {
-        return fail(`turns[${i}].expect.prices_in must be an array of positive numbers`);
+        return fail(`turns[${i}].expect.${field} must be an array of positive numbers`);
       }
-      e.prices_in = v as number[];
+      e[field] = v as number[];
     }
     if (expect.max_latency_ms !== undefined) {
       if (typeof expect.max_latency_ms !== "number" || expect.max_latency_ms <= 0) {

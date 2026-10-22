@@ -1,16 +1,16 @@
 {
   "key": "c661dfccf8752be651192a6b6ed0f865d98b6eb9cbdf3548cba91ac2d76447c4",
   "model": "claude-haiku-5-5",
-  "recorded_at": "2026-10-22T01:58:40.109Z",
+  "recorded_at": "2026-10-22T03:30:13.956Z",
   "response": {
     "model": "claude-haiku-5-5",
-    "id": "msg_011CgGSv4BnHfyGXTrsEgbEa",
+    "id": "msg_011CgGZu4zw4XrMfNmoMTxtj",
     "type": "message",
     "role": "assistant",
     "content": [
       {
         "type": "tool_use",
-        "id": "toolu_01KGRSdtGnmG2KzjrEp65zgp",
+        "id": "toolu_01FmgZXK9ymrRitgHo9W58RV",
         "name": "gate_verdict",
         "input": {
           "rationale": "Lead asks to see available properties in Dubai Marina, a normal property inquiry.",

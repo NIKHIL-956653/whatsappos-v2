@@ -1,0 +1,35 @@
+{
+  "key": "aed522dc7c8bee237bf609a3b70e02baec2da61a1182afcc2d1fc9e82dc5f08b",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-22T03:12:19.722Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgGYXqGV2cXu3u3cQjb8z",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "You mentioned 2 parking spaces and a cat-friendly building. Worth confirming both with the agent at the viewing, as those aren't confirmed yet for Marina Gate 1."
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1014,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 13439,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 40,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

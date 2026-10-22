@@ -65,6 +65,18 @@ describe("eval cases", () => {
     expect(bad({ turns: [{ inbound: "hi", expect: { contains: ["ok", 3] } }] })).toThrow(
       "contains must be an array of non-empty strings",
     );
+    expect(bad({ turns: [{ inbound: "hi", expect: { sqft_include: [0] } }] })).toThrow(
+      "sqft_include must be an array of positive numbers",
+    );
+  });
+
+  it("rejects a misspelt check instead of silently skipping it", () => {
+    const withExpect = (expect: Record<string, unknown>) => () =>
+      parseCase({ ...valid, turns: [{ inbound: "hi", expect }] }, "en/x", "en", "cases/en/x.json");
+    expect(withExpect({ outcome: "replied", price_include: [2700000] })).toThrow(
+      'turns[0].expect has unknown check "price_include"',
+    );
+    expect(withExpect({ prices_include: [2700000], sqft_include: [1410] })).not.toThrow();
   });
 
   it("parses lead.step and lead.profile, and validates them", () => {

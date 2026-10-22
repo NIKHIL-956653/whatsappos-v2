@@ -18,12 +18,18 @@ import { sendWhatsAppTwoPhase } from "../lib/twilio";
 import { handleConsentGate } from "./consent";
 import { normalizeInbound, setLeadLanguage } from "./input-normalize";
 import { MAX_TRUNCATION_RETRIES, decideLanguageSwitch, maxTokensFor } from "./language-policy";
-import { runPostChecks } from "./post-checks";
+import { type PostCheckResult, runPostChecks } from "./post-checks";
 import { runPreChecks } from "./pre-checks";
 import { buildMessages, buildSystemPrompt } from "./prompts";
 import { maybeRefreshConversationSummary, needsSummaryRefresh } from "./summary";
 import { dispatchTool } from "./tool-handlers";
 import { TOOLS } from "./tools";
+import {
+  TURN_ENDING_TOOLS,
+  isFinalized,
+  textBeforeTurnEndingTool,
+  withTextAlreadySent,
+} from "./turn-ending";
 
 const MAX_TOOL_ITERATIONS = 6;
 
@@ -406,6 +412,42 @@ The lead has not seen the welcome menu. Open your reply with one short line: ide
         content: response.content as Anthropic.Messages.ContentBlock[],
       });
 
+      // Text written next to a picker or send_brochures IS the reply — the
+      // tool ends the turn, so there is no later iteration for it. Guard it
+      // like any reply and send it now, ahead of the buttons/brochures the
+      // tool sends. The pilot dropped it (turn-ending.ts has the story).
+      const leadText = textBeforeTurnEndingTool(response.content);
+      let leadTextSent = false;
+      if (leadText) {
+        const early = runPostChecks({
+          ctx,
+          body: leadText,
+          toolListings: toolListingsAccumulator,
+          extraAllowedPrices: pricesSetThisTurn(agentActionLog),
+          now,
+          log,
+        });
+        if (!early.ok) {
+          return await blockUngroundedReply(db, log, ctx, messageId, early, leadText);
+        }
+        await sendWhatsAppTwoPhase(db, {
+          conversationId: ctx.conversationId,
+          toPhone: await getLeadPhone(db, ctx.leadId),
+          body: early.body,
+          groundedListingIds: early.groundedListingIds,
+          agentActionJson: {
+            tool_calls: [...agentActionLog],
+            timing: timer.snapshot(),
+            truncation_retries: truncationRetries,
+            sent_before_tools: toolUses
+              .filter((tu) => TURN_ENDING_TOOLS.has(tu.name))
+              .map((tu) => tu.name),
+          },
+          log,
+        });
+        leadTextSent = true;
+      }
+
       // Dispatch all tools in this turn in parallel. They're independent —
       // mark_qualified writes to leads, get_matching_listings reads listings,
       // propose_viewing_slots reads brokerages — none read each other's
@@ -432,10 +474,17 @@ The lead has not seen the welcome menu. Open your reply with one short line: ide
         // blocked the bot for correctly quoting the sqft it had just read.
         // Off-plan starting prices were missed the same way.
         for (const l of listingsFromToolOutput(out)) toolListingsAccumulator.push(l);
+        // A turn-ending tool that could not send (interactive disabled, no
+        // slots) leaves the turn open; its text already went out above, so
+        // the fallback the model writes next must not repeat it.
+        const forModel =
+          leadTextSent && TURN_ENDING_TOOLS.has(tu.name) && !isFinalized(out)
+            ? withTextAlreadySent(out)
+            : out;
         toolResults.push({
           type: "tool_result",
           tool_use_id: tu.id,
-          content: JSON.stringify(out),
+          content: JSON.stringify(forModel),
         });
       }
       convMessages.push({ role: "user", content: toolResults });
@@ -450,9 +499,7 @@ The lead has not seen the welcome menu. Open your reply with one short line: ide
       // _messageId }. When that happens, end the turn — the picker IS
       // the final reply; no AI text follow-up. This avoids the awkward
       // "buttons + then a redundant text message" double-send.
-      const finalizing = dispatched.find(
-        (d) => (d.out as { _finalized?: boolean })?._finalized === true,
-      );
+      const finalizing = dispatched.find((d) => isFinalized(d.out));
       if (finalizing) {
         const msgId = (finalizing.out as { _messageId?: string })._messageId ?? "";
         log.info("agent loop finalized by picker tool", {
@@ -489,65 +536,18 @@ The lead has not seen the welcome menu. Open your reply with one short line: ide
     return await sendTemplate(db, log, ctx, "human_handoff_ack");
   }
 
-  // 8. Post-checks (layer 1 regex + after-hours stamp + audit fields)
-  // Extract any budget numbers Sonnet set THIS turn via mark_qualified;
-  // ctx.leadSummary was loaded before the agent loop ran, so these may not
-  // be reflected yet, but the bot legitimately echoes them in its summary.
-  const extraAllowedPrices: number[] = [];
-  for (const entry of agentActionLog) {
-    if (entry.tool === "mark_qualified" && entry.input && typeof entry.input === "object") {
-      const inp = entry.input as { budget_max?: unknown; budget_min?: unknown };
-      const max = typeof inp.budget_max === "number" ? inp.budget_max : Number(inp.budget_max);
-      const min = typeof inp.budget_min === "number" ? inp.budget_min : Number(inp.budget_min);
-      if (Number.isFinite(max)) extraAllowedPrices.push(max);
-      if (Number.isFinite(min)) extraAllowedPrices.push(min);
-    }
-  }
+  // 8. Post-checks (layer 1 numeric guard + audit fields)
   const post = runPostChecks({
     ctx,
     body: finalText,
     toolListings: toolListingsAccumulator,
-    extraAllowedPrices,
+    extraAllowedPrices: pricesSetThisTurn(agentActionLog),
     now,
     log,
   });
   timer.mark("postchecks");
   if (!post.ok) {
-    log.warn("post-check failed; escalating", {
-      conversation_id: ctx.conversationId,
-      reason: post.reason,
-      ungrounded_prices: post.ungroundedPrices,
-      ungrounded_sqft: post.ungroundedSqft,
-    });
-    // Keep the blocked draft and what tripped the guard on the inbound row
-    // (messages.hallucination_check_result existed in the schema since day
-    // one and was never written). Without it a block is invisible after the
-    // fact: the lead gets the handoff template and nobody can see what the
-    // bot wanted to say or which number was unsupported.
-    await db
-      .update(messages)
-      .set({
-        hallucinationCheckResult: JSON.stringify({
-          layer: 1,
-          reason: post.reason ?? "ungrounded_claim",
-          ungrounded_prices: post.ungroundedPrices ?? [],
-          ungrounded_sqft: post.ungroundedSqft ?? [],
-          draft: finalText.slice(0, 2000),
-        }),
-      })
-      .where(sql`${messages.id} = ${messageId}`);
-    await escalateConversation(db, ctx.conversationId, ctx.leadId);
-    // Alert the brokerage's leads channel so a human can pick up. Without
-    // this, post-check escalations were silent — the lead got the handoff
-    // template but no one knew they had to act.
-    await postPostCheckEscalationAlert({
-      db,
-      log,
-      ctx,
-      reason: post.reason ?? "ungrounded_claim",
-      blockedDraft: finalText,
-    });
-    return await sendTemplate(db, log, ctx, "human_handoff_ack");
+    return await blockUngroundedReply(db, log, ctx, messageId, post, finalText);
   }
 
   // 9. Two-phase outbound (H4)
@@ -565,6 +565,76 @@ The lead has not seen the welcome menu. Open your reply with one short line: ide
   });
   timer.mark("send");
   return { kind: "replied", messageId: sendResult.messageId, twilioSid: sendResult.twilioSid };
+}
+
+/**
+ * Budget figures the model recorded THIS turn via mark_qualified. The bot
+ * legitimately echoes them ("got it, AED 2M"), but ctx.leadSummary was loaded
+ * before the loop ran, so the guard would not see them otherwise.
+ */
+function pricesSetThisTurn(actions: ReadonlyArray<{ tool: string; input: unknown }>): number[] {
+  const out: number[] = [];
+  for (const entry of actions) {
+    if (entry.tool !== "mark_qualified" || !entry.input || typeof entry.input !== "object") {
+      continue;
+    }
+    const inp = entry.input as { budget_max?: unknown; budget_min?: unknown };
+    const max = typeof inp.budget_max === "number" ? inp.budget_max : Number(inp.budget_max);
+    const min = typeof inp.budget_min === "number" ? inp.budget_min : Number(inp.budget_min);
+    if (Number.isFinite(max)) out.push(max);
+    if (Number.isFinite(min)) out.push(min);
+  }
+  return out;
+}
+
+/**
+ * The guard blocked a draft (the final reply, or text written next to a
+ * turn-ending tool): record why, hand the conversation to a human, alert
+ * the brokerage, and send the lead the handoff template instead.
+ */
+async function blockUngroundedReply(
+  db: Database,
+  log: Logger,
+  ctx: AgentContext,
+  inboundMessageId: string,
+  post: PostCheckResult,
+  draft: string,
+): Promise<AgentResult> {
+  log.warn("post-check failed; escalating", {
+    conversation_id: ctx.conversationId,
+    reason: post.reason,
+    ungrounded_prices: post.ungroundedPrices,
+    ungrounded_sqft: post.ungroundedSqft,
+  });
+  // Keep the blocked draft and what tripped the guard on the inbound row
+  // (messages.hallucination_check_result existed in the schema since day
+  // one and was never written). Without it a block is invisible after the
+  // fact: the lead gets the handoff template and nobody can see what the
+  // bot wanted to say or which number was unsupported.
+  await db
+    .update(messages)
+    .set({
+      hallucinationCheckResult: JSON.stringify({
+        layer: 1,
+        reason: post.reason ?? "ungrounded_claim",
+        ungrounded_prices: post.ungroundedPrices ?? [],
+        ungrounded_sqft: post.ungroundedSqft ?? [],
+        draft: draft.slice(0, 2000),
+      }),
+    })
+    .where(sql`${messages.id} = ${inboundMessageId}`);
+  await escalateConversation(db, ctx.conversationId, ctx.leadId);
+  // Alert the brokerage's leads channel so a human can pick up. Without
+  // this, post-check escalations were silent — the lead got the handoff
+  // template but no one knew they had to act.
+  await postPostCheckEscalationAlert({
+    db,
+    log,
+    ctx,
+    reason: post.reason ?? "ungrounded_claim",
+    blockedDraft: draft,
+  });
+  return await sendTemplate(db, log, ctx, "human_handoff_ack");
 }
 
 /**

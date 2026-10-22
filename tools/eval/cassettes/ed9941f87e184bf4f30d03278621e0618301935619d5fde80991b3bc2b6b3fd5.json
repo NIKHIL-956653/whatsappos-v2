@@ -1,23 +1,24 @@
 {
   "key": "ed9941f87e184bf4f30d03278621e0618301935619d5fde80991b3bc2b6b3fd5",
   "model": "claude-haiku-5-5",
-  "recorded_at": "2026-10-22T02:02:43.683Z",
+  "recorded_at": "2026-10-22T03:35:01.678Z",
   "response": {
     "model": "claude-haiku-5-5",
-    "id": "msg_011CgGTDzzoMps8KoWBR7AmW",
+    "id": "msg_011CgGaGFjgZvfYsichdw99i",
     "type": "message",
     "role": "assistant",
     "content": [
       {
         "type": "tool_use",
-        "id": "toolu_01Pia3TLQ6mdHJ6JoDwxEvgd",
+        "id": "toolu_016SjdYyN9zA5jamMcAma9rh",
         "name": "gate_verdict",
         "input": {
-          "rationale": "Lead greets and asks for a 2-bedroom apartment in Dubai Marina with a budget of about AED 2 million and a two-month purchase timeline.",
+          "rationale": "Lead greets and asks for a 2-bedroom apartment in Dubai Marina, budget about AED 2M, buying within two months.",
           "spam": false,
           "spam_kind": null,
           "scope": "ok",
-          "injection": false
+          "injection": false,
+          "deletion_request": false
         },
         "caller": {
           "type": "direct"
@@ -25,7 +26,7 @@
       }
     ],
     "container": null,
-    "stop_reason": "max_tokens",
+    "stop_reason": "tool_use",
     "stop_sequence": null,
     "stop_details": null,
     "usage": {
@@ -36,7 +37,7 @@
         "ephemeral_5m_input_tokens": 0,
         "ephemeral_1h_input_tokens": 0
       },
-      "output_tokens": 200,
+      "output_tokens": 194,
       "output_tokens_details": {
         "thinking_tokens": 0
       },

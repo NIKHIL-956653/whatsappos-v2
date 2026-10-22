@@ -1,4 +1,4 @@
-import { extractPriceMentions, matchAllowed } from "../agent/numeric";
+import { extractAreaMentions, extractPriceMentions, matchAllowed } from "../agent/numeric";
 import type { CheckResult, EvalExpectation, TurnObservation } from "./types";
 
 /**
@@ -85,6 +85,30 @@ export function runChecks(expect: EvalExpectation, obs: TurnObservation): CheckR
       expected: expect.prices_in,
       actual: mentions.map((m) => m.raw),
       passed: ungrounded.length === 0,
+    });
+  }
+  if (expect.prices_include !== undefined) {
+    const mentions = extractPriceMentions(obs.replyBody ?? "");
+    const missing = expect.prices_include.filter(
+      (v) => !mentions.some((m) => matchAllowed(m.valueAed, [v]) !== null),
+    );
+    out.push({
+      check: "prices_include",
+      expected: expect.prices_include,
+      actual: mentions.map((m) => m.raw),
+      passed: missing.length === 0,
+    });
+  }
+  if (expect.sqft_include !== undefined) {
+    const mentions = extractAreaMentions(obs.replyBody ?? "");
+    const missing = expect.sqft_include.filter(
+      (v) => !mentions.some((m) => matchAllowed(m.valueSqft, [v]) !== null),
+    );
+    out.push({
+      check: "sqft_include",
+      expected: expect.sqft_include,
+      actual: mentions.map((m) => m.raw),
+      passed: missing.length === 0,
     });
   }
   if (expect.max_latency_ms !== undefined) {

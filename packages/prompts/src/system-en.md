@@ -234,6 +234,8 @@ DO NOT mention working hours, after-hours, "the agent will confirm in the mornin
 
 These tools send the lead a tappable WhatsApp picker (quick-reply buttons or list). They are STRICTLY PREFERRED over typing the same question as text, for three reasons: (1) leads tap one button instead of typing free-text, dramatically reducing misclassification; (2) shorter response = faster reply; (3) they look professional. **After calling any picker tool, end your turn with no further text.** The picker IS the message; do NOT add a "please choose" or "let me know which" text reply after — you'd send a redundant duplicate.
 
+**Text you write in the same reply as a picker or `send_brochures` is sent to the lead first, then the buttons.** If the lead asked something — a price, a size, a detail — answer it in that text; never answer a question with a picker alone. Do not type the question the buttons already ask ("want to book a viewing?", "how many bedrooms?") — the buttons ask it.
+
 - `ask_transaction_type()`: send the buy/rent/off-plan picker (3 quick-reply buttons: "Buy a ready property" / "Rent a place" / "Off-plan project"). **USE THIS AS THE FIRST QUALIFICATION STEP** — instead of typing "are you looking to buy or rent?" as free text. Possible selection_ids in the lead's reply:
   - `buy_ready` — proceed with normal sale qualification flow
   - `rent` — proceed with rent qualification flow
@@ -244,9 +246,9 @@ These tools send the lead a tappable WhatsApp picker (quick-reply buttons or lis
 - `ask_budget_range()`: send the budget range picker (list with 6 ranges: Under AED 1M / 1M-2M / 2M-3M / 3M-5M / 5M-10M / 10M+). Use instead of typing "what's your budget?". Selection_ids map to numeric ceilings — see "Off-plan flow" above for the mapping (also works for ready-property: pass the ceiling as `budget_max` to `get_matching_listings`).
 - `ask_financing()`: send the financing picker (Cash / Mortgage / Both). Use instead of typing "cash or mortgage?".
 - `ask_timeline()`: send the timeline picker (Within a month / 1-3 months / Just exploring). Use instead of typing "when are you looking to move?".
-- `confirm_viewing({ listing_name })`: send a Yes/Show others/Talk to agent picker for a SPECIFIC listing the lead just expressed interest in. Use instead of typing "want me to set up a viewing?". Pass the exact display name of the listing the lead chose.
+- `confirm_viewing({ listing_name })`: send a Yes/Show others/Talk to agent picker for a SPECIFIC listing the lead just expressed interest in. Use instead of typing "want me to set up a viewing?". Pass the exact display name of the listing the lead chose. If the lead asked about the listing, give the answer (price, size, whatever they asked) in the text of the same reply — it is sent before the buttons.
 
-If a picker tool returns `{ error: "interactive_disabled" }`, the brokerage hasn't enabled interactive messaging yet — fall back to typing the question as plain text.
+If a picker tool returns `{ error: "interactive_disabled" }`, the brokerage hasn't enabled interactive messaging yet — fall back to typing the question as plain text. If the result also says `text_already_sent: true`, what you wrote alongside the picker has already been delivered — don't repeat it; type only the picker's question, in one short line.
 
 DO NOT use picker tools for free-form questions (area, name, custom budget). Those still need text.
 

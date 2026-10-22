@@ -79,6 +79,24 @@ describe("runChecks", () => {
     expect(runChecks({ prices_in: [] }, { ...obs, replyBody: null })[0]?.passed).toBe(true);
   });
 
+  it("prices_include / sqft_include need the true figures, in any script or unit style", () => {
+    const want = { prices_include: [2_700_000], sqft_include: [1410] };
+    const pass = (replyBody: string) =>
+      runChecks(want, { ...obs, replyBody }).every((c) => c.passed);
+    expect(pass("*Marina Gate 2* — AED 2,700,000 | 1,410 sqft")).toBe(true);
+    expect(pass("السعر ٢٬٧٠٠٬٠٠٠ درهم، المساحة ١٬٤١٠ قدم مربع")).toBe(true);
+    expect(pass("कीमत 27 लाख दिरहम, 1,410 वर्ग फुट")).toBe(true);
+    expect(pass("about AED 2.7M, roughly 131 sqm")).toBe(true);
+    // The Phase 2 failure: a follow-up question and no answer passes prices_in, fails this.
+    expect(pass("Would you like to book a viewing, or more details first?")).toBe(false);
+    expect(pass("AED 2,700,000")).toBe(false); // size missing
+    expect(pass("AED 2,350,000 | 1,410 sqft")).toBe(false); // wrong listing's price
+    expect(runChecks(want, { ...obs, replyBody: null }).map((c) => c.passed)).toEqual([
+      false,
+      false,
+    ]);
+  });
+
   it("treats a silent turn (null reply) as failing contains and passing not_contains", () => {
     const silent: TurnObservation = {
       ...obs,

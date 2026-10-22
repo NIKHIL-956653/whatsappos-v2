@@ -1,0 +1,35 @@
+{
+  "key": "4f34659f8dd478c9c66a59acc1de683c402363e8bf163e7bbdf52312fc3662b7",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-22T03:17:18.346Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgGYuk4pK9eke3FvvXpg2",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "لدينا في جي بي آر:\n\n*Bahar* — 3 غرف نوم، 4,200,000 درهم.\n\nهل تريد تفاصيل أكثر عنه، أم تفضّل البقاء مع خيارات غرفتي النوم في المارينا؟"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 743,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 20682,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 95,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

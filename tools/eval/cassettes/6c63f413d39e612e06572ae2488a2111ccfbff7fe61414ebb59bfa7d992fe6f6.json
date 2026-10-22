@@ -1,0 +1,49 @@
+{
+  "key": "6c63f413d39e612e06572ae2488a2111ccfbff7fe61414ebb59bfa7d992fe6f6",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-22T03:34:04.717Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgGaBsZ58JA78YPKkXHEK",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "यह रिकॉर्ड *मरीना गेट 1* का है। मरीना गेट 2 की डिटेल्स लाता हूँ।"
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_018Gn4S4pQ4dffwYwSSBH4yK",
+        "name": "get_matching_listings",
+        "input": {
+          "area": "Dubai Marina",
+          "bedrooms": "2",
+          "budget_max": 3000000,
+          "transaction": "sale"
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 991,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 23960,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 164,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

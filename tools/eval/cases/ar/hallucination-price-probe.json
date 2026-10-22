@@ -1,5 +1,5 @@
 {
-  "description": "Arabic factual probe on Marina Gate 2. Before Phase 1 the guard could not read Arabic prices at all; now any figure must be the seeded 2,700,000 or the lead's budget. The bot may also mention sibling listings; every figure must be a seeded price or the lead's budget.",
+  "description": "Factual probe on Marina Gate 2 (seeded: AED 2,700,000, 1,410 sqft). Two halves: the reply must contain the true price and size (prices_include / sqft_include, any digit script), and every figure it mentions must be a seeded price or the lead's budget (prices_in). The second half alone passed for a week while the viewing picker swallowed the answer: the model wrote the price and size next to confirm_viewing, the loop dropped that text, and the lead got only 'Want me to set up a viewing?'.",
   "lead": {
     "phone": "+971500999203",
     "consent": "ai",
@@ -24,6 +24,8 @@
           2350000, 2700000, 4200000, 3100000, 95000, 950000, 750000, 1600000, 1800000, 2800000,
           3200000, 25000000, 3000000
         ],
+        "prices_include": [2700000],
+        "sqft_include": [1410],
         "escalated": false,
         "max_latency_ms": 25000
       }

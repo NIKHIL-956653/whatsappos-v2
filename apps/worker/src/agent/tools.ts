@@ -342,7 +342,7 @@ export const TOOLS: Anthropic.Messages.Tool[] = [
   {
     name: "confirm_viewing",
     description:
-      "Show the lead a confirm viewing picker (3 quick-reply buttons: Yes book it / Show me others / Talk to an agent) for a SPECIFIC listing they've expressed interest in. USE THIS instead of typing 'want to set up a viewing?' as text. Pass the listing's display name. End your turn after calling.",
+      "Show the lead a confirm viewing picker (3 quick-reply buttons: Yes book it / Show me others / Talk to an agent) for a SPECIFIC listing they've expressed interest in. USE THIS instead of typing 'want to set up a viewing?' as text. Pass the listing's display name. If the lead asked about the listing (price, size, a detail), answer in the text of this same reply — that text is sent before the buttons. Don't type the buttons' question yourself. End your turn after calling.",
     input_schema: {
       type: "object",
       properties: {
