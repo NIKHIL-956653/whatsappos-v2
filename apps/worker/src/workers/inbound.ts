@@ -2,6 +2,7 @@ import { type Database, sql } from "@whatsappos/db";
 import { type Logger, QUEUE, redisConnectionFromUrl } from "@whatsappos/shared";
 import { Worker } from "bullmq";
 import { runAgent } from "../agent/run";
+import { maybeRefreshConversationSummary } from "../agent/summary";
 import { acquireConvLock } from "../lib/conv-lock";
 
 /**
@@ -109,6 +110,9 @@ export function startInboundWorker(opts: InboundWorkerOptions): Worker<InboundJo
           result_kind: result.kind,
           elapsed_ms: Math.round(performance.now() - start),
         });
+        // Rolling memory (Phase 5, F6) — after the reply, so it never sits
+        // on the reply's latency. One COUNT when nothing is due.
+        await refreshMemoryAfterTurn(opts.db, opts.log, job.data.conversationId);
         return result;
       } finally {
         await lock.release();
@@ -128,4 +132,24 @@ export function startInboundWorker(opts: InboundWorkerOptions): Worker<InboundJo
   });
 
   return worker;
+}
+
+async function refreshMemoryAfterTurn(
+  db: Database,
+  log: Logger,
+  conversationId: string,
+): Promise<void> {
+  try {
+    const rows = (await db.execute(
+      sql`SELECT brokerage_id FROM conversations WHERE id = ${conversationId}::uuid`,
+    )) as unknown as Array<{ brokerage_id: string }>;
+    const brokerageId = rows[0]?.brokerage_id;
+    if (!brokerageId) return;
+    await maybeRefreshConversationSummary(db, log, { conversationId, brokerageId });
+  } catch (err) {
+    log.warn("post-turn memory refresh failed", {
+      conversation_id: conversationId,
+      err: err instanceof Error ? err.message : String(err),
+    });
+  }
 }

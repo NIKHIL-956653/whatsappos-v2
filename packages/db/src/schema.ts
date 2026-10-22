@@ -377,6 +377,9 @@ export const conversations = pgTable(
     }),
     consentGivenAt: timestamp("consent_given_at", { withTimezone: true }),
     contextSummary: text("context_summary"),
+    /** sent_at of the last message the summary covers (Phase 5, F6). */
+    contextSummaryThrough: timestamp("context_summary_through", { withTimezone: true }),
+    contextSummaryUpdatedAt: timestamp("context_summary_updated_at", { withTimezone: true }),
     inboundDebounceUntil: timestamp("inbound_debounce_until", { withTimezone: true }),
     aiOutageStartedAt: timestamp("ai_outage_started_at", { withTimezone: true }),
     createdAt: timestamp("created_at", { withTimezone: true }).default(sql`now()`),

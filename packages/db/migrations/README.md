@@ -2,7 +2,7 @@
 
 These SQL files are applied to Supabase Postgres in numerical order via the
 Supabase MCP `apply_migration` tool. The V2 dev database (`whatsappos-v2`,
-ap-south-1) has `0000`–`0015` applied and the demo brokerage seeded.
+ap-south-1) has `0000`–`0016` applied and the demo brokerage seeded.
 
 ## Files
 
@@ -12,8 +12,9 @@ ap-south-1) has `0000`–`0015` applied and the demo brokerage seeded.
 | `0001_listings_embedding_ivfflat.sql` | hand-written | ivfflat cosine index on `listings.embedding` (drizzle-kit does not yet emit the USING clause for vector indexes). |
 | `0002_rpcs.sql` | hand-written (added in a follow-up commit) | The 7 RPC functions per product-design.md §3, including H5 placeholder body in `get_conversation_context` and H3 active-only filter in `find_round_robin_agent`. |
 | `0003`–`0013` | hand-written | Incremental pilot and V2 changes, one concern each (media filename, portal bridge, notification channel, EOI, Trakheesi permit, reconfirmation, intent, mortgage partner, cache tokens, eval tables). |
-| `0014_schema_backfill.sql` | hand-written | Objects that only ever existed via `drizzle-kit push` (`brokerage_members`, `agents.user_id`, Google OAuth columns, `messages.interactive_actions`). `0007` also creates `off_plan_projects` for the same reason. With these, `0000`–`0015` applied in order to an empty database reproduces `schema.ts` exactly. |
+| `0014_schema_backfill.sql` | hand-written | Objects that only ever existed via `drizzle-kit push` (`brokerage_members`, `agents.user_id`, Google OAuth columns, `messages.interactive_actions`). `0007` also creates `off_plan_projects` for the same reason. With these, `0000`–`0016` applied in order to an empty database reproduces `schema.ts` exactly. |
 | `0015_eval_cache_write.sql` | hand-written | `eval_turn_results.cache_write_tokens`, so the eval suite can report prompt-cache effectiveness (Phase 5). |
+| `0016_memory_and_local_day.sql` | hand-written | `conversations.context_summary_through/updated_at` for the rolling summary (F6); `cost_tracking` trigger deriving `date`/`hour` in the brokerage's timezone + H1 cap on the local day (F13). |
 
 ## Re-generating from schema
 

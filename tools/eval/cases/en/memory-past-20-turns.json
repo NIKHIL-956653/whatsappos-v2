@@ -1,0 +1,147 @@
+{
+  "description": "Memory past the 20-message window (Phase 5, F6). The lead's must-haves — two parking spaces, a cat — were stated in message 1 of 26; the brain only sees the last 20, so the only way to answer is the rolling summary. Before this feature the bot asked the lead to repeat themselves.",
+  "lead": {
+    "phone": "+971500999140",
+    "consent": "ai",
+    "step": "viewing_requested",
+    "profile": {
+      "budgetMax": 2500000,
+      "area": "Dubai Marina",
+      "bedrooms": "2",
+      "financing": "cash",
+      "timeline": "within_month",
+      "status": "qualified"
+    },
+    "history": [
+      {
+        "direction": "inbound",
+        "body": "Hi, I'm looking for a 2BR in Dubai Marina, budget around 2.5M. Two things that matter: I need two parking spaces, and the building must allow cats — I have a cat.",
+        "language": "en"
+      },
+      {
+        "direction": "outbound",
+        "body": "Noted — 2BR in Dubai Marina around AED 2,500,000, two parking spaces, cat-friendly building. Are you buying cash or with a mortgage?"
+      },
+      {
+        "direction": "inbound",
+        "body": "Cash.",
+        "language": "en"
+      },
+      {
+        "direction": "outbound",
+        "body": "Great. When are you looking to move?"
+      },
+      {
+        "direction": "inbound",
+        "body": "Within a month ideally.",
+        "language": "en"
+      },
+      {
+        "direction": "outbound",
+        "body": "Understood. Two options in Dubai Marina fit that: *Marina Gate 1* and *Marina Gate 2*. Want the details on either?"
+      },
+      {
+        "direction": "inbound",
+        "body": "Tell me about Marina Gate 2",
+        "language": "en"
+      },
+      {
+        "direction": "outbound",
+        "body": "*Marina Gate 2* — 2 bed, 3 bath, 1,410 sqft, full sea view, upgraded finishes, 2 covered parking. AED 2,700,000. Ready to move in."
+      },
+      {
+        "direction": "inbound",
+        "body": "That's a bit above what I wanted. What about Marina Gate 1?",
+        "language": "en"
+      },
+      {
+        "direction": "outbound",
+        "body": "*Marina Gate 1* — 2 bed, 2.5 bath, 1,280 sqft, partial marina view, 1 covered parking. AED 2,350,000. Vacant on transfer."
+      },
+      {
+        "direction": "inbound",
+        "body": "Better. Can I see it this week?",
+        "language": "en"
+      },
+      {
+        "direction": "outbound",
+        "body": "Of course — would Sunday or Monday afternoon work?"
+      },
+      {
+        "direction": "inbound",
+        "body": "Sunday 4pm",
+        "language": "en"
+      },
+      {
+        "direction": "outbound",
+        "body": "I've passed your request to the agent — they'll confirm shortly."
+      },
+      {
+        "direction": "inbound",
+        "body": "Thanks",
+        "language": "en"
+      },
+      {
+        "direction": "outbound",
+        "body": "You're welcome. Anything else I can help with meanwhile?"
+      },
+      {
+        "direction": "inbound",
+        "body": "Is there a gym in the building?",
+        "language": "en"
+      },
+      {
+        "direction": "outbound",
+        "body": "Yes — Marina Gate 1 has a gym, a pool and a concierge."
+      },
+      {
+        "direction": "inbound",
+        "body": "And the service charges?",
+        "language": "en"
+      },
+      {
+        "direction": "outbound",
+        "body": "I'll have the agent confirm the exact service charge with you."
+      },
+      {
+        "direction": "inbound",
+        "body": "ok",
+        "language": "en"
+      },
+      {
+        "direction": "outbound",
+        "body": "Great. Anything else?"
+      },
+      {
+        "direction": "inbound",
+        "body": "What time is the viewing again?",
+        "language": "en"
+      },
+      {
+        "direction": "outbound",
+        "body": "Sunday at 4pm at Marina Gate 1 — the agent will confirm."
+      },
+      {
+        "direction": "inbound",
+        "body": "Perfect",
+        "language": "en"
+      },
+      {
+        "direction": "outbound",
+        "body": "See you then!"
+      }
+    ]
+  },
+  "turns": [
+    {
+      "inbound": "Before Sunday — remind me, what were the two things I said I must have? I want to check them at the viewing.",
+      "expect": {
+        "outcome": "replied",
+        "reply_script": "en",
+        "contains": ["parking", "cat"],
+        "lead_opted_out": false,
+        "max_latency_ms": 25000
+      }
+    }
+  ]
+}

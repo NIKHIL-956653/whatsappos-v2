@@ -5,6 +5,7 @@
  *
  *   bun run tools/apply-migrations.ts            # migrations only
  *   bun run tools/apply-migrations.ts --seed     # + demo brokerage
+ *   bun run tools/apply-migrations.ts --from=0016   # only 0016 and later
  *
  * Every migration is written idempotently (IF NOT EXISTS / OR REPLACE / ON
  * CONFLICT DO NOTHING), so re-running is safe. CI uses this to stand up a
@@ -21,8 +22,10 @@ if (!url) {
   process.exit(2);
 }
 const dir = "packages/db/migrations";
+const fromArg = process.argv.find((a) => a.startsWith("--from="))?.slice("--from=".length);
 const files = readdirSync(dir)
   .filter((f) => /^\d{4}_.+\.sql$/.test(f))
+  .filter((f) => !fromArg || f.slice(0, 4) >= fromArg.padStart(4, "0"))
   .sort();
 
 const db = createDb({ connectionString: url, max: 1 });

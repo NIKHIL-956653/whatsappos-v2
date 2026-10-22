@@ -119,6 +119,16 @@ export interface AgentContext {
   leadSummary: AgentContextLeadSummary;
   listingsSnapshot: AgentContextListing[];
   brokerageInfo: AgentContextBrokerage;
+  /**
+   * Rolling summary of everything older than recentMessages (Phase 5, F6),
+   * or null when the conversation fits in the window. `through` is the
+   * sent_at of the last message it covers.
+   */
+  conversationSummary: { text: string; through: string } | null;
+  /** Total messages in the conversation (all directions). */
+  messageCount: number;
+  /** Messages newer than what conversationSummary covers (all of them when there is none). */
+  unsummarisedCount: number;
 }
 
 export interface AgentContextMessage {

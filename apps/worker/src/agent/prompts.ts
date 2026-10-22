@@ -57,6 +57,9 @@ export function buildSystemPrompt(args: BuildSystemPromptArgs): SystemPromptPart
     listings_snapshot: formatListingsSnapshot(ctx),
     current_step: ctx.currentStep,
     lead_summary: formatLeadSummary(ctx),
+    conversation_summary: ctx.conversationSummary
+      ? ctx.conversationSummary.text
+      : "(none — the whole conversation is in the messages)",
     now_local: formatLocalTime(now, ctx.brokerageInfo.timezone),
     business_hours_today: businessHoursToday(ctx, now),
   };

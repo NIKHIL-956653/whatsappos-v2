@@ -49,6 +49,9 @@ function ctx(overrides: Partial<AgentContext> = {}): AgentContext {
         status: "active",
       },
     ],
+    conversationSummary: null,
+    messageCount: 1,
+    unsummarisedCount: 1,
     brokerageInfo: {
       name: "Demo Brokerage",
       reraPermit: "12345",
@@ -74,7 +77,13 @@ describe("system prompt templates — cache split (Phase 5)", () => {
   it("per-turn placeholders live below the marker, brokerage ones above", () => {
     for (const [lang, template] of Object.entries(SYSTEM_PROMPTS)) {
       const [above, below] = template.split(TURN_CONTEXT_MARKER) as [string, string];
-      for (const key of ["current_step", "lead_summary", "now_local", "business_hours_today"]) {
+      for (const key of [
+        "current_step",
+        "lead_summary",
+        "conversation_summary",
+        "now_local",
+        "business_hours_today",
+      ]) {
         expect(above, `${lang}: ${key} must not be in the cached prefix`).not.toContain(
           `{{${key}}}`,
         );
@@ -126,6 +135,23 @@ describe("buildSystemPrompt", () => {
     expect(p.dynamic).toContain("Time now (lead-local): Tue, 20/10/2026, 10:00");
     expect(p.dynamic).not.toContain("2BR in Marina under 3M");
     expect(p.dynamic).not.toContain("{{");
+  });
+
+  it("carries the rolling memory in the per-turn block, never in the prefix", () => {
+    const none = buildSystemPrompt({ ctx: ctx(), now: NOW });
+    expect(none.dynamic).toContain("(none — the whole conversation is in the messages)");
+    const withMemory = buildSystemPrompt({
+      ctx: ctx({
+        conversationSummary: {
+          text: "- budget AED 2.4M, needs two parking spaces, has a cat",
+          through: "2026-10-20T05:00:00.000Z",
+        },
+        messageCount: 31,
+      }),
+      now: NOW,
+    });
+    expect(withMemory.static).toBe(none.static);
+    expect(withMemory.dynamic).toContain("needs two parking spaces, has a cat");
   });
 
   it("changes the prefix per language and per brokerage, nothing else", () => {

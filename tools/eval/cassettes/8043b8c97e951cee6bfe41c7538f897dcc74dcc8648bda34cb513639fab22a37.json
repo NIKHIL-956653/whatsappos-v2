@@ -1,0 +1,35 @@
+{
+  "key": "8043b8c97e951cee6bfe41c7538f897dcc74dcc8648bda34cb513639fab22a37",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-22T01:58:32.386Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgGSuTDM23J65bTaVA7Nk",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "Will you be paying cash or using a mortgage?"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 554,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 13229,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 13,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

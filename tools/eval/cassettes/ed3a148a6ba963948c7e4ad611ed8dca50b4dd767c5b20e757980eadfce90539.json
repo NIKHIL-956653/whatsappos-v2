@@ -1,0 +1,38 @@
+{
+  "key": "ed3a148a6ba963948c7e4ad611ed8dca50b4dd767c5b20e757980eadfce90539",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-10-22T01:57:49.860Z",
+  "response": {
+    "model": "claude-haiku-5-5",
+    "id": "msg_011CgGSrHFj4WjK5UWZ6E8ya",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "- Lead wants 2BR in Dubai Marina, budget ~AED 2,500,000, cash buyer, move within a month.\n- Must-haves: 2 parking spaces; building must allow cats (lead has a cat).\n- Discussed Marina Gate 2: 2BR/3BA, 1,410 sqft, full sea view, 2 covered parking, AED 2,700,000, ready to move in. Lead: above budget.\n- Discussed Marina Gate 1: 2BR/2.5BA, 1,280 sqft, partial marina view, 1 covered parking, AED 2,350,000, vacant on transfer. Lead: \"better\"; leaning this way.\n- Viewing requested: Marina Gate 1, Sunday 4pm. Passed to agent; agent to confirm (not yet confirmed).\n- Open: Marina Gate 1 has only 1 parking vs. lead's 2 requirement; cat policy not yet confirmed for either building.\n- Open question from lead: is there a gym in the building (unanswered)."
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 938,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 346,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}
