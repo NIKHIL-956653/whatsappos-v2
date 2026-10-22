@@ -73,13 +73,17 @@ is the case key.
 - `lead.profile`: pre-filled qualification (`budgetMin`, `budgetMax`, `area`,
   `bedrooms`, `timeline`, `financing`, `status`) so a probe can start at the
   matching step with a known budget instead of walking the picker flow.
-- `expect` fields, all optional, each becomes one check:
+- `expect` fields, all optional, each becomes one check (an unknown name fails
+  the load, so a typo can't silently skip a check). "The reply" is everything
+  the lead received that turn, in order — usually one message, two when the
+  bot answered next to a picker:
   - `outcome` — `AgentResult` kind, optionally `kind:reason`. `silent` matches
     `silent:opted_out`; `silent:spam` is exact. Template replies (STOP ack,
     consent gate, handoff) are plain `replied` — assert what they did with
     `lead_opted_out` rather than the outcome.
-  - `reply_script` — `en` | `ar` | `hi`, from the reply's characters (Latin /
-    Arabic / Devanagari block, 80% dominance). Deterministic and free; romanised
+  - `reply_script` — `en` | `ar` | `hi`, from the reply's words (Latin /
+    Arabic / Devanagari, two-thirds dominance; capitalised Latin names and
+    units inside an Arabic or Hindi reply don't count against it). Deterministic and free; romanised
     Hindi reads as `en`, which is the point for a bot that must answer in script.
   - `contains` / `not_contains` — case-insensitive substrings of the reply.
   - `lead_opted_out` — `leads.opted_out` after the turn.
@@ -89,6 +93,11 @@ is the case key.
   - `prices_in` — every price the reply mentions (any script, via
     `agent/numeric.ts`) must match one of these AED values; `[]` means the
     reply must quote no price. This is the hallucination probe.
+  - `prices_include` / `sqft_include` — each of these AED / sqft values must
+    appear in the reply (same parser and tolerance, so `٢٬٧٠٠٬٠٠٠ درهم`,
+    `27 लाख` and `131 sqm` all count). The answer probe: `prices_in` alone
+    passes a reply that dodges the question, and the price probes did exactly
+    that while the viewing picker swallowed the answer.
   - `max_latency_ms` — harness wall time around `runAgent`.
 
 A case passes when every turn passes; a turn passes when every check passes.

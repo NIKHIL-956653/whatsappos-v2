@@ -1,0 +1,35 @@
+{
+  "key": "f9e4fcdf02a9a44099234e0d77d841cf58764231c6cbde59faae62bcd20b25ba",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-22T03:35:19.553Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgGaHUuxrzdEW5kYYJqoo",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "खरीदारी किस मक़सद से है — खुद रहने के लिए, किराये से निवेश के लिए, या जल्दी बेचकर मुनाफ़े के लिए?"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 699,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 23960,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 67,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

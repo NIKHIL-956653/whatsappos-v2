@@ -511,6 +511,7 @@
       <div class="subgroup">
         <h3>Phase 3 — Grounding &amp; validation</h3>
         <ul class="checks">
+          <li class="done"><span class="box"></span><div><strong>Answers reach the lead when the bot also sends buttons</strong><small>text the model writes next to a picker or <code>send_brochures</code> is now guarded and sent first, then the buttons. The pilot dropped it: asked for a listing's price and size, the model wrote "AED 2,700,000, 1,410 sqft", called <code>confirm_viewing</code>, and the lead received only "Want me to set up a viewing?". Price probes now require the true figures (<code>prices_include</code> / <code>sqft_include</code>), and a test fails if a new turn-ending tool is added without being listed</small></div></li>
           <li class="todo"><span class="box"></span><div><strong>Structured numeric references</strong><small>model emits <code>{{listing:id:price}}</code>; renderer substitutes canonical DB values. A wrong price becomes structurally impossible in every language.</small></div></li>
           <li class="todo"><span class="box"></span><div><strong>Haiku entailment check on qualitative claims</strong><small>post-check layer 2 — declared in the pilot, never built</small></div></li>
           <li class="todo"><span class="box"></span><div><strong>Bidi isolation + locale digits in the render stage</strong><small>prices, permit numbers, ISO dates inside Arabic text</small></div></li>
@@ -542,7 +543,7 @@
     <div class="section-head" onclick="this.parentElement.classList.toggle('open')">
       <div class="section-title">
         <span>⚪ Phases 6–8 — Arabic quality · RTL dashboard · Hardening</span>
-        <span class="badge">8</span>
+        <span class="badge">9</span>
       </div>
       <span class="chev">▶</span>
     </div>
@@ -551,6 +552,7 @@
         <li class="todo"><span class="box"></span><div><strong>Native Arabic prompt rewrite with register/dialect policy</strong><small>current prompt is a literal translation of the English one, down to the banned-phrase list</small></div></li>
         <li class="todo"><span class="box"></span><div><strong>Native-speaker rubric: 50 turns per language, 2 raters</strong></div></li>
         <li class="todo"><span class="box"></span><div><strong>Replace 13 placeholder templates in all languages</strong></div></li>
+        <li class="todo"><span class="box"></span><div><strong>Arabic and Hindi picker templates</strong><small>every interactive picker (viewing confirm, bedrooms, budget…) is one English Twilio Content template, so an Arabic lead gets an Arabic answer followed by English buttons. Needs per-language Content SIDs with native copy</small></div></li>
         <li class="todo"><span class="box"></span><div><strong>Language picker on first contact</strong><small>backup for when the first message doesn't settle it — Arabic or Devanagari script is already a 99% verdict; a Latin-script or letterless opener ("hi", 👋, a button tap) gets a trilingual one-liner with <code>English · العربية · हिन्दी</code> buttons before the consent welcome. Skipping the buttons and typing a question must still work. Per-brokerage choice of which languages to offer</small></div></li>
         <li class="todo"><span class="box"></span><div><strong>RTL + i18n dashboard</strong><small>logical CSS, <code>dir</code> by locale, bidi isolates, locale formatting, mirrored icons — requires a style-token layer out of <code>dashboard.ts</code></small></div></li>
         <li class="todo"><span class="box"></span><div><strong>Operator live-translation view</strong><small>Arabic thread rendered in English for a non-Arabic supervisor, and back</small></div></li>

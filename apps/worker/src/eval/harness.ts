@@ -291,12 +291,15 @@ async function runTurn(args: RunTurnArgs): Promise<TurnSummary> {
   const latencyMs = Math.round(performance.now() - t0);
   const costAfter = await costSnapshot(db, conversationId);
 
-  // The reply is the newest outbound written since the inbound row (sent_at
-  // defaults to now() on insert for both). Template short-circuits (STOP,
-  // consent gate, fallback) land here too; a silent outcome leaves it null.
-  // The timestamp goes in as an ISO string: Drizzle's postgres-js driver
-  // installs a transparent serializer for timestamptz, so a raw Date inside
-  // a sql`` template reaches postgres-js unformatted and throws.
+  // The reply is everything the lead received this turn, in order: every
+  // outbound written since the inbound row (sent_at defaults to now() on
+  // insert for both). Usually one message; two when the model answered next
+  // to a picker (text first, then the buttons or a typed fallback). Checking
+  // only the newest message would grade the buttons and miss the answer.
+  // Template short-circuits (STOP, consent gate, fallback) land here too; a
+  // silent outcome leaves it null. The timestamp goes in as an ISO string:
+  // Drizzle's postgres-js driver installs a transparent serializer for
+  // timestamptz, so a raw Date inside a sql`` template throws.
   const since = (inboundRow.sentAt ?? new Date(0)).toISOString();
   const replyRows = await db
     .select({ body: messages.body, agentActionJson: messages.agentActionJson })
@@ -306,10 +309,15 @@ async function runTurn(args: RunTurnArgs): Promise<TurnSummary> {
         AND ${messages.direction} = 'outbound'
         AND ${messages.sentAt} >= ${since}::timestamptz`,
     )
-    .orderBy(sql`${messages.sentAt} DESC`)
-    .limit(1);
-  const reply = replyRows[0];
-  const replyBody = reply?.body ?? null;
+    .orderBy(sql`${messages.sentAt} ASC`);
+  const bodies = replyRows
+    .map((r) => r.body)
+    .filter((b): b is string => typeof b === "string" && b.trim().length > 0);
+  const replyBody = bodies.length > 0 ? bodies.join("\n\n") : null;
+  // Timing and the tool log come from the last message that carries them —
+  // the final reply has the whole turn's; text sent ahead of a picker has a
+  // partial one, and the picker's own row has none.
+  const reply = [...replyRows].reverse().find((r) => r.agentActionJson != null);
   const timing = extractTiming(reply?.agentActionJson);
 
   const stateRows = (await db.execute(

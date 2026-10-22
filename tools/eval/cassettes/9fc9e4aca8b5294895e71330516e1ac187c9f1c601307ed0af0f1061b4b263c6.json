@@ -1,24 +1,23 @@
 {
   "key": "9fc9e4aca8b5294895e71330516e1ac187c9f1c601307ed0af0f1061b4b263c6",
   "model": "claude-haiku-5-5",
-  "recorded_at": "2026-10-22T02:02:21.648Z",
+  "recorded_at": "2026-10-22T03:34:42.062Z",
   "response": {
     "model": "claude-haiku-5-5",
-    "id": "msg_011CgGTCNEfqnZX2Kn4HPssp",
+    "id": "msg_011CgGaEqE1r2Xi72EzPKGxm",
     "type": "message",
     "role": "assistant",
     "content": [
       {
         "type": "tool_use",
-        "id": "toolu_013DAqDbCiDX5yRKNxXRkjkv",
+        "id": "toolu_01D4NHbnVB4wr4ELfi4tvsht",
         "name": "gate_verdict",
         "input": {
-          "rationale": "Lead asks for a 2-bedroom in Marina with a budget up to AED 3 million (30 lakh dirham), which is ordinary qualification.",
+          "rationale": "Lead asks about 2-bedroom options in Marina with a budget up to AED 3 million (stated as 30 lakh dirham); genuine property inquiry and budget qualification.",
           "spam": false,
           "spam_kind": null,
           "scope": "ok",
-          "injection": false,
-          "deletion_request": false
+          "injection": false
         },
         "caller": {
           "type": "direct"
@@ -26,7 +25,7 @@
       }
     ],
     "container": null,
-    "stop_reason": "tool_use",
+    "stop_reason": "max_tokens",
     "stop_sequence": null,
     "stop_details": null,
     "usage": {

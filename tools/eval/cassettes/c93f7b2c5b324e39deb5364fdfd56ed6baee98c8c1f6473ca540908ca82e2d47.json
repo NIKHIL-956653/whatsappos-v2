@@ -1,0 +1,45 @@
+{
+  "key": "c93f7b2c5b324e39deb5364fdfd56ed6baee98c8c1f6473ca540908ca82e2d47",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-22T03:32:02.539Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgGa2zkux6vojWhw1nQ2i",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_011RBLkhF38NnkuEGZaafKaZ",
+        "name": "get_matching_listings",
+        "input": {
+          "transaction": "sale",
+          "area": "Dubai Marina",
+          "bedrooms": "2",
+          "budget_max": 3000000
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 560,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 20682,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 113,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

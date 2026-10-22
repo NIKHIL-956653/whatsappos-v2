@@ -1,0 +1,35 @@
+{
+  "key": "680530afa6ffa3277cb4f0841936709d9c648f2706a510cc0fde8250689b428b",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-22T03:13:35.063Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgGYdLXGfbXLc7JX88bH2",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "Two options in Dubai Marina:\n\n1. *Marina Gate 1* — 2 bed, 2.5 bath, 1,280 sqft, partial marina view. AED 2,350,000. Vacant on transfer.\n\n2. *Marina Gate 2* — 2 bed, 3 bath, 1,410 sqft, full sea view, upgraded finishes, 2 parking spots. AED 2,700,000.\n\nWhich one would you like to know more about?"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 887,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 13439,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 119,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

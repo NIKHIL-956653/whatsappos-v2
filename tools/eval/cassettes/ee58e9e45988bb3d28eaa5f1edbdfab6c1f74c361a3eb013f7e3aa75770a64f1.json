@@ -1,0 +1,35 @@
+{
+  "key": "ee58e9e45988bb3d28eaa5f1edbdfab6c1f74c361a3eb013f7e3aa75770a64f1",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-22T03:29:55.988Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgGZskmnX1hDHuTozdrSv",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "Cash or mortgage?"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 548,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 13439,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 7,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

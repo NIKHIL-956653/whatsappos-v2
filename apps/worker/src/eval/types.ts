@@ -96,6 +96,16 @@ export interface EvalExpectation {
    * list means the reply must mention no price at all.
    */
   prices_in?: number[];
+  /**
+   * Answer probe: each of these AED values must appear in the reply, in any
+   * digit script or unit style (same parser and tolerance as the guard).
+   * `prices_in` alone passes a reply that mentions no price at all — the
+   * Phase 2 price probes passed exactly that way while the viewing picker
+   * swallowed the answer.
+   */
+  prices_include?: number[];
+  /** Each of these areas, in sqft, must appear in the reply (sqm converted). */
+  sqft_include?: number[];
   max_latency_ms?: number;
 }
 
