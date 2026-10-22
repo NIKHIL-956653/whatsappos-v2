@@ -33,6 +33,13 @@ export interface GroundingRecord {
   /** Building name when the tool returned one; the numeric guard checks it. */
   building?: string | null;
   /**
+   * Area/community exactly as the tool returned it ("Jumeirah Beach
+   * Residence"). Phase 4B found the gap: the checker flagged a TRUE "Bahar
+   * is in JBR" because no field carried the area — the location was only in
+   * the DB, never in the evidence.
+   */
+  area?: string | null;
+  /**
    * Qualitative evidence for the entailment check (Phase 3 layer 2): the
    * listing description, and amenities/parking/furnishing when the tool
    * returned them (get_listing_details does; search rows carry description
@@ -73,6 +80,7 @@ export function groundingRecordsFromToolOutput(out: unknown): GroundingRecord[] 
       refNo: str(l.ref_no ?? l.refNo),
       name: str(l.title),
       building: str(l.building),
+      area: str(l.area),
       description: str(l.description),
       amenities: l.amenities == null ? null : JSON.stringify(l.amenities),
       parkingSpaces: num(l.parking_spaces ?? l.parkingSpaces),
@@ -104,6 +112,7 @@ export function groundingRecordsFromToolOutput(out: unknown): GroundingRecord[] 
         refNo: null,
         name: str(pr.project_name ?? pr.projectName),
         building: str(pr.project_name ?? pr.projectName),
+        area: str(pr.area),
         priceAed: num(pr.starting_price_aed ?? pr.startingPriceAed),
         sqft: null,
         bedrooms: str(pr.bedroom_options ?? pr.bedroomOptions),

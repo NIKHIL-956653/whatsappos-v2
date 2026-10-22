@@ -39,6 +39,7 @@ const mg1: GroundingRecord = {
   refNo: "DSR-MG1-2BR-001",
   name: "Marina Gate 1 — 2 Bedroom",
   building: "Marina Gate 1",
+  area: "Dubai Marina",
   description: "Partial marina view, fully fitted kitchen, covered parking, vacant on transfer.",
   amenities: '{"gym":true,"pool":true,"concierge":true,"beach_access":false}',
   parkingSpaces: 1,
@@ -79,6 +80,10 @@ describe("entailment (Phase 3 layer 2)", () => {
     expect(ev).toContain("bathrooms: 2.5");
     expect(ev).toContain("sqft: 1280");
     expect(ev).toContain("price_aed: 2350000");
+    // Phase 4B's false positive: a TRUE "Bahar is in JBR" was flagged
+    // because no evidence field carried the area. Location ships too.
+    expect(ev).toContain("area: Dubai Marina");
+    expect(ev).toContain("building: Marina Gate 1");
     expect(ev).not.toContain("R-2");
     expect(entailmentApplies([mg1], "A reply long enough to be worth checking, yes.")).toBe(true);
     expect(entailmentApplies([bare], "A reply long enough to be worth checking, yes.")).toBe(false);
