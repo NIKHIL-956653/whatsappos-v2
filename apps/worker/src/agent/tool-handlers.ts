@@ -26,6 +26,7 @@ import {
   notifyOperationalAlert,
   resolveBrokerageRouting,
 } from "../lib/notifications";
+import { hybridSearchListings } from "../lib/retrieval";
 import { sendWhatsAppTwoPhase } from "../lib/twilio";
 
 /**
@@ -118,19 +119,15 @@ export const TOOL_HANDLERS: Record<string, ToolHandler> = {
   search_listings_semantic: async (input, ctx) => {
     const { query } = input as { query: string };
     if (!query || query.length === 0) return { error: "query_required" };
-    // Embedding lookup happens in Stage 5 when whisper/vision land. For now,
-    // fall back to LIKE on title + description so the tool is usable end-to-end.
-    const pattern = `%${query.replace(/[%_]/g, "\\$&")}%`;
-    const rows = await ctx.db
-      .select()
-      .from(listings)
-      .where(
-        sql`${listings.brokerageId} = ${ctx.agentContext.brokerageId}
-            AND ${listings.status} = 'active'
-            AND (${listings.title} ILIKE ${pattern} OR ${listings.description} ILIKE ${pattern} OR ${listings.area} ILIKE ${pattern})`,
-      )
-      .limit(5);
-    return { listings: rows.map(({ embedding: _e, ...rest }) => rest) };
+    // Phase 4B: the vector search the tool description always promised.
+    // Shipped as an ILIKE stub, which meant an Arabic or Hindi query matched
+    // nothing (listing text is English). Now pgvector cosine + pg_trgm
+    // word_similarity, fused with RRF — see lib/retrieval.ts.
+    return hybridSearchListings(ctx.db, ctx.log, {
+      brokerageId: ctx.agentContext.brokerageId,
+      query,
+      limit: 5,
+    });
   },
 
   get_matching_off_plan: async (input, ctx) => {
