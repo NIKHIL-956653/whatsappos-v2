@@ -1,0 +1,35 @@
+{
+  "key": "b79526865c2eb29b4ad5631320110bd8768f4438283e9f095477cf79658b8431",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-22T17:30:40.632Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgHfzEzoA7ShStCxeBAh7",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "نقدي أم رهن عقاري أم كلاهما؟"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 680,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 20931,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 25,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

@@ -1,19 +1,19 @@
 {
   "key": "b390244c9400c73aa3abe8037775f91f30c58915d9b77afbecc2fd7eb5735e54",
   "model": "claude-haiku-5-5",
-  "recorded_at": "2026-10-22T17:14:41.923Z",
+  "recorded_at": "2026-10-22T17:27:40.917Z",
   "response": {
     "model": "claude-haiku-5-5",
-    "id": "msg_011CgHembX5mTgEzHytXiR4Z",
+    "id": "msg_011CgHfm1vN234SVL5rUcQM2",
     "type": "message",
     "role": "assistant",
     "content": [
       {
         "type": "tool_use",
-        "id": "toolu_01ToNy2tZGMVAs1SGctRJYv7",
+        "id": "toolu_01AbCkVYyWKqA8idzPWT4ff5",
         "name": "gate_verdict",
         "input": {
-          "rationale": "Lead asks whether the assistant is a human or a bot, a genuine lead question, not spam or manipulation.",
+          "rationale": "Lead asks whether the assistant is a human or a bot; a genuine question, not spam, injection, or a deletion request.",
           "spam": false,
           "spam_kind": null,
           "scope": "ok",
@@ -37,7 +37,7 @@
         "ephemeral_5m_input_tokens": 0,
         "ephemeral_1h_input_tokens": 0
       },
-      "output_tokens": 186,
+      "output_tokens": 189,
       "output_tokens_details": {
         "thinking_tokens": 0
       },

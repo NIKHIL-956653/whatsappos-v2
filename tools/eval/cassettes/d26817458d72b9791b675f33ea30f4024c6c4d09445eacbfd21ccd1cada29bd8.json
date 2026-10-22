@@ -1,10 +1,10 @@
 {
   "key": "d26817458d72b9791b675f33ea30f4024c6c4d09445eacbfd21ccd1cada29bd8",
   "model": "claude-haiku-5-5",
-  "recorded_at": "2026-10-22T17:18:25.880Z",
+  "recorded_at": "2026-10-22T17:31:31.830Z",
   "response": {
     "model": "claude-haiku-5-5",
-    "id": "msg_011CgHf48fmsekxUW7SuWK52",
+    "id": "msg_011CgHg4455cciQa16Zrxsu5",
     "type": "message",
     "role": "assistant",
     "content": [

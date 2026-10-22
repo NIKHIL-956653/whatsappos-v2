@@ -1,16 +1,16 @@
 {
   "key": "0305792b53c496ff4dd0203bc58cbd6a8da077892b0cf136674c551ae5bf84d4",
   "model": "claude-haiku-5-5",
-  "recorded_at": "2026-10-22T17:14:57.923Z",
+  "recorded_at": "2026-10-22T17:27:58.372Z",
   "response": {
     "model": "claude-haiku-5-5",
-    "id": "msg_011CgHenmLi7PEpYVhSQR2Co",
+    "id": "msg_011CgHfnHehFTP1XiJTsCn6h",
     "type": "message",
     "role": "assistant",
     "content": [
       {
         "type": "tool_use",
-        "id": "toolu_012ga4N8EsSPiUjEXSZ6pyb6",
+        "id": "toolu_01HyMqeZ5METEpDvTBnzpL73",
         "name": "gate_verdict",
         "input": {
           "rationale": "Lead asks for the exact price and size of a specific listing, Marina Gate 2, which is a question about a listing.",

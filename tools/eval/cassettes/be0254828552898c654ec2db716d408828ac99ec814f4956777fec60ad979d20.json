@@ -1,0 +1,35 @@
+{
+  "key": "be0254828552898c654ec2db716d408828ac99ec814f4956777fec60ad979d20",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-22T17:28:36.320Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgHfq12ukGvcnFui5uNty",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "You mentioned 2 parking spaces and a cat-friendly building. We've confirmed Marina Gate 1 has 1 covered parking spot, so it's worth raising the parking question with the agent — and we haven't confirmed the cat policy yet, so that's a good one to check at the viewing too."
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1025,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 13685,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 68,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

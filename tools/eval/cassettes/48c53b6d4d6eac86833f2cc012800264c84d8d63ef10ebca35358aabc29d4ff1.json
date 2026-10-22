@@ -1,16 +1,16 @@
 {
   "key": "48c53b6d4d6eac86833f2cc012800264c84d8d63ef10ebca35358aabc29d4ff1",
   "model": "claude-sonnet-4-6",
-  "recorded_at": "2026-10-22T17:17:59.632Z",
+  "recorded_at": "2026-10-22T17:31:01.930Z",
   "response": {
     "model": "claude-sonnet-4-6",
-    "id": "msg_011CgHf1igqRGtsx7gNJJo37",
+    "id": "msg_011CgHg1aCUmSnoZMoXjhSG7",
     "type": "message",
     "role": "assistant",
     "content": [
       {
         "type": "tool_use",
-        "id": "toolu_01KUgFc9rMDrPN7CXa2ymMWK",
+        "id": "toolu_01Uwx8wcydwfKWkKRkV4eCY9",
         "name": "get_matching_listings",
         "input": {
           "area": "Dubai Marina",

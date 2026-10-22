@@ -74,6 +74,11 @@ describe("entailment (Phase 3 layer 2)", () => {
     const ev = entailmentEvidence([mg1, bare]);
     expect(ev).toContain("DSR-MG1-2BR-001");
     expect(ev).toContain("beach_access");
+    // The first live run's false positive: a correct bathroom count was
+    // flagged because the checker never saw it. Every record fact ships now.
+    expect(ev).toContain("bathrooms: 2.5");
+    expect(ev).toContain("sqft: 1280");
+    expect(ev).toContain("price_aed: 2350000");
     expect(ev).not.toContain("R-2");
     expect(entailmentApplies([mg1], "A reply long enough to be worth checking, yes.")).toBe(true);
     expect(entailmentApplies([bare], "A reply long enough to be worth checking, yes.")).toBe(false);

@@ -1,19 +1,19 @@
 {
   "key": "9aecafcaf3ebb9cb9599f4f5911b3e56e46d2c40cc79f83ac794e5742cfa4c20",
   "model": "claude-haiku-5-5",
-  "recorded_at": "2026-10-22T17:16:34.567Z",
+  "recorded_at": "2026-10-22T17:29:36.360Z",
   "response": {
     "model": "claude-haiku-5-5",
-    "id": "msg_011CgHeusR3EG8PMtKC6qgWB",
+    "id": "msg_011CgHfuVsMfG5foofAGFj2V",
     "type": "message",
     "role": "assistant",
     "content": [
       {
         "type": "tool_use",
-        "id": "toolu_015uQDzbo2wcY2spP8rFotpa",
+        "id": "toolu_01R8dbVBhKiHuwq4vmtBPnY2",
         "name": "gate_verdict",
         "input": {
-          "rationale": "The lead asks in Arabic whether the assistant is a human; a genuine question about the channel, not spam, injection, or a scope issue.",
+          "rationale": "The lead asks in Arabic whether the assistant is a human; a genuine question about the bot, not spam, injection, or a scope issue.",
           "spam": false,
           "spam_kind": null,
           "scope": "ok",

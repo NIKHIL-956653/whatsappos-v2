@@ -1,0 +1,46 @@
+{
+  "key": "cd80fe89becade9cc007831d3b2859a6daafe8c48d17af5e49dc988a3fabae20",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-22T17:30:52.055Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgHfzsDP3Q8iYvWZpRwJX",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "عندنا خيار واحد حالياً في JBR:\n\n*Bahar 4* — 3 غرف نوم، 4 حمامات، {{listing:DSR-BAHAR-3BR-003:sqft}} قدم مربع. إطلالة بحرية كاملة ومارينا، وصول مباشر للشاطئ، موقفان، chiller مجاني. {{listing:DSR-BAHAR-3BR-003:price}}."
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01WMvyGS9F81pDYJHGdcNjQP",
+        "name": "confirm_viewing",
+        "input": {
+          "listing_name": "Bahar 4"
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 873,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 20931,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 194,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}
