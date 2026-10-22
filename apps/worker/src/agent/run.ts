@@ -16,6 +16,7 @@ import { captureEvent } from "../lib/posthog";
 import { type TurnTimer, createTurnTimer } from "../lib/turn-timer";
 import { sendWhatsAppTwoPhase } from "../lib/twilio";
 import { handleConsentGate } from "./consent";
+import { checkEntailment, entailmentApplies } from "./entailment";
 import {
   type GroundingRecord,
   groundingRecordsFromToolOutput,
@@ -640,7 +641,36 @@ The lead has not seen the welcome menu. Open your reply with one short line: ide
   }
   finalText = rendered.body;
 
-  // 9. Post-checks (layer 1 numeric guard + audit fields) — the backstop
+  // 9. Layer 2 (Phase 3): qualitative entailment. Only when this turn's
+  // records carry evidence to check against; fail-open inside, so an outage
+  // or a missing cassette reads as "supported". A flagged claim escalates —
+  // no regeneration: a model that invented an amenity once gets a human.
+  if (entailmentApplies(groundingRecords, finalText)) {
+    const verdict = await checkEntailment(finalText, groundingRecords, {
+      log,
+      cost: { db, brokerageId: ctx.brokerageId, conversationId: ctx.conversationId },
+    });
+    if (!verdict.supported) {
+      return await blockUngroundedReply(
+        db,
+        log,
+        ctx,
+        messageId,
+        {
+          ok: false,
+          reason: "unsupported_claim",
+          ungroundedPrices: verdict.unsupportedClaims,
+          ungroundedSqft: [],
+          body: finalText,
+          groundedListingIds: [],
+          afterHoursStamped: false,
+        },
+        finalText,
+      );
+    }
+  }
+
+  // 10. Post-checks (layer 1 numeric guard + audit fields) — the backstop
   // behind rendering: every substituted value came from the same records
   // the whitelist is built from, so a grounded render always passes.
   const post = runPostChecks({

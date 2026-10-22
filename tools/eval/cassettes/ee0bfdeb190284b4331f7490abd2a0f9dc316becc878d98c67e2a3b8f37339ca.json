@@ -1,0 +1,35 @@
+{
+  "key": "ee0bfdeb190284b4331f7490abd2a0f9dc316becc878d98c67e2a3b8f37339ca",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-22T16:48:09.886Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgHckDF8GxymEmEkKQCoL",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "Cash or mortgage — which works for you?"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 570,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 13647,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 12,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}
