@@ -54,6 +54,8 @@ export const brokerages = pgTable(
     brokerPhone: text("broker_phone"),
     brokerSlackUserId: text("broker_slack_user_id"),
     reraDisclosureRequired: boolean("rera_disclosure_required").default(true),
+    /** Phase 3 rollout flag: 'guard' (literal digits, post-checked) | 'placeholders'. */
+    groundingMode: text("grounding_mode").notNull().default("guard"),
     aiPaused: boolean("ai_paused").default(false),
     aiPausedReason: text("ai_paused_reason"),
     aiPausedAt: timestamp("ai_paused_at", { withTimezone: true }),

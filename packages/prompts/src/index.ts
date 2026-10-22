@@ -26,3 +26,22 @@ export const SYSTEM_PROMPTS: Record<"en" | "ar" | "hi", string> = {
   ar: SYSTEM_PROMPT_AR,
   hi: SYSTEM_PROMPT_HI,
 };
+
+/**
+ * The {{numbers_policy}} block per grounding mode (Phase 3, Option B):
+ * "guard" is the pilot behaviour — literal digits, post-checked; in
+ * "placeholders" the model writes {{listing:ref:price}} and render
+ * substitutes DB truth, so an uninvited number can't exist. Per-brokerage
+ * via brokerages.grounding_mode, resolved in agent/prompts.ts.
+ */
+export type GroundingMode = "guard" | "placeholders";
+const policy = (name: string): string =>
+  readFileSync(join(here, "numbers-policy", name), "utf-8").trim();
+export const NUMBERS_POLICY: Record<GroundingMode, Record<"en" | "ar" | "hi", string>> = {
+  guard: { en: policy("guard-en.md"), ar: policy("guard-ar.md"), hi: policy("guard-hi.md") },
+  placeholders: {
+    en: policy("placeholders-en.md"),
+    ar: policy("placeholders-ar.md"),
+    hi: policy("placeholders-hi.md"),
+  },
+};

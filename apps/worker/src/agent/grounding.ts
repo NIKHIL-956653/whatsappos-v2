@@ -30,6 +30,8 @@ export interface GroundingRecord {
   refNo?: string | null;
   /** Listing title or project name. */
   name?: string | null;
+  /** Building name when the tool returned one; the numeric guard checks it. */
+  building?: string | null;
   /** Listing price, or the project's starting price, in whole AED. */
   priceAed?: number | null;
   sqft?: number | null;
@@ -60,6 +62,7 @@ export function groundingRecordsFromToolOutput(out: unknown): GroundingRecord[] 
       id: String(l.id),
       refNo: str(l.ref_no ?? l.refNo),
       name: str(l.title),
+      building: str(l.building),
       priceAed: num(l.priceAed ?? l.price_aed),
       sqft: num(l.sqft),
       bedrooms: str(l.bedrooms),
@@ -86,6 +89,7 @@ export function groundingRecordsFromToolOutput(out: unknown): GroundingRecord[] 
         id: String(pr.id),
         refNo: null,
         name: str(pr.project_name ?? pr.projectName),
+        building: str(pr.project_name ?? pr.projectName),
         priceAed: num(pr.starting_price_aed ?? pr.startingPriceAed),
         sqft: null,
         bedrooms: str(pr.bedroom_options ?? pr.bedroomOptions),

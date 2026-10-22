@@ -174,4 +174,6 @@ export interface AgentContextBrokerage {
   timezone: string;
   defaultLanguage: Language;
   consentMode: "always" | "after_hours" | "off";
+  /** Phase 3: how listing facts reach replies — see NUMBERS_POLICY in @whatsappos/prompts. */
+  groundingMode: "guard" | "placeholders";
 }

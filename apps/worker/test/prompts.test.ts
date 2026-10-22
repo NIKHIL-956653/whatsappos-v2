@@ -60,6 +60,7 @@ function ctx(overrides: Partial<AgentContext> = {}): AgentContext {
       timezone: "Asia/Dubai",
       defaultLanguage: "en",
       consentMode: "always",
+      groundingMode: "guard",
     },
     ...overrides,
   };
@@ -152,6 +153,20 @@ describe("buildSystemPrompt", () => {
     });
     expect(withMemory.static).toBe(none.static);
     expect(withMemory.dynamic).toContain("needs two parking spaces, has a cat");
+  });
+
+  it("swaps the numbers policy with the brokerage's grounding mode", () => {
+    const guard = buildSystemPrompt({ ctx: ctx(), now: NOW });
+    const placeholders = buildSystemPrompt({
+      ctx: ctx({ brokerageInfo: { ...ctx().brokerageInfo, groundingMode: "placeholders" } }),
+      now: NOW,
+    });
+    expect(guard.static).toContain("ALWAYS write prices in full notation");
+    expect(guard.static).not.toContain("{{listing:DSR-MG2-2BR-002:price}}");
+    expect(placeholders.static).toContain("{{listing:DSR-MG2-2BR-002:price}}");
+    expect(placeholders.static).not.toContain("ALWAYS write prices in full notation");
+    // The per-turn block is identical — the policy lives in the cached prefix.
+    expect(placeholders.dynamic).toBe(guard.dynamic);
   });
 
   it("changes the prefix per language and per brokerage, nothing else", () => {

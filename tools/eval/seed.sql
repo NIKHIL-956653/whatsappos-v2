@@ -11,6 +11,11 @@ INSERT INTO brokerages (id, slug, name, twilio_phone_number, rera_permit, timezo
 VALUES ('00000000-0000-0000-0000-000000000001', 'dubai-sky-realty', 'Dubai Sky Realty', 'whatsapp:+14155238886', '12345', 'Asia/Dubai', 'en', 'always', '+971500000000', true, 10.00, 1.00, 'whatsapp')
 ON CONFLICT (id) DO NOTHING;
 
+-- Phase 3: the demo brokerage runs in placeholder mode so every eval run
+-- exercises grounded rendering end to end (real brokerages default 'guard').
+UPDATE brokerages SET grounding_mode = 'placeholders'
+ WHERE id = '00000000-0000-0000-0000-000000000001';
+
 INSERT INTO agents (id, brokerage_id, name, phone, notification_channel, languages, active) VALUES
 ('00000000-0000-0000-0000-00000000a001', '00000000-0000-0000-0000-000000000001', 'Pranav Sharma', '+971500000001', 'whatsapp', '{en,hi}', true),
 ('00000000-0000-0000-0000-00000000a002', '00000000-0000-0000-0000-000000000001', 'Layla Al-Mansouri', '+971500000002', 'whatsapp', '{en,ar}', true),

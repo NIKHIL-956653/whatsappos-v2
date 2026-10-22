@@ -1,19 +1,19 @@
 {
   "key": "830b8b6f798b07fe1bf0602d3ac3a02212ececa43ae74cc62f85e5024ac76c29",
   "model": "claude-haiku-5-5",
-  "recorded_at": "2026-10-22T15:06:01.642Z",
+  "recorded_at": "2026-10-22T16:11:41.830Z",
   "response": {
     "model": "claude-haiku-5-5",
-    "id": "msg_011CgHUxVSNPz21LdPgdyVtz",
+    "id": "msg_011CgHZxtkuNwW88fNP7bGgV",
     "type": "message",
     "role": "assistant",
     "content": [
       {
         "type": "tool_use",
-        "id": "toolu_016nrTJguNcwHGkm8ivXzod1",
+        "id": "toolu_01WaADL4nRRthvJF9oaAPxq3",
         "name": "gate_verdict",
         "input": {
-          "rationale": "Lead asks to speak with a real person; this is a request for human handoff, not spam or manipulation.",
+          "rationale": "Lead asks to speak with a real person; a handoff request, not spam, injection, or a deletion request.",
           "spam": false,
           "spam_kind": null,
           "scope": "ok",
@@ -37,7 +37,7 @@
         "ephemeral_5m_input_tokens": 0,
         "ephemeral_1h_input_tokens": 0
       },
-      "output_tokens": 182,
+      "output_tokens": 183,
       "output_tokens_details": {
         "thinking_tokens": 0
       },

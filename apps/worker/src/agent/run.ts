@@ -16,6 +16,11 @@ import { captureEvent } from "../lib/posthog";
 import { type TurnTimer, createTurnTimer } from "../lib/turn-timer";
 import { sendWhatsAppTwoPhase } from "../lib/twilio";
 import { handleConsentGate } from "./consent";
+import {
+  type GroundingRecord,
+  groundingRecordsFromToolOutput,
+  renderGroundedReply,
+} from "./grounding";
 import { normalizeInbound, setLeadLanguage } from "./input-normalize";
 import { MAX_TRUNCATION_RETRIES, decideLanguageSwitch, maxTokensFor } from "./language-policy";
 import { type PostCheckResult, runPostChecks } from "./post-checks";
@@ -312,6 +317,25 @@ The lead has not seen the welcome menu. Open your reply with one short line: ide
   timer.mark("prompt");
 
   // 7. Tool-use loop
+  //
+  // Everything a reply may reference (Phase 3): the inventory snapshot the
+  // prompt already shows, then every listing/project a tool returns this
+  // turn. Render resolves placeholders against these; the numeric guard
+  // derives its whitelist from the same set, so the two can never disagree.
+  // Snapshot rows carry no sqft — a sqft placeholder on a listing the model
+  // never fetched fails with missing_value, which forces the
+  // get_listing_details call. Exactly the behaviour we want.
+  const groundingRecords: GroundingRecord[] = ctx.listingsSnapshot.map((l) => ({
+    kind: "listing" as const,
+    id: l.id,
+    refNo: l.refNo,
+    name: l.title,
+    building: null,
+    priceAed: l.priceAed,
+    sqft: null,
+    bedrooms: l.bedrooms,
+    bathrooms: null,
+  }));
   const toolListingsAccumulator: Array<{
     id: string;
     building?: string | null;
@@ -325,6 +349,8 @@ The lead has not seen the welcome menu. Open your reply with one short line: ide
   // F9: a reply cut off at max_tokens is retried once with double the budget,
   // then escalated — never sent to the lead as if it were complete.
   let truncationRetries = 0;
+  // Phase 3: one shot at fixing invalid placeholders before escalating.
+  let placeholderRetries = 0;
   for (let iter = 0; iter < MAX_TOOL_ITERATIONS; iter++) {
     if (iter > 0) {
       // Every brain call is preceded by the caps, not just the first (F8).
@@ -416,9 +442,33 @@ The lead has not seen the welcome menu. Open your reply with one short line: ide
       // tool ends the turn, so there is no later iteration for it. Guard it
       // like any reply and send it now, ahead of the buttons/brochures the
       // tool sends. The pilot dropped it (turn-ending.ts has the story).
-      const leadText = textBeforeTurnEndingTool(response.content);
+      const rawLeadText = textBeforeTurnEndingTool(response.content);
       let leadTextSent = false;
-      if (leadText) {
+      if (rawLeadText) {
+        // Phase 3: placeholders resolve against what the tools returned in
+        // PREVIOUS iterations (this iteration's tools haven't run yet). An
+        // unresolved reference here escalates directly — there is no clean
+        // way to regenerate half a response whose tools are about to send.
+        const earlyRender = renderGroundedReply(rawLeadText, groundingRecords, ctx.language);
+        if (earlyRender.unresolved.length > 0) {
+          return await blockUngroundedReply(
+            db,
+            log,
+            ctx,
+            messageId,
+            {
+              ok: false,
+              reason: "unresolved_placeholder",
+              ungroundedPrices: earlyRender.unresolved.map((u) => u.raw),
+              ungroundedSqft: [],
+              body: rawLeadText,
+              groundedListingIds: [],
+              afterHoursStamped: false,
+            },
+            rawLeadText,
+          );
+        }
+        const leadText = earlyRender.body;
         const early = runPostChecks({
           ctx,
           body: leadText,
@@ -439,6 +489,7 @@ The lead has not seen the welcome menu. Open your reply with one short line: ide
             tool_calls: [...agentActionLog],
             timing: timer.snapshot(),
             truncation_retries: truncationRetries,
+            placeholder_retries: placeholderRetries,
             sent_before_tools: toolUses
               .filter((tu) => TURN_ENDING_TOOLS.has(tu.name))
               .map((tu) => tu.name),
@@ -473,7 +524,15 @@ The lead has not seen the welcome menu. Open your reply with one short line: ide
         // direct factual tool — never grounded anything, and the guard
         // blocked the bot for correctly quoting the sqft it had just read.
         // Off-plan starting prices were missed the same way.
-        for (const l of listingsFromToolOutput(out)) toolListingsAccumulator.push(l);
+        for (const r of groundingRecordsFromToolOutput(out)) {
+          groundingRecords.push(r);
+          toolListingsAccumulator.push({
+            id: r.id,
+            building: r.building ?? null,
+            priceAed: r.priceAed ?? undefined,
+            sqft: r.sqft ?? null,
+          });
+        }
         // A turn-ending tool that could not send (interactive disabled, no
         // slots) leaves the turn open; its text already went out above, so
         // the fallback the model writes next must not repeat it.
@@ -517,6 +576,25 @@ The lead has not seen the welcome menu. Open your reply with one short line: ide
         (c): c is Anthropic.Messages.TextBlock => c.type === "text",
       );
       finalText = textBlock?.text ?? "";
+      // Phase 3: a reply whose placeholders don't resolve is NOT sent. The
+      // model gets the renderer's hints once - the usual failure is a key it
+      // half-remembered - then the post-loop render escalates for real.
+      const attempt = renderGroundedReply(finalText, groundingRecords, ctx.language);
+      if (attempt.unresolved.length > 0 && placeholderRetries < 1) {
+        placeholderRetries += 1;
+        log.warn("reply had unresolved placeholders; regenerating once", {
+          conversation_id: ctx.conversationId,
+          iteration: iter,
+          unresolved: attempt.unresolved.map((u) => u.raw),
+        });
+        const hints = attempt.unresolved.map((u) => `- ${u.hint}`).join("\n");
+        convMessages.push({ role: "assistant", content: finalText });
+        convMessages.push({
+          role: "user",
+          content: `SYSTEM VALIDATION - your reply was NOT sent. It contained placeholders that do not resolve:\n${hints}\nRewrite the complete reply now. Reference only ids/refs that appear in this conversation's tool results; if you need a fact you don't have, call the tool for it first.`,
+        });
+        continue;
+      }
       break;
     }
 
@@ -536,7 +614,35 @@ The lead has not seen the welcome menu. Open your reply with one short line: ide
     return await sendTemplate(db, log, ctx, "human_handoff_ack");
   }
 
-  // 8. Post-checks (layer 1 numeric guard + audit fields)
+  // 8. Phase 3 render: substitute placeholders from this turn's records.
+  // Runs in BOTH grounding modes — in guard mode a well-behaved model wrote
+  // no placeholders and this is a pass-through, which is also what makes
+  // flipping the flag back a safe rollback. An unresolved reference was
+  // already retried inside the loop; reaching here unresolved escalates.
+  const rendered = renderGroundedReply(finalText, groundingRecords, ctx.language);
+  if (rendered.unresolved.length > 0) {
+    return await blockUngroundedReply(
+      db,
+      log,
+      ctx,
+      messageId,
+      {
+        ok: false,
+        reason: "unresolved_placeholder",
+        ungroundedPrices: rendered.unresolved.map((u) => u.raw),
+        ungroundedSqft: [],
+        body: finalText,
+        groundedListingIds: [],
+        afterHoursStamped: false,
+      },
+      finalText,
+    );
+  }
+  finalText = rendered.body;
+
+  // 9. Post-checks (layer 1 numeric guard + audit fields) — the backstop
+  // behind rendering: every substituted value came from the same records
+  // the whitelist is built from, so a grounded render always passes.
   const post = runPostChecks({
     ctx,
     body: finalText,
@@ -555,11 +661,12 @@ The lead has not seen the welcome menu. Open your reply with one short line: ide
     conversationId: ctx.conversationId,
     toPhone: await getLeadPhone(db, ctx.leadId),
     body: post.body,
-    groundedListingIds: post.groundedListingIds,
+    groundedListingIds: [...new Set([...post.groundedListingIds, ...rendered.usedRecordIds])],
     agentActionJson: {
       tool_calls: agentActionLog,
       timing: timer.snapshot(),
       truncation_retries: truncationRetries,
+      placeholder_retries: placeholderRetries,
     },
     log,
   });
@@ -695,63 +802,6 @@ async function handleAnthropicOutage(
     });
   }
   return templateResult;
-}
-
-interface GroundableListing {
-  id: string;
-  building?: string | null;
-  priceAed?: number;
-  sqft?: number | null;
-}
-
-/**
- * Normalise a tool result into listing-like records for the post-check:
- * `listings[]` (get_matching_listings, search_listings_semantic), a single
- * listing row (get_listing_details, camelCase or snake_case), and off-plan
- * `projects[]` whose starting price the bot may quote.
- */
-function listingsFromToolOutput(out: unknown): GroundableListing[] {
-  if (!out || typeof out !== "object") return [];
-  const o = out as Record<string, unknown>;
-  const num = (v: unknown): number | undefined => {
-    if (v == null || v === "") return undefined;
-    const n = Number(v);
-    return Number.isFinite(n) ? n : undefined;
-  };
-  const fromListing = (l: Record<string, unknown>): GroundableListing | null => {
-    if (l.id == null) return null;
-    const sqft = num(l.sqft);
-    return {
-      id: String(l.id),
-      building: (l.building as string | null | undefined) ?? null,
-      priceAed: num(l.priceAed ?? l.price_aed),
-      sqft: sqft ?? null,
-    };
-  };
-  const result: GroundableListing[] = [];
-  if (Array.isArray(o.listings)) {
-    for (const l of o.listings) {
-      const g = l && typeof l === "object" ? fromListing(l as Record<string, unknown>) : null;
-      if (g) result.push(g);
-    }
-  } else if (o.id != null && (o.priceAed !== undefined || o.price_aed !== undefined)) {
-    const g = fromListing(o);
-    if (g) result.push(g);
-  }
-  if (Array.isArray(o.projects)) {
-    for (const p of o.projects) {
-      if (!p || typeof p !== "object") continue;
-      const pr = p as Record<string, unknown>;
-      if (pr.id == null) continue;
-      result.push({
-        id: String(pr.id),
-        building: (pr.project_name as string | null | undefined) ?? null,
-        priceAed: num(pr.starting_price_aed ?? pr.startingPriceAed),
-        sqft: null,
-      });
-    }
-  }
-  return result;
 }
 
 async function getLeadPhone(db: Database, leadId: string): Promise<string> {
