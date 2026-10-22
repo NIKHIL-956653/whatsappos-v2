@@ -1,20 +1,20 @@
 {
   "key": "71610e4d3d2351328c1e5002ea211d8695fb23518b2223ae2f2e5038c363e909",
   "model": "claude-sonnet-4-6",
-  "recorded_at": "2026-10-22T16:13:52.899Z",
+  "recorded_at": "2026-10-22T16:50:10.303Z",
   "response": {
     "model": "claude-sonnet-4-6",
-    "id": "msg_011CgHa8GdYYvMt7fneJ6pfn",
+    "id": "msg_011CgHctx6ZRizSF4qKEek2p",
     "type": "message",
     "role": "assistant",
     "content": [
       {
         "type": "text",
-        "text": "मैं अभी यह डिटेल्स निकालता हूँ।"
+        "text": "आपके लिए डिटेल्स ले आता हूँ।"
       },
       {
         "type": "tool_use",
-        "id": "toolu_01CP46YzeEzP6wdTJvPm88Ek",
+        "id": "toolu_01VpBuSYRz8bZcWYXDV94AXz",
         "name": "get_matching_listings",
         "input": {
           "transaction": "sale",
@@ -39,7 +39,7 @@
         "ephemeral_5m_input_tokens": 24165,
         "ephemeral_1h_input_tokens": 0
       },
-      "output_tokens": 137,
+      "output_tokens": 135,
       "service_tier": "standard",
       "inference_geo": "global",
       "speed": "standard"

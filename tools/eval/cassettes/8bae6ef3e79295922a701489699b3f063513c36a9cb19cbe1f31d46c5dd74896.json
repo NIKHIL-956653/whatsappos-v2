@@ -1,0 +1,46 @@
+{
+  "key": "8bae6ef3e79295922a701489699b3f063513c36a9cb19cbe1f31d46c5dd74896",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-10-22T16:46:52.841Z",
+  "response": {
+    "model": "claude-haiku-5-5",
+    "id": "msg_011CgHceZHUgZAK999PURV23",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01EPCsgqH3ARoJCKVqzNLi4v",
+        "name": "entailment_verdict",
+        "input": {
+          "rationale": "The reply's amenity claims for Marina Gate 1 (gym and pool present, no beach access) match the amenities record exactly; the remaining text is a question or scheduling offer.",
+          "unsupported_claims": []
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1428,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 119,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

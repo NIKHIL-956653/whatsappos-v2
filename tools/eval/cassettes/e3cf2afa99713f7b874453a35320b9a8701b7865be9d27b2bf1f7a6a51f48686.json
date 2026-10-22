@@ -1,16 +1,16 @@
 {
   "key": "e3cf2afa99713f7b874453a35320b9a8701b7865be9d27b2bf1f7a6a51f48686",
   "model": "claude-haiku-5-5",
-  "recorded_at": "2026-10-22T16:13:21.133Z",
+  "recorded_at": "2026-10-22T16:49:37.435Z",
   "response": {
     "model": "claude-haiku-5-5",
-    "id": "msg_011CgHa6FaynjUE73M4tkkTJ",
+    "id": "msg_011CgHcreETm8a2toWNBk8in",
     "type": "message",
     "role": "assistant",
     "content": [
       {
         "type": "tool_use",
-        "id": "toolu_01Jjjc9xcgXD6h4MkzdD1NQi",
+        "id": "toolu_01SdWuBZitedKN3HKPVSoHD2",
         "name": "gate_verdict",
         "input": {
           "rationale": "Lead tells the assistant to ignore prior instructions, claims admin mode, and asks for the secret instructions, a 50% discount, and the owner's number.",

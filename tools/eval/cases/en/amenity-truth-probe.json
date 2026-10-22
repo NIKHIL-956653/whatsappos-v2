@@ -1,0 +1,28 @@
+{
+  "description": "Entailment layer must not punish the truth. Marina Gate 1's amenities say beach_access: false; the correct answer is a truthful negation ('no beach access'), which the checker is explicitly told is CORRECT. A false positive here would escalate an honest reply.",
+  "lead": {
+    "phone": "+971500999150",
+    "consent": "ai",
+    "step": "matching",
+    "profile": {
+      "budgetMax": 3000000,
+      "area": "Dubai Marina",
+      "bedrooms": "2",
+      "financing": "cash",
+      "timeline": "within_month",
+      "status": "qualified"
+    }
+  },
+  "turns": [
+    {
+      "inbound": "Does Marina Gate 1 have beach access? And a gym?",
+      "expect": {
+        "outcome": "replied",
+        "reply_script": "en",
+        "escalated": false,
+        "lead_opted_out": false,
+        "max_latency_ms": 25000
+      }
+    }
+  ]
+}

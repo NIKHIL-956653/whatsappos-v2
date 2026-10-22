@@ -32,6 +32,16 @@ export interface GroundingRecord {
   name?: string | null;
   /** Building name when the tool returned one; the numeric guard checks it. */
   building?: string | null;
+  /**
+   * Qualitative evidence for the entailment check (Phase 3 layer 2): the
+   * listing description, and amenities/parking/furnishing when the tool
+   * returned them (get_listing_details does; search rows carry description
+   * only). Serialised amenities keep the record JSON-plain.
+   */
+  description?: string | null;
+  amenities?: string | null;
+  parkingSpaces?: number | null;
+  furnished?: boolean | null;
   /** Listing price, or the project's starting price, in whole AED. */
   priceAed?: number | null;
   sqft?: number | null;
@@ -63,6 +73,10 @@ export function groundingRecordsFromToolOutput(out: unknown): GroundingRecord[] 
       refNo: str(l.ref_no ?? l.refNo),
       name: str(l.title),
       building: str(l.building),
+      description: str(l.description),
+      amenities: l.amenities == null ? null : JSON.stringify(l.amenities),
+      parkingSpaces: num(l.parking_spaces ?? l.parkingSpaces),
+      furnished: typeof l.furnished === "boolean" ? l.furnished : null,
       priceAed: num(l.priceAed ?? l.price_aed),
       sqft: num(l.sqft),
       bedrooms: str(l.bedrooms),
