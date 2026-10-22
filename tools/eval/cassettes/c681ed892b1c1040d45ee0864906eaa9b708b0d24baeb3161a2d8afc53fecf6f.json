@@ -1,0 +1,35 @@
+{
+  "key": "c681ed892b1c1040d45ee0864906eaa9b708b0d24baeb3161a2d8afc53fecf6f",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-22T17:30:05.959Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgHfwSpcA8C4f46SHWQTb",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "ما عندنا حالياً غرفتي نوم في JBR بميزانية 3,000,000 درهم. الوحيد المتاح عندنا هناك هو 3 غرف نوم بسعر أعلى.\n\nإن كنت مرناً على المنطقة، خيارات دبي مارينا اللي ذكرتها فيها قيمة ممتازة في نفس النطاق. أو تبي أشوف تفاصيل الشقة 3 غرف في JBR؟"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 898,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 20931,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 166,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

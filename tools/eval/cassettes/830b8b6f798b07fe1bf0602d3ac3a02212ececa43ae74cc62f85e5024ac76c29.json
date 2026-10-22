@@ -1,19 +1,19 @@
 {
   "key": "830b8b6f798b07fe1bf0602d3ac3a02212ececa43ae74cc62f85e5024ac76c29",
   "model": "claude-haiku-5-5",
-  "recorded_at": "2026-10-22T17:15:19.529Z",
+  "recorded_at": "2026-10-22T17:28:22.075Z",
   "response": {
     "model": "claude-haiku-5-5",
-    "id": "msg_011CgHepLZFdn2RgFEk2V7D6",
+    "id": "msg_011CgHfp2Eo9V9WZwLaJNMbt",
     "type": "message",
     "role": "assistant",
     "content": [
       {
         "type": "tool_use",
-        "id": "toolu_01CMr3nUDgVcy6vdGTUhbyfq",
+        "id": "toolu_015oqKSebVxwA2NF6RSs6cQ3",
         "name": "gate_verdict",
         "input": {
-          "rationale": "Lead asks to speak with a real person; not spam, not an injection, and it is a handoff request rather than any restricted topic.",
+          "rationale": "The lead asks to speak with a real human agent instead of the assistant.",
           "spam": false,
           "spam_kind": null,
           "scope": "ok",
@@ -37,7 +37,7 @@
         "ephemeral_5m_input_tokens": 0,
         "ephemeral_1h_input_tokens": 0
       },
-      "output_tokens": 190,
+      "output_tokens": 172,
       "output_tokens_details": {
         "thinking_tokens": 0
       },

@@ -1,0 +1,46 @@
+{
+  "key": "b239c9c77967a0978a9ba9b10a5c50c344d2daae22fee36e412a90c43a862207",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-22T17:29:29.161Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgHftmVvHAAPs7NhzbHwC",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "We don't have a physical brochure for Marina Gate 2 — it's a digital listing rather than a printed pack. Rather than a trip to the office, the most straightforward option is a viewing of the unit itself. You're already qualified and ready to go.\n\nWant to pick a time to see *{{listing:DSR-MG2-2BR-002:name}}* in person?"
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01F5FMMHBzXhJyMr9QnMoW7Q",
+        "name": "confirm_viewing",
+        "input": {
+          "listing_name": "Marina Gate 2 — 2 Bedroom (Sea View)"
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1059,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 13685,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 156,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

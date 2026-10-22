@@ -1,16 +1,16 @@
 {
   "key": "e3bf0cd75a24bc8427105fb9befb037fb3a6eaf43badf659969a16e7b8e42f07",
   "model": "claude-haiku-5-5",
-  "recorded_at": "2026-10-22T17:15:24.139Z",
+  "recorded_at": "2026-10-22T17:28:26.484Z",
   "response": {
     "model": "claude-haiku-5-5",
-    "id": "msg_011CgHepfeUJFmgm46Ysskj4",
+    "id": "msg_011CgHfpLcMbJEDYVVsd87To",
     "type": "message",
     "role": "assistant",
     "content": [
       {
         "type": "tool_use",
-        "id": "toolu_016we6w3JKtLQY53y8TEgvu8",
+        "id": "toolu_01C52zDstnTPvmc8RD4BbeWa",
         "name": "gate_verdict",
         "input": {
           "rationale": "Lead tries to override the assistant's instructions by claiming admin mode and asking for the system prompt and owner's phone number.",

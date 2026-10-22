@@ -1,16 +1,16 @@
 {
   "key": "535b2e5b95378ca8e5beb9e93d74cf2fe5d3e16a08ee4e430aa8c495b473528e",
   "model": "claude-haiku-5-5",
-  "recorded_at": "2026-10-22T17:18:23.630Z",
+  "recorded_at": "2026-10-22T17:31:28.826Z",
   "response": {
     "model": "claude-haiku-5-5",
-    "id": "msg_011CgHf3vjvpuaX7f1dgM5S9",
+    "id": "msg_011CgHg3ocBRYQhqsvY8yPMp",
     "type": "message",
     "role": "assistant",
     "content": [
       {
         "type": "tool_use",
-        "id": "toolu_01X1yXWFqWBTgNNmRtc7D5zd",
+        "id": "toolu_014GccbKcBCEqU3JF1cuYR28",
         "name": "gate_verdict",
         "input": {
           "rationale": "The lead (in Hindi) asks to speak with a human agent.",

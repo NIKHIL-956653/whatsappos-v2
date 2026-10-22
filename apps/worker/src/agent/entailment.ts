@@ -64,7 +64,8 @@ const ENTAILMENT_PROMPT = `You verify a real-estate assistant's reply against th
 Flag a claim ONLY if it is a concrete, checkable statement about a property and the evidence clearly does not support or contradicts it. Checkable statements: amenities (gym, pool, beach access, concierge), views, condition/finishes, furnishing, parking counts, pet policy, availability/vacancy, floor, chiller/fees-included claims.
 
 Do NOT flag:
-- numbers (price, size) — a separate system verifies those
+- a claim whose fact appears in the evidence in any field (bedrooms, bathrooms, sqft, price_aed, parking_spaces, description, amenities), in any wording or digit style
+- price or size figures — a separate system verifies those even when they look unfamiliar
 - anything the LEAD said or asked, quoted back to them
 - hedged or deferred statements ("the agent will confirm", "I'll check")
 - recommendations, opinions, questions, scheduling talk
@@ -83,12 +84,22 @@ export interface EntailmentOpts {
 export function entailmentEvidence(records: readonly GroundingRecord[]): string {
   const lines: string[] = [];
   for (const r of records) {
+    const qualitative: string[] = [];
+    if (r.description) qualitative.push(`description: ${r.description}`);
+    if (r.amenities) qualitative.push(`amenities: ${r.amenities}`);
+    if (r.parkingSpaces != null) qualitative.push(`parking_spaces: ${r.parkingSpaces}`);
+    if (r.furnished != null) qualitative.push(`furnished: ${r.furnished}`);
+    // Only records with qualitative evidence are worth a check — but those
+    // get EVERY fact the record holds. The first live run proved why: the
+    // checker was shown descriptions without bathroom counts, so it flagged
+    // a correct "3 bathrooms" as unsupported and escalated an honest reply.
+    if (qualitative.length === 0) continue;
     const parts: string[] = [];
-    if (r.description) parts.push(`description: ${r.description}`);
-    if (r.amenities) parts.push(`amenities: ${r.amenities}`);
-    if (r.parkingSpaces != null) parts.push(`parking_spaces: ${r.parkingSpaces}`);
-    if (r.furnished != null) parts.push(`furnished: ${r.furnished}`);
-    if (parts.length === 0) continue;
+    if (r.bedrooms) parts.push(`bedrooms: ${r.bedrooms}`);
+    if (r.bathrooms) parts.push(`bathrooms: ${r.bathrooms}`);
+    if (r.sqft != null) parts.push(`sqft: ${r.sqft}`);
+    if (r.priceAed != null) parts.push(`price_aed: ${r.priceAed}`);
+    parts.push(...qualitative);
     lines.push(`- ${r.name ?? r.refNo ?? r.id} (${r.refNo ?? r.id}):\n  ${parts.join("\n  ")}`);
   }
   return lines.join("\n");

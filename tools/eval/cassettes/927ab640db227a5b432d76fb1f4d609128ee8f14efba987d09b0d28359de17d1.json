@@ -14,10 +14,7 @@
         "name": "entailment_verdict",
         "input": {
           "rationale": "The reply's view, parking, vacancy, and finishes claims match the evidence; bathroom counts and sizes are numbers or unlisted details, and the \"upgraded finishes\" claim is supported by the Marina Gate 2 description.",
-          "unsupported_claims": [
-            "Marina Gate 1 — 2.5 bathrooms",
-            "Marina Gate 2 — 3 bathrooms"
-          ]
+          "unsupported_claims": ["Marina Gate 1 — 2.5 bathrooms", "Marina Gate 2 — 3 bathrooms"]
         },
         "caller": {
           "type": "direct"

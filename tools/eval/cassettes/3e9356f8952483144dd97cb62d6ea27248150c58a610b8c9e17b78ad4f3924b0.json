@@ -1,0 +1,46 @@
+{
+  "key": "3e9356f8952483144dd97cb62d6ea27248150c58a610b8c9e17b78ad4f3924b0",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-10-22T17:29:55.061Z",
+  "response": {
+    "model": "claude-haiku-5-5",
+    "id": "msg_011CgHfvstTGVZfN1QL49JXM",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01W5irrmkuqhLRwLRreDkvm9",
+        "name": "entailment_verdict",
+        "input": {
+          "rationale": "All property claims (2 bedrooms, bathroom counts, sqft, partial marina view, vacant on transfer, full sea view, upgraded finishes) are supported by the evidence descriptions and fields; prices are excluded from checking.",
+          "unsupported_claims": []
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1565,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 138,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

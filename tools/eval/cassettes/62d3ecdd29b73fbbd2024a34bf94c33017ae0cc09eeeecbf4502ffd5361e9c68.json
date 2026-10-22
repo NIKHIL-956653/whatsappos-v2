@@ -1,20 +1,20 @@
 {
   "key": "62d3ecdd29b73fbbd2024a34bf94c33017ae0cc09eeeecbf4502ffd5361e9c68",
   "model": "claude-sonnet-4-6",
-  "recorded_at": "2026-10-22T17:18:45.138Z",
+  "recorded_at": "2026-10-22T17:31:51.125Z",
   "response": {
     "model": "claude-sonnet-4-6",
-    "id": "msg_011CgHf5PzYXo8reFxyZVaDh",
+    "id": "msg_011CgHg5NHEFMzt2GSpvKDSK",
     "type": "message",
     "role": "assistant",
     "content": [
       {
         "type": "text",
-        "text": "नमस्ते! दुबई मरीना में 2BR की तलाश, अगले 2 महीनों में — समझ गया।\n\nबस दो चीज़ें जाननी हैं:"
+        "text": "ठीक है, मरीना में 2BR खरीद के लिए — पहले एक ज़रूरी सवाल:"
       },
       {
         "type": "tool_use",
-        "id": "toolu_017hqQ6NEXaePH3a6jZK8nVF",
+        "id": "toolu_014P7YEvNxvvK35FDvtJgE7P",
         "name": "ask_intent",
         "input": {},
         "caller": {
@@ -34,7 +34,7 @@
         "ephemeral_5m_input_tokens": 0,
         "ephemeral_1h_input_tokens": 0
       },
-      "output_tokens": 99,
+      "output_tokens": 77,
       "service_tier": "standard",
       "inference_geo": "global",
       "speed": "standard"
