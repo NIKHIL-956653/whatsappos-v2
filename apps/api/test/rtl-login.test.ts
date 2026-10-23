@@ -59,6 +59,7 @@ describe("converted surfaces use logical CSS only", () => {
     "src/routes/login.ts",
     "src/routes/dashboard-me.ts",
     "src/routes/dashboard-members.ts",
+    "src/routes/dashboard.ts",
   ];
   const BANNED = [
     "margin-left",

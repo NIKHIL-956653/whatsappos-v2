@@ -3,6 +3,8 @@ import { type Logger, getEnv } from "@whatsappos/shared";
 import { Hono } from "hono";
 import { type DashboardEnv, type Role, requireRole } from "../lib/auth-middleware";
 import { parseCsvAsRecords } from "../lib/csv-parse";
+import { dirFor, t } from "../lib/i18n";
+import { currentLocale, operatorLocaleMiddleware } from "../lib/i18n-hono";
 import {
   type ImportPreview,
   REQUIRED_HEADERS,
@@ -28,6 +30,11 @@ export interface DashboardRouteDeps {
  */
 export function createDashboardRoute(deps: DashboardRouteDeps): Hono<DashboardEnv> {
   const route = new Hono<DashboardEnv>();
+
+  // Phase 7: resolve the operator locale once per request; every render
+  // helper below reads it via currentLocale() instead of threading a
+  // parameter through 55 function signatures.
+  route.use("/dashboard/*", operatorLocaleMiddleware);
 
   // Phase 2d: admin-only gates on every mutation route. Agents and observers
   // who hit these get a 403 page (rendered by requireRole). The overview GET
@@ -1370,19 +1377,23 @@ function friendlyDate(iso: string | null | undefined): string {
   if (!iso) return "—";
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return "—";
+  const loc = currentLocale();
+  const intl = loc === "ar" ? "ar-AE" : "en-GB";
   const now = new Date();
   const diffMs = now.getTime() - d.getTime();
   const diffMin = Math.floor(diffMs / 60000);
-  if (diffMin < 1) return "just now";
-  if (diffMin < 60) return `${diffMin} min ago`;
+  if (diffMin < 1) return t(loc, "common.justNow");
+  if (diffMin < 60)
+    return new Intl.RelativeTimeFormat(intl, { numeric: "always" }).format(-diffMin, "minute");
   const diffHour = Math.floor(diffMin / 60);
+  const timeStr = d.toLocaleTimeString(intl, { hour: "2-digit", minute: "2-digit" });
   if (diffHour < 24 && d.getDate() === now.getDate())
-    return `Today at ${d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}`;
+    return t(loc, "common.todayAt", { time: timeStr });
   const yesterday = new Date(now);
   yesterday.setDate(now.getDate() - 1);
   if (d.getDate() === yesterday.getDate() && d.getMonth() === yesterday.getMonth())
-    return `Yesterday at ${d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}`;
-  return d.toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" });
+    return t(loc, "common.yesterdayAt", { time: timeStr });
+  return d.toLocaleString(intl, { dateStyle: "medium", timeStyle: "short" });
 }
 
 function escapeHtml(s: string): string {
@@ -1648,7 +1659,7 @@ const OP_BASE_STYLES = `
   .app { display: flex; min-height: 100vh; }
 
   /* Sidebar */
-  .sidebar { width: var(--sidebar-w); flex-shrink: 0; background: var(--card); border-right: 1px solid var(--line); display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh; }
+  .sidebar { width: var(--sidebar-w); flex-shrink: 0; background: var(--card); border-inline-end: 1px solid var(--line); display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh; }
   .sidebar .brand { padding: 1.25rem 1.25rem 0.75rem; border-bottom: 1px solid var(--line); }
   .sidebar .brand-mark { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem; }
   .sidebar .brand-dot { width: 10px; height: 10px; border-radius: 999px; background: var(--brand); flex-shrink: 0; }
@@ -1665,12 +1676,16 @@ const OP_BASE_STYLES = `
   .sidebar-footer { padding: 0.75rem 1rem 1rem; border-top: 1px solid var(--line); }
   .dev-toggle { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8125rem; color: var(--fg-soft); cursor: pointer; user-select: none; }
   .dev-toggle .switch { position: relative; width: 32px; height: 18px; background: var(--line); border-radius: 999px; transition: background 150ms; flex-shrink: 0; }
-  .dev-toggle .switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; background: white; border-radius: 999px; transition: transform 150ms; box-shadow: 0 1px 2px rgba(0,0,0,0.2); }
+  .dev-toggle .switch::after { content: ""; position: absolute; top: 2px; inset-inline-start: 2px; width: 14px; height: 14px; background: white; border-radius: 999px; transition: inset-inline-start 150ms; box-shadow: 0 1px 2px rgba(0,0,0,0.2); }
   .dev-toggle input { display: none; }
   .dev-toggle.on .switch { background: var(--brand); }
-  .dev-toggle.on .switch::after { transform: translateX(14px); }
+  .dev-toggle.on .switch::after { inset-inline-start: 16px; }
   .dev-toggle .label { line-height: 1; }
   .dev-toggle .sub { font-size: 0.6875rem; color: var(--muted); display: block; margin-top: 0.125rem; }
+  .locale-link { display:block; text-align:center; font-size:0.75rem; color:var(--muted); text-decoration:none; padding-block:0.375rem; margin-block-end:0.375rem; border-radius:8px; }
+  .locale-link:hover { background:var(--brand-tint); color:var(--brand); }
+  .signout-btn { background:none; border:none; width:100%; padding-block:0.5rem; padding-inline:0.625rem; cursor:pointer; text-align:start; font:inherit; color:var(--muted); font-size:0.8125rem; border-radius:8px; }
+  .signout-ico { margin-inline-end:0.375rem; }
   .install-btn { width: 100%; display: flex; align-items: center; justify-content: center; gap: 0.5rem; background: var(--brand); color: white; border: none; padding: 0.5rem 0.75rem; border-radius: 8px; font-size: 0.8125rem; font-weight: 600; cursor: pointer; margin-bottom: 0.625rem; transition: background 150ms; }
   .install-btn:hover { background: var(--brand-hover); }
 
@@ -1678,7 +1693,7 @@ const OP_BASE_STYLES = `
   .main { flex: 1; min-width: 0; padding: 1.25rem 1.5rem 2rem; max-width: calc(100vw - var(--sidebar-w)); }
   @media (max-width: 720px) {
     .app { flex-direction: column; }
-    .sidebar { width: 100%; height: auto; position: static; border-right: none; border-bottom: 1px solid var(--line); }
+    .sidebar { width: 100%; height: auto; position: static; border-inline-end: none; border-block-end: 1px solid var(--line); }
     .sidebar .side-nav { display: flex; gap: 0.125rem; overflow-x: auto; padding: 0.5rem; }
     .sidebar .side-nav a { white-space: nowrap; }
     .sidebar .side-nav a.add { display: none; }
@@ -1728,7 +1743,7 @@ const OP_BASE_STYLES = `
   .trend-labels span { flex: 1; text-align: center; }
 
   table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
-  table th, table td { text-align: left; padding: 0.625rem 0.5rem; border-bottom: 1px solid var(--line); }
+  table th, table td { text-align: start; padding: 0.625rem 0.5rem; border-bottom: 1px solid var(--line); }
   table th { font-size: 0.6875rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; background: var(--brand-tint); }
   table tr:last-child td { border-bottom: none; }
   table tr:hover td { background: var(--brand-tint); }
@@ -1774,7 +1789,7 @@ const OP_BASE_STYLES = `
   .confirm-modal .modal-actions .btn-secondary, .confirm-modal .modal-actions button { font-size: 0.875rem; padding: 0.5rem 1rem; }
 
   /* Toast — auto-dismissing success notification */
-  .toast { position: fixed; top: 1rem; right: 1rem; z-index: 1000; background: var(--card); color: var(--fg); border: 1px solid var(--brand-soft); border-left: 3px solid var(--brand); border-radius: 10px; padding: 0.75rem 1rem; box-shadow: 0 8px 24px rgba(11, 74, 58, 0.15); display: flex; align-items: center; gap: 0.625rem; animation: toast-in 200ms ease-out, toast-out 200ms ease-in 4.8s forwards; max-width: 22rem; }
+  .toast { position: fixed; top: 1rem; inset-inline-end: 1rem; z-index: 1000; background: var(--card); color: var(--fg); border: 1px solid var(--brand-soft); border-inline-start: 3px solid var(--brand); border-radius: 10px; padding: 0.75rem 1rem; box-shadow: 0 8px 24px rgba(11, 74, 58, 0.15); display: flex; align-items: center; gap: 0.625rem; animation: toast-in 200ms ease-out, toast-out 200ms ease-in 4.8s forwards; max-width: 22rem; }
   .toast-icon { width: 24px; height: 24px; border-radius: 999px; background: var(--brand); color: white; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 0.8125rem; font-weight: 700; }
   .toast-text { font-size: 0.875rem; font-weight: 500; }
   @keyframes toast-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
@@ -1810,7 +1825,7 @@ const OP_BASE_STYLES = `
   .analysis-body { margin: 0; line-height: 1.55; color: var(--fg); font-size: 0.9375rem; }
 
   /* Magic button on lead rows */
-  .btn-row-magic { color: var(--brand); border-left: 1px solid var(--line); display: flex; align-items: center; justify-content: center; gap: 0.25rem; }
+  .btn-row-magic { color: var(--brand); border-inline-start: 1px solid var(--line); display: flex; align-items: center; justify-content: center; gap: 0.25rem; }
   .btn-row-magic:hover { background: var(--brand-tint); }
   .btn-row-magic::before { content: "✦"; font-weight: 700; }
 
@@ -1822,7 +1837,7 @@ const OP_BASE_STYLES = `
   .btn-row { flex: 1; padding: 0.75rem 1rem; text-align: center; text-decoration: none; font-size: 0.8125rem; font-weight: 600; transition: background 100ms; }
   .btn-row-primary { color: var(--brand); }
   .btn-row-primary:hover { background: var(--brand-tint); }
-  .btn-row-secondary { color: var(--fg-soft); border-left: 1px solid var(--line); }
+  .btn-row-secondary { color: var(--fg-soft); border-inline-start: 1px solid var(--line); }
   .btn-row-secondary:hover { background: var(--bg-alt); color: var(--fg); }
   .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem 1rem; font-size: 0.875rem; }
   .meta-grid div { padding: 0.25rem 0; }
@@ -1847,8 +1862,8 @@ const OP_BASE_STYLES = `
   .turn-user { align-self: flex-end; align-items: flex-end; }
   .turn-agent { align-self: flex-start; align-items: flex-start; }
   .bubble { padding: 0.5rem 0.75rem; border-radius: 14px; line-height: 1.45; word-wrap: break-word; white-space: pre-wrap; font-size: 0.875rem; }
-  .turn-user .bubble { background: var(--user-bubble); color: white; border-bottom-right-radius: 4px; }
-  .turn-agent .bubble { background: var(--agent-bubble); border: 1px solid var(--line); border-bottom-left-radius: 4px; }
+  .turn-user .bubble { background: var(--user-bubble); color: white; border-end-end-radius: 4px; }
+  .turn-agent .bubble { background: var(--agent-bubble); border: 1px solid var(--line); border-end-start-radius: 4px; }
   .turn-system { align-self: center; color: var(--muted); font-size: 0.6875rem; font-style: italic; padding: 0.25rem 0; }
   .turn-meta { font-size: 0.625rem; color: var(--muted); margin-top: 0.125rem; padding: 0 0.5rem; }
 
@@ -1894,7 +1909,7 @@ const OP_BASE_STYLES = `
   .trace-step .step-head { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.375rem; }
   .trace-step .step-arrow { color: var(--muted); }
   .trace-step .step-name { font-weight: 600; color: var(--brand); font-family: ui-monospace, monospace; }
-  .trace-step .step-result { font-size: 0.6875rem; color: var(--muted); margin-left: auto; }
+  .trace-step .step-result { font-size: 0.6875rem; color: var(--muted); margin-inline-start: auto; }
   .trace-step pre { margin: 0.375rem 0 0 0; padding: 0.5rem 0.625rem; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; font-size: 0.6875rem; overflow-x: auto; line-height: 1.4; max-height: 200px; }
   .trace-tool-ok { color: var(--green); }
   .trace-tool-err { color: var(--accent); }
@@ -1909,11 +1924,15 @@ function renderSidebar(
   returnPath: string,
   role: Role = "admin",
 ): string {
+  const loc = currentLocale();
   const link = (key: string, label: string, ico: string, href: string, extraCls = "") =>
     `<a class="${active === key ? "active" : ""} ${extraCls}" href="${href}"><span class="ico">${ico}</span><span>${label}</span></a>`;
   const slugEnc = encodeURIComponent(slug);
   const isAdmin = role === "admin";
   const isAgent = role === "agent";
+  const switchTo = loc === "ar" ? "en" : "ar";
+  const switchLabel = loc === "ar" ? "English" : "العربية";
+  const switchSep = returnPath.includes("?") ? "&" : "?";
   return `<aside class="sidebar">
   <div class="brand">
     <div class="brand-mark">
@@ -1921,53 +1940,54 @@ function renderSidebar(
       <span class="brand-name">${escapeHtml(brokerageName)}</span>
     </div>
     <div class="brand-status">
-      ${aiPaused ? `<span class="badge badge-paused">Paused</span>` : `<span class="badge badge-active">AI active</span>`}
+      ${aiPaused ? `<span class="badge badge-paused">${t(loc, "shell.aiPausedBadge")}</span>` : `<span class="badge badge-active">${t(loc, "shell.aiActive")}</span>`}
       ${devMode ? `<span class="badge badge-dev">Dev</span>` : ""}
       <span class="badge" style="background:var(--brand-tint);color:var(--brand);">${role}</span>
     </div>
   </div>
 
   <nav class="side-nav">
-    ${isAgent ? link("me", "My day", "★", `/dashboard/${slugEnc}/me`) : ""}
-    ${link("overview", "Overview", "▦", `/dashboard/${slugEnc}`)}
-    ${link("escalations", "Escalations", "!", `/dashboard/${slugEnc}/escalations`)}
+    ${isAgent ? link("me", t(loc, "nav.myDay"), "★", `/dashboard/${slugEnc}/me`) : ""}
+    ${link("overview", t(loc, "nav.overview"), "▦", `/dashboard/${slugEnc}`)}
+    ${link("escalations", t(loc, "nav.escalations"), "!", `/dashboard/${slugEnc}/escalations`)}
 
-    <div class="side-nav-section">Inventory</div>
-    ${link("listings", "Listings", "⌂", `/dashboard/${slugEnc}/listings`)}
-    ${isAdmin ? link("listings-new", "+ Add listing", "+", `/dashboard/${slugEnc}/listings/new`, "add") : ""}
-    ${link("off-plan", "Off-plan", "▭", `/dashboard/${slugEnc}/off-plan`)}
-    ${isAdmin ? link("off-plan-new", "+ Add off-plan", "+", `/dashboard/${slugEnc}/off-plan/new`, "add") : ""}
-    ${isAdmin ? link("eois", "EOIs", "◈", `/dashboard/${slugEnc}/eois`) : ""}
+    <div class="side-nav-section">${t(loc, "nav.inventory")}</div>
+    ${link("listings", t(loc, "nav.listings"), "⌂", `/dashboard/${slugEnc}/listings`)}
+    ${isAdmin ? link("listings-new", t(loc, "nav.addListing"), "+", `/dashboard/${slugEnc}/listings/new`, "add") : ""}
+    ${link("off-plan", t(loc, "nav.offPlan"), "▭", `/dashboard/${slugEnc}/off-plan`)}
+    ${isAdmin ? link("off-plan-new", t(loc, "nav.addOffPlan"), "+", `/dashboard/${slugEnc}/off-plan/new`, "add") : ""}
+    ${isAdmin ? link("eois", t(loc, "nav.eois"), "◈", `/dashboard/${slugEnc}/eois`) : ""}
 
-    <div class="side-nav-section">People</div>
-    ${link("agents", "Agents", "◯", `/dashboard/${slugEnc}/agents`)}
-    ${isAdmin ? link("agents-new", "+ Add agent", "+", `/dashboard/${slugEnc}/agents/new`, "add") : ""}
-    ${isAdmin ? link("members", "Members", "⚇", `/dashboard/${slugEnc}/members`) : ""}
+    <div class="side-nav-section">${t(loc, "nav.people")}</div>
+    ${link("agents", t(loc, "nav.agents"), "◯", `/dashboard/${slugEnc}/agents`)}
+    ${isAdmin ? link("agents-new", t(loc, "nav.addAgent"), "+", `/dashboard/${slugEnc}/agents/new`, "add") : ""}
+    ${isAdmin ? link("members", t(loc, "nav.members"), "⚇", `/dashboard/${slugEnc}/members`) : ""}
 
     ${
       isAdmin
-        ? `<div class="side-nav-section">Configuration</div>
-    ${link("settings", "Settings", "⚙", `/dashboard/${slugEnc}/settings`)}
-    ${link("activity", "Activity log", "▤", `/dashboard/${slugEnc}/activity`)}`
+        ? `<div class="side-nav-section">${t(loc, "nav.configuration")}</div>
+    ${link("settings", t(loc, "nav.settings"), "⚙", `/dashboard/${slugEnc}/settings`)}
+    ${link("activity", t(loc, "nav.activityLog"), "▤", `/dashboard/${slugEnc}/activity`)}`
         : ""
     }
   </nav>
 
   <div class="sidebar-footer">
     <button id="pwa-install-btn" class="install-btn" style="display:none;" onclick="installPwa()">
-      <span style="font-size:1.125em;">↓</span> Install app
+      <span style="font-size:1.125em;">↓</span> ${t(loc, "shell.installApp")}
     </button>
+    <a class="locale-link" href="${escapeHtml(returnPath)}${switchSep}lang=${switchTo}">🌐 ${switchLabel}</a>
     <form method="POST" action="/dashboard/${slugEnc}/dev-mode">
       <input type="hidden" name="enable" value="${devMode ? "0" : "1"}">
       <input type="hidden" name="return" value="${escapeHtml(returnPath)}">
-      <button type="submit" class="dev-toggle ${devMode ? "on" : ""}" style="background:none;border:none;width:100%;padding:0;cursor:pointer;text-align:left;font:inherit;color:inherit;">
+      <button type="submit" class="dev-toggle ${devMode ? "on" : ""}" style="background:none;border:none;width:100%;padding:0;cursor:pointer;text-align:start;font:inherit;color:inherit;">
         <span class="switch"></span>
-        <span class="label">Developer mode<span class="sub">${devMode ? "Showing internal flow" : "Show internal flow"}</span></span>
+        <span class="label">${t(loc, "shell.devMode")}<span class="sub">${devMode ? t(loc, "shell.devModeOn") : t(loc, "shell.devModeOff")}</span></span>
       </button>
     </form>
-    <form method="POST" action="/logout" style="margin-top:0.5rem;">
-      <button type="submit" style="background:none;border:none;width:100%;padding:0.5rem 0.625rem;cursor:pointer;text-align:left;font:inherit;color:var(--muted);font-size:0.8125rem;border-radius:8px;">
-        <span style="margin-right:0.375rem;">↪</span> Sign out
+    <form method="POST" action="/logout" style="margin-block-start:0.5rem;">
+      <button type="submit" class="signout-btn">
+        <span class="signout-ico">↪</span> ${t(loc, "common.signOut")}
       </button>
     </form>
   </div>
@@ -1975,34 +1995,35 @@ function renderSidebar(
 }
 
 function renderAiPauseToggle(slug: string, paused: boolean): string {
+  const loc = currentLocale();
   const slugEnc = encodeURIComponent(slug);
   if (paused) {
     return `<form id="ai-resume-form" method="POST" action="/dashboard/${slugEnc}/ai-pause" style="display:inline">
       <input type="hidden" name="action" value="resume">
-      <button type="button" class="resume-btn" onclick="document.getElementById('ai-resume-modal').showModal()">Resume AI</button>
+      <button type="button" class="resume-btn" onclick="document.getElementById('ai-resume-modal').showModal()">${t(loc, "shell.resumeAi")}</button>
     </form>
     <dialog id="ai-resume-modal" class="confirm-modal">
       <div class="modal-icon" style="background: var(--brand-soft); color: var(--brand);">▶</div>
-      <h3 class="modal-title">Resume AI?</h3>
-      <p class="modal-body">The bot will start replying to inbound messages again. Any messages received while paused are still in the queue.</p>
+      <h3 class="modal-title">${t(loc, "shell.resumeModalTitle")}</h3>
+      <p class="modal-body">${t(loc, "shell.resumeModalBody")}</p>
       <div class="modal-actions">
-        <button type="button" class="btn-secondary" onclick="document.getElementById('ai-resume-modal').close()">Cancel</button>
-        <button type="button" class="resume-btn" onclick="document.getElementById('ai-resume-form').submit()">Resume AI</button>
+        <button type="button" class="btn-secondary" onclick="document.getElementById('ai-resume-modal').close()">${t(loc, "shell.cancel")}</button>
+        <button type="button" class="resume-btn" onclick="document.getElementById('ai-resume-form').submit()">${t(loc, "shell.resumeAi")}</button>
       </div>
     </dialog>`;
   }
   return `<form id="ai-pause-form" method="POST" action="/dashboard/${slugEnc}/ai-pause" style="display:inline">
     <input type="hidden" name="action" value="pause">
     <input type="hidden" name="reason" value="manual">
-    <button type="button" class="pause-btn" onclick="document.getElementById('ai-pause-modal').showModal()">Pause AI</button>
+    <button type="button" class="pause-btn" onclick="document.getElementById('ai-pause-modal').showModal()">${t(loc, "shell.pauseAi")}</button>
   </form>
   <dialog id="ai-pause-modal" class="confirm-modal">
     <div class="modal-icon" style="background: var(--accent-soft); color: var(--accent);">⏸</div>
-    <h3 class="modal-title">Pause the AI receptionist?</h3>
-    <p class="modal-body">Inbound messages will keep arriving and be stored — but the bot won't reply until you resume.<br><br>Use this if you're stepping in to handle leads manually, or doing a content update.</p>
+    <h3 class="modal-title">${t(loc, "shell.pauseModalTitle")}</h3>
+    <p class="modal-body">${t(loc, "shell.pauseModalBody")}</p>
     <div class="modal-actions">
-      <button type="button" class="btn-secondary" onclick="document.getElementById('ai-pause-modal').close()">Cancel</button>
-      <button type="button" class="pause-btn" onclick="document.getElementById('ai-pause-form').submit()">Yes, pause</button>
+      <button type="button" class="btn-secondary" onclick="document.getElementById('ai-pause-modal').close()">${t(loc, "shell.cancel")}</button>
+      <button type="button" class="pause-btn" onclick="document.getElementById('ai-pause-form').submit()">${t(loc, "shell.pauseConfirm")}</button>
     </div>
   </dialog>`;
 }
@@ -2028,7 +2049,8 @@ function opPageShell(opts: {
   const actions =
     opts.headerActions ?? (role === "admin" ? renderAiPauseToggle(opts.slug, opts.aiPaused) : "");
   const toastHtml = opts.toast ? renderToast(opts.toast) : "";
-  return `<!doctype html><html lang="en"><head>
+  const loc = currentLocale();
+  return `<!doctype html><html lang="${loc}" dir="${dirFor(loc)}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escapeHtml(opts.title)} · ${escapeHtml(opts.brokerageName)} · Thretrix</title>
 <link rel="manifest" href="/manifest.webmanifest">
@@ -2051,24 +2073,24 @@ ${renderSidebar(opts.brokerageName, opts.slug, opts.active, opts.aiPaused, opts.
     </div>
     <div class="actions">${actions}</div>
   </div>
-  ${opts.devMode ? `<div class="dev-banner">⚡ Developer mode is on — internal trace shown on lead pages and agent_action_json expanded under each bot turn.</div>` : ""}
+  ${opts.devMode ? `<div class="dev-banner">${t(loc, "shell.devBanner")}</div>` : ""}
   ${opts.body}
 </main>
 </div>
 
 <dialog id="pwa-ios-modal" class="confirm-modal">
   <div class="modal-icon" style="background: var(--brand-soft); color: var(--brand);">↓</div>
-  <h3 class="modal-title">Add to your iPhone home screen</h3>
-  <div class="modal-body" style="padding-bottom: 0;">
-    <ol style="margin: 0; padding-left: 1.25rem; line-height: 1.7;">
-      <li>Tap the <b>Share icon</b> at the bottom of Safari (square with arrow up)</li>
-      <li>Scroll down and tap <b>"Add to Home Screen"</b></li>
-      <li>Tap <b>Add</b> in the top-right corner</li>
+  <h3 class="modal-title">${t(loc, "shell.pwaTitle")}</h3>
+  <div class="modal-body" style="padding-block-end: 0;">
+    <ol style="margin: 0; padding-inline-start: 1.25rem; line-height: 1.7;">
+      <li>${t(loc, "shell.pwaStep1")}</li>
+      <li>${t(loc, "shell.pwaStep2")}</li>
+      <li>${t(loc, "shell.pwaStep3")}</li>
     </ol>
-    <p style="margin: 0.875rem 0 0 0; color: var(--muted); font-size: 0.8125rem;">The Thretrix icon will appear on your home screen. Tap it any time — it opens fullscreen, like a native app.</p>
+    <p style="margin-block-start: 0.875rem; margin-block-end: 0; color: var(--muted); font-size: 0.8125rem;">${t(loc, "shell.pwaFoot")}</p>
   </div>
   <div class="modal-actions">
-    <button type="button" class="btn-primary" onclick="document.getElementById('pwa-ios-modal').close()">Got it</button>
+    <button type="button" class="btn-primary" onclick="document.getElementById('pwa-ios-modal').close()">${t(loc, "shell.gotIt")}</button>
   </div>
 </dialog>
 
@@ -2133,14 +2155,15 @@ ${opts.toast ? `<script>setTimeout(function(){var t=document.querySelector('.toa
 }
 
 function renderToast(key: string): string {
-  const messages: Record<string, string> = {
-    "agent-created": "Agent created",
-    "agent-updated": "Agent updated",
-    "listing-created": "Listing created",
-    "listing-updated": "Listing updated",
-    "settings-saved": "Settings saved",
-  };
-  const text = messages[key] ?? "Saved";
+  const loc = currentLocale();
+  const known = [
+    "agent-created",
+    "agent-updated",
+    "listing-created",
+    "listing-updated",
+    "settings-saved",
+  ];
+  const text = known.includes(key) ? t(loc, `toast.${key}`) : t(loc, "toast.saved");
   return `<div class="toast"><span class="toast-icon">✓</span><span class="toast-text">${escapeHtml(text)}</span></div>`;
 }
 
@@ -2275,7 +2298,7 @@ function escalationsHtml(d: EscalationsData, devMode: boolean, role: Role = "adm
               </div>
               <div>
                 <span class="pill pill-escalated">! Needs human</span>
-                ${r.qualified ? `<span class="pill pill-qualified" style="margin-left: 0.25rem;">✓ Qualified</span>` : ""}
+                ${r.qualified ? `<span class="pill pill-qualified" style="margin-inline-start: 0.25rem;">✓ Qualified</span>` : ""}
               </div>
             </div>
             ${fields ? `<div style="margin-top: 0.5rem; font-size: 0.8125rem;">${fields}</div>` : ""}
@@ -2441,7 +2464,7 @@ function activityHtml(d: ActivityData, devMode: boolean, role: Role = "admin"): 
               <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
                 <div>
                   <span class="pill ${eventPillClass(r.eventType)}">${escapeHtml(eventLabel(r.eventType))}</span>
-                  ${r.actor ? `<span style="font-size: 0.8125rem; color: var(--muted); margin-left: 0.5rem;">by <b>${escapeHtml(r.actor)}</b></span>` : ""}
+                  ${r.actor ? `<span style="font-size: 0.8125rem; color: var(--muted); margin-inline-start: 0.5rem;">by <b>${escapeHtml(r.actor)}</b></span>` : ""}
                 </div>
                 <div style="font-size: 0.75rem; color: var(--muted); white-space: nowrap;">${when}</div>
               </div>
@@ -2954,13 +2977,13 @@ function agentsHtml(
       : `${searchBar}<div class="card" style="padding: 0;">
         <table>
           <thead><tr>
-            <th style="padding-left: 1rem;">Name</th><th>Languages</th><th>Listings</th><th>Slack ID</th><th>Status</th><th style="padding-right: 1rem;"></th>
+            <th style="padding-inline-start: 1rem;">Name</th><th>Languages</th><th>Listings</th><th>Slack ID</th><th>Status</th><th style="padding-inline-end: 1rem;"></th>
           </tr></thead>
           <tbody>
             ${d.rows
               .map(
                 (a) => `<tr>
-                <td style="padding-left: 1rem;">
+                <td style="padding-inline-start: 1rem;">
                   <div class="avatar-row">
                     ${renderAvatar(a.name, 32)}
                     <div class="avatar-row-text">
@@ -2973,7 +2996,7 @@ function agentsHtml(
                 <td>${a.listingsCount}</td>
                 <td><code style="font-size: 0.75rem; color: var(--muted);">${a.slackUserId ? escapeHtml(a.slackUserId) : "—"}</code></td>
                 <td>${a.active ? `<span class="pill pill-active">Active</span>` : `<span class="pill pill-inactive">Inactive</span>`}</td>
-                <td style="padding-right: 1rem; text-align: right;">${role === "admin" ? `<a class="table-edit-link" href="/dashboard/${encodeURIComponent(d.brokerageSlug)}/agents/${encodeURIComponent(a.id)}/edit">Edit</a>` : ""}</td>
+                <td style="padding-inline-end: 1rem; text-align: end;">${role === "admin" ? `<a class="table-edit-link" href="/dashboard/${encodeURIComponent(d.brokerageSlug)}/agents/${encodeURIComponent(a.id)}/edit">Edit</a>` : ""}</td>
               </tr>`,
               )
               .join("")}
@@ -3130,7 +3153,7 @@ function listingsImportHtml(
   ${
     preview.errors.length > 0
       ? `<h3 class="section">Errors (rows skipped)</h3>
-         <ul style="margin: 0 0 1rem; padding-left: 1.25rem;">
+         <ul style="margin: 0 0 1rem; padding-inline-start: 1.25rem;">
            ${preview.errors.map((e) => `<li><code>row ${e.csvRow}</code>: ${escapeHtml(e.reason)}</li>`).join("")}
          </ul>`
       : ""
@@ -3138,7 +3161,7 @@ function listingsImportHtml(
   ${
     preview.duplicates.length > 0
       ? `<h3 class="section">Duplicates (skipped)</h3>
-         <ul style="margin: 0 0 1rem; padding-left: 1.25rem;">
+         <ul style="margin: 0 0 1rem; padding-inline-start: 1.25rem;">
            ${preview.duplicates.map((d) => `<li><code>row ${d.csvRow}</code>: ${escapeHtml(d.reason)}</li>`).join("")}
          </ul>`
       : ""
@@ -3154,7 +3177,7 @@ function listingsImportHtml(
                <td>${escapeHtml(r.values.title)}</td>
                <td>${escapeHtml(r.values.area)}</td>
                <td>${escapeHtml(r.values.bedrooms)}</td>
-               <td style="text-align: right; font-variant-numeric: tabular-nums;">${r.values.priceAed.toLocaleString()}</td>
+               <td style="text-align: end; font-variant-numeric: tabular-nums;">${r.values.priceAed.toLocaleString()}</td>
                <td>${escapeHtml(r.values.transaction)}</td>
                <td>${r.values.agentId ? "✓" : '<span style="color: var(--ink-soft);">round-robin</span>'}</td>
                <td style="color: var(--amber);">${r.warnings.length > 0 ? escapeHtml(r.warnings.join("; ")) : ""}</td>
@@ -3270,14 +3293,14 @@ function listingsHtml(
       : `${searchBar}<div class="card" style="padding: 0;">
         <table>
           <thead><tr>
-            <th style="padding-left: 1rem;">Title</th><th>Area</th><th>Beds</th><th>Price</th><th>Type</th><th>Agent</th><th style="padding-right: 1rem;"></th>
+            <th style="padding-inline-start: 1rem;">Title</th><th>Area</th><th>Beds</th><th>Price</th><th>Type</th><th>Agent</th><th style="padding-inline-end: 1rem;"></th>
           </tr></thead>
           <tbody>
             ${d.rows
               .map(
                 (l) => `<tr>
-                <td style="padding-left: 1rem;">
-                  <div style="font-weight: 600;">${escapeHtml(l.title)}${l.trakheesiPermit ? "" : ` <span title="No RERA Trakheesi permit set. Dubai DLD requires this on every property advertisement. Bot still describes the listing but compliance is on the brokerage." style="margin-left: 0.25rem; font-size: 0.6875rem; padding: 0.0625rem 0.375rem; background: var(--amber-bg, #FEF3C7); color: var(--amber, #B45309); border-radius: 999px; font-weight: 500; vertical-align: middle;">⚠ no Trakheesi</span>`}</div>
+                <td style="padding-inline-start: 1rem;">
+                  <div style="font-weight: 600;">${escapeHtml(l.title)}${l.trakheesiPermit ? "" : ` <span title="No RERA Trakheesi permit set. Dubai DLD requires this on every property advertisement. Bot still describes the listing but compliance is on the brokerage." style="margin-inline-start: 0.25rem; font-size: 0.6875rem; padding: 0.0625rem 0.375rem; background: var(--amber-bg, #FEF3C7); color: var(--amber, #B45309); border-radius: 999px; font-weight: 500; vertical-align: middle;">⚠ no Trakheesi</span>`}</div>
                   <div style="color: var(--muted); font-size: 0.75rem;">${l.sqft ? `${l.sqft} sqft` : ""}${l.bathrooms ? `${l.sqft ? " · " : ""}${l.bathrooms} bath` : ""} · ${escapeHtml(l.status)}</div>
                 </td>
                 <td>${escapeHtml(l.area)}</td>
@@ -3285,7 +3308,7 @@ function listingsHtml(
                 <td>AED ${l.priceAed.toLocaleString()}${l.rentPeriod ? `/${l.rentPeriod}` : ""}</td>
                 <td><span class="pill ${l.transaction === "sale" ? "pill-sale" : "pill-rent"}">${escapeHtml(l.transaction)}</span></td>
                 <td style="color: var(--muted); font-size: 0.875rem;">${l.agentName ? escapeHtml(l.agentName) : "—"}</td>
-                <td style="padding-right: 1rem; text-align: right;">${role === "admin" ? `<a class="table-edit-link" href="/dashboard/${encodeURIComponent(d.brokerageSlug)}/listings/${encodeURIComponent(l.id)}/edit">Edit</a>` : ""}</td>
+                <td style="padding-inline-end: 1rem; text-align: end;">${role === "admin" ? `<a class="table-edit-link" href="/dashboard/${encodeURIComponent(d.brokerageSlug)}/listings/${encodeURIComponent(l.id)}/edit">Edit</a>` : ""}</td>
               </tr>`,
               )
               .join("")}
@@ -4126,19 +4149,19 @@ function offPlanListHtml(
       : `${searchBar}<div class="card" style="padding: 0;">
         <table>
           <thead><tr>
-            <th style="padding-left: 1rem;">Project</th>
+            <th style="padding-inline-start: 1rem;">Project</th>
             <th>Area</th>
             <th>From</th>
             <th>Handover</th>
             <th>Brochure</th>
             <th>Status</th>
-            <th style="padding-right: 1rem;"></th>
+            <th style="padding-inline-end: 1rem;"></th>
           </tr></thead>
           <tbody>
             ${d.rows
               .map(
                 (p) => `<tr>
-                <td style="padding-left: 1rem;">
+                <td style="padding-inline-start: 1rem;">
                   <div style="font-weight: 600;">${escapeHtml(p.projectName)}</div>
                   <div style="color: var(--muted); font-size: 0.75rem;">${escapeHtml(p.developer)}${p.bedroomOptions ? ` · ${escapeHtml(p.bedroomOptions)}` : ""}</div>
                 </td>
@@ -4147,7 +4170,7 @@ function offPlanListHtml(
                 <td>${p.expectedCompletion ? escapeHtml(p.expectedCompletion) : "—"}</td>
                 <td>${p.brochureUrl ? `<a href="${escapeHtml(p.brochureUrl)}" target="_blank" rel="noopener noreferrer" style="color: var(--brand); text-decoration: none; font-size: 0.875rem;">📎 ${escapeHtml(p.brochureFilename ?? "PDF")}</a>` : `<span style="color: var(--muted); font-size: 0.8125rem;">no PDF</span>`}</td>
                 <td><span class="pill ${p.status === "active" ? "pill-sale" : ""}">${escapeHtml(p.status.replace(/_/g, " "))}</span></td>
-                <td style="padding-right: 1rem; text-align: right;">${
+                <td style="padding-inline-end: 1rem; text-align: end;">${
                   role === "admin"
                     ? `<a class="table-edit-link" href="/dashboard/${slugEnc}/off-plan/${encodeURIComponent(p.id)}/edit">Edit</a>`
                     : ""
@@ -4266,7 +4289,7 @@ ${error ? `<div class="form-error">${escapeHtml(error)}</div>` : ""}
     <a href="/dashboard/${slugEnc}/off-plan" class="btn-secondary">Cancel</a>
     ${
       isEdit
-        ? `<form method="POST" action="/dashboard/${slugEnc}/off-plan/${edit.id}/delete" style="display: inline; margin-left: auto;" onsubmit="return confirm('Delete &quot;${escapeHtml(edit.projectName).replace(/'/g, "&#39;")}&quot;? This removes the project + its PDF. Cannot be undone.');">
+        ? `<form method="POST" action="/dashboard/${slugEnc}/off-plan/${edit.id}/delete" style="display: inline; margin-inline-start: auto;" onsubmit="return confirm('Delete &quot;${escapeHtml(edit.projectName).replace(/'/g, "&#39;")}&quot;? This removes the project + its PDF. Cannot be undone.');">
           <button type="submit" class="btn-secondary" style="color: var(--red); border-color: var(--red);">Delete</button>
         </form>`
         : ""
@@ -4570,7 +4593,7 @@ function eoiListHtml(
                 <td>
                   <details style="position: relative;">
                     <summary style="cursor: pointer; padding: 0.25rem 0.5rem; background: var(--bg-alt); border-radius: 6px; font-size: 0.75rem; list-style: none;">Edit</summary>
-                    <form method="POST" action="/dashboard/${slugEnc}/eois/${escapeHtml(r.id)}" style="position: absolute; right: 0; top: 100%; margin-top: 0.25rem; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 0.75rem; min-width: 240px; z-index: 10; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+                    <form method="POST" action="/dashboard/${slugEnc}/eois/${escapeHtml(r.id)}" style="position: absolute; inset-inline-end: 0; top: 100%; margin-block-start: 0.25rem; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 0.75rem; min-width: 240px; z-index: 10; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
                       <label style="display: block; font-size: 0.75rem; font-weight: 600; margin-bottom: 0.25rem;">Status</label>
                       <select name="status" style="width: 100%; margin-bottom: 0.5rem;">
                         ${["collected", "submitted", "confirmed", "rejected", "withdrawn"].map((s) => `<option value="${s}"${s === r.status ? " selected" : ""}>${s}</option>`).join("")}
