@@ -2,7 +2,7 @@
 
 These SQL files are applied to Supabase Postgres in numerical order via the
 Supabase MCP `apply_migration` tool. The V2 dev database (`whatsappos-v2`,
-ap-south-1) has `0000`–`0019` applied and the demo brokerage seeded.
+ap-south-1) has `0000`–`0020` applied and the demo brokerage seeded.
 
 ## Files
 
@@ -18,6 +18,7 @@ ap-south-1) has `0000`–`0019` applied and the demo brokerage seeded.
 | `0017_grounding_mode.sql` | hand-written | `brokerages.grounding_mode` ('guard' | 'placeholders') — the Phase 3 Option B rollout flag. |
 | `0018_area_aliases.sql` | hand-written | `normalize_place`/`resolve_area` + `area_aliases` seed (EN/AR/HI + trigram fuzzy) and `area_alias_misses` — Phase 4 bilingual area resolution. |
 | `0019_hybrid_retrieval_trgm.sql` | hand-written | GIN trigram indexes on listings title/description/area/building for the trigram leg of Phase 4B hybrid retrieval (vector leg uses the 0001 ivfflat index). |
+| `0020_message_translations.sql` | hand-written | `messages.translations` jsonb — per-message cache for the operator live-translation view (Phase 7): `{"en": "...", "ar": "..."}`. |
 
 ## Re-generating from schema
 

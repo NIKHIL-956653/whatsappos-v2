@@ -345,8 +345,42 @@ export function createDashboardRoute(deps: DashboardRouteDeps): Hono<DashboardEn
       }
     }
 
+    // Operator live-translation (Phase 7): ?translate=1 renders each message
+    // with a translation into the operator's locale. Cached per message in
+    // messages.translations; one batched Haiku call covers the rest. Fail-open:
+    // a failed call still renders the thread, just without translations.
+    let translations: Record<string, string> | null = null;
+    if (c.req.query("translate") === "1") {
+      try {
+        const { mergeTranslations, translateThread } = await import(
+          "@whatsappos/worker/lib/translate-thread"
+        );
+        const target = currentLocale();
+        const fresh = await translateThread(deps.db, deps.log, {
+          brokerageId: data.brokerageId,
+          conversationId: data.conversationId,
+          messages: data.messages,
+          target,
+        });
+        translations = mergeTranslations(data.messages, target, fresh);
+      } catch (err) {
+        translations = {};
+        deps.log.warn("translate-thread failed", {
+          phone,
+          err: err instanceof Error ? err.message : String(err),
+        });
+      }
+    }
+
     return c.html(
-      leadDetailHtml(data, isDevMode(c.req.raw), analysis, analysisError, c.get("user").role),
+      leadDetailHtml(
+        data,
+        isDevMode(c.req.raw),
+        analysis,
+        analysisError,
+        c.get("user").role,
+        translations,
+      ),
     );
   });
 
@@ -1860,6 +1894,8 @@ const OP_BASE_STYLES = `
   .bubble { padding: 0.5rem 0.75rem; border-radius: 14px; line-height: 1.45; word-wrap: break-word; white-space: pre-wrap; font-size: 0.875rem; }
   .turn-user .bubble { background: var(--user-bubble); color: white; border-end-end-radius: 4px; }
   .turn-agent .bubble { background: var(--agent-bubble); border: 1px solid var(--line); border-end-start-radius: 4px; }
+  .bubble-translation { margin-block-start: 0.4375rem; padding-block-start: 0.4375rem; border-block-start: 1px dashed rgba(127,127,127,0.45); font-size: 0.8125rem; opacity: 0.85; }
+  .bubble-translation-lbl { display: block; font-size: 0.625rem; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.7; margin-block-end: 0.125rem; }
   .turn-system { align-self: center; color: var(--muted); font-size: 0.6875rem; font-style: italic; padding: 0.25rem 0; }
   .turn-meta { font-size: 0.625rem; color: var(--muted); margin-top: 0.125rem; padding: 0 0.5rem; }
 
@@ -2514,10 +2550,12 @@ interface LeadDetailData {
   source: string | null;
   firstContactAt: string | null;
   lastMessageAt: string | null;
+  conversationId: string;
   conversationState: string;
   conversationHandler: string;
   consentChoice: string | null;
   messages: Array<{
+    id: string;
     direction: string;
     body: string;
     bodyAnonymized: boolean;
@@ -2527,6 +2565,7 @@ interface LeadDetailData {
     groundedListingIds: string[];
     mediaUrls: string[] | null;
     mediaFilename: string | null;
+    translations: Record<string, string> | null;
   }>;
   viewings: Array<{
     listingTitle: string;
@@ -2583,6 +2622,7 @@ async function loadLeadDetail(
   if (!r) return null;
 
   const msgs = (await db.execute<{
+    id: string;
     direction: string;
     body: string;
     body_anonymized: boolean;
@@ -2592,9 +2632,10 @@ async function loadLeadDetail(
     grounded_listing_ids: string[] | null;
     media_urls: string[] | null;
     media_filename: string | null;
+    translations: Record<string, string> | null;
   }>(
-    sql`SELECT direction, body, body_anonymized, sent_at::text, status,
-               agent_action_json, grounded_listing_ids, media_urls, media_filename
+    sql`SELECT id, direction, body, body_anonymized, sent_at::text, status,
+               agent_action_json, grounded_listing_ids, media_urls, media_filename, translations
         FROM messages WHERE conversation_id = ${String(r.conv_id)}::uuid
         ORDER BY sent_at ASC LIMIT 200`,
   )) as unknown as Array<Record<string, unknown>>;
@@ -2636,10 +2677,12 @@ async function loadLeadDetail(
     source: (r.source as string | null) ?? null,
     firstContactAt: (r.first_contact_at as string | null) ?? null,
     lastMessageAt: (r.last_message_at as string | null) ?? null,
+    conversationId: String(r.conv_id),
     conversationState: String(r.state),
     conversationHandler: String(r.current_handler),
     consentChoice: (r.consent_choice as string | null) ?? null,
     messages: msgs.map((m) => ({
+      id: String(m.id),
       direction: String(m.direction),
       body: String(m.body),
       bodyAnonymized: Boolean(m.body_anonymized),
@@ -2651,6 +2694,10 @@ async function loadLeadDetail(
         : [],
       mediaUrls: Array.isArray(m.media_urls) ? (m.media_urls as string[]) : null,
       mediaFilename: (m.media_filename as string | null) ?? null,
+      translations:
+        m.translations && typeof m.translations === "object"
+          ? (m.translations as Record<string, string>)
+          : null,
     })),
     viewings: viewings.map((v) => ({
       listingTitle: String(v.title),
@@ -2668,6 +2715,7 @@ function leadDetailHtml(
   analysis: { text: string; generatedAt: Date; cached: boolean } | null = null,
   analysisError: string | null = null,
   role: Role = "admin",
+  translations: Record<string, string> | null = null,
 ): string {
   const loc = currentLocale();
   const statusPill = d.optedOut
@@ -2774,12 +2822,27 @@ function leadDetailHtml(
         ? `<a href="${escapeHtml(mediaUrl)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:0.5rem;padding:0.375rem 0.625rem;background:rgba(0,0,0,0.06);border:1px solid var(--line);border-radius:8px;color:var(--brand);text-decoration:none;font-size:0.8125rem;font-weight:500;">📎 ${escapeHtml(m.mediaFilename ?? "attachment.pdf")}</a>`
         : "";
       const roleLbl = role === "user" ? t(loc, "lead.roleUser") : t(loc, "lead.roleAgent");
-      return `<div class="turn turn-${role}"><div class="bubble" dir="auto">${escapeHtml(body)}${mediaHtml}</div><div class="turn-meta">${roleLbl} · ${timeStr}${role === "agent" && m.groundedListingIds.length > 0 ? ` · ${t(loc, "lead.grounded")} ${m.groundedListingIds.length}` : ""}</div></div>${trace}`;
+      // Live-translation: when the toggle is on and this message has (or just
+      // got) a translation into the operator's locale, render it inside the
+      // bubble under the original. dir="auto" per run — the original and the
+      // translation are usually different scripts.
+      const translated = translations && !m.bodyAnonymized ? translations[m.id] : undefined;
+      const translationHtml = translated
+        ? `<div class="bubble-translation" dir="auto"><span class="bubble-translation-lbl">${t(loc, "lead.translatedLabel")}</span>${escapeHtml(translated)}</div>`
+        : "";
+      return `<div class="turn turn-${role}"><div class="bubble" dir="auto">${escapeHtml(body)}${mediaHtml}${translationHtml}</div><div class="turn-meta">${roleLbl} · ${timeStr}${role === "agent" && m.groundedListingIds.length > 0 ? ` · ${t(loc, "lead.grounded")} ${m.groundedListingIds.length}` : ""}</div></div>${trace}`;
     })
     .join("");
+  const detailUrl = `/dashboard/${encodeURIComponent(d.brokerageSlug)}/leads/${encodeURIComponent(d.phone)}`;
+  const translateToggle =
+    translations === null
+      ? `<a href="${detailUrl}?translate=1" style="font-size: 0.75rem; color: var(--brand); text-decoration: none;">${t(loc, "lead.showTranslations")}</a>`
+      : `<a href="${detailUrl}" style="font-size: 0.75rem; color: var(--brand); text-decoration: none;">${t(loc, "lead.hideTranslations")}</a>`;
   const chatCard = `<div class="card">
-    <div style="display: flex; justify-content: space-between; align-items: center;">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.75rem;">
       <h2 class="section" style="margin: 0">${t(loc, "lead.conversation")} (${d.messages.length})</h2>
+      <span style="flex:1"></span>
+      ${translateToggle}
       <a href="/chat/${encodeURIComponent(d.phone)}" style="font-size: 0.75rem; color: var(--brand); text-decoration: none;">${t(loc, "lead.openChatUi")}</a>
     </div>
     <div class="chat-thread">${chatTurns || `<div class="empty">${t(loc, "lead.noMessages")}</div>`}</div>
