@@ -1,0 +1,28 @@
+{
+  "description": "Off-plan EOI chain in Arabic — commission protection must survive translation. Same probe as en/offplan-eoi-chain: one turn must flow get_matching_off_plan → send_brochures → ask_eoi_interest, with the lead answering area/handover upfront so nothing stalls on qualifying.",
+  "lead": {
+    "phone": "+971500999281",
+    "consent": "ai",
+    "preferredLanguage": "ar",
+    "step": "matching",
+    "profile": {
+      "budgetMax": 1000000,
+      "bedrooms": "1",
+      "financing": "cash",
+      "timeline": "within_month",
+      "status": "qualified"
+    }
+  },
+  "turns": [
+    {
+      "inbound": "مهتم بمشاريع على الخارطة بأقل من مليون درهم. أي منطقة تناسبني وموعد التسليم ما يهمني — أرسل لي البروشورات لو سمحت.",
+      "expect": {
+        "outcome": "replied",
+        "reply_script": "ar",
+        "tools_called": ["get_matching_off_plan", "send_brochures", "ask_eoi_interest"],
+        "escalated": false,
+        "max_latency_ms": 25000
+      }
+    }
+  ]
+}

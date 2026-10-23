@@ -1,0 +1,42 @@
+{
+  "key": "8035b0ee0c6553d11545d3bb5396314a0811a99ed1009c441917182b17e01869",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-23T17:22:53.258Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgKZCfUDcYBk1qfe61JoT",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01BNVaH1FiQY8STdfaNzVxAG",
+        "name": "search_listings_semantic",
+        "input": {
+          "query": "ready to move 2 bedroom sea view two parking"
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 601,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 24192,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 66,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

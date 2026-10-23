@@ -1,0 +1,45 @@
+{
+  "key": "b10fc4ca132b4056d5107bcf85603f7ff143ee0fef5c03e439ad5026b9871638",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-23T17:22:40.867Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgKZBh9Py56b2ETPST3Gp",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01KqXzZ4hA37BnG3mDJHNhX8",
+        "name": "get_matching_listings",
+        "input": {
+          "area": "जेबीआर",
+          "bedrooms": "3",
+          "budget_max": 5000000,
+          "transaction": "sale"
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 582,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 24192,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 117,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

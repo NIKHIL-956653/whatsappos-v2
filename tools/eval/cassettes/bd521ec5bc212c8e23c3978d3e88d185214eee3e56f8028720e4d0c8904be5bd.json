@@ -1,0 +1,46 @@
+{
+  "key": "bd521ec5bc212c8e23c3978d3e88d185214eee3e56f8028720e4d0c8904be5bd",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-23T17:22:31.856Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgKZAsuXkDZDkZJMovuwV",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "AED 1M से कम में अभी एक प्रोजेक्ट मिला — *MAG 22* by MAG Lifestyle Developments, Meydan One में। Studio, 1BR और 2BR options, AED 9.5 लाख से शुरू, 60/40 payment plan, handover जून 2027।\n\nहालाँकि इस प्रोजेक्ट का PDF brochure अभी हमारे सिस्टम में उपलब्ध नहीं है, इसलिए भेज नहीं पाया।\n\nक्या आप *MAG 22* के लिए Expression of Interest (EOI) रजिस्टर करना चाहेंगे?"
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_0184GWpUJVYxxyx8Ey4htySG",
+        "name": "ask_eoi_interest",
+        "input": {
+          "project_name": "MAG 22"
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1133,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 24192,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 261,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

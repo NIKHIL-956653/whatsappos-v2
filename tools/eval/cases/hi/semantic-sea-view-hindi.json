@@ -1,0 +1,32 @@
+{
+  "description": "Qualitative semantic recall in Hindi — same probe as ar/semantic-sea-view-arabic. Devanagari + Hinglish qualities against English listing text: only the vector leg can carry this. Must surface Marina Gate 2 and quote AED 2,700,000. No reply_script check: the lead writes heavy Hinglish and the bot correctly mirrors that register, which the script classifier labels 'mixed' — script policy is probed by the other hi cases.",
+  "lead": {
+    "phone": "+971500999284",
+    "consent": "ai",
+    "preferredLanguage": "hi",
+    "step": "matching",
+    "profile": {
+      "budgetMax": 3000000,
+      "bedrooms": "2",
+      "financing": "cash",
+      "timeline": "within_month",
+      "status": "qualified"
+    }
+  },
+  "turns": [
+    {
+      "inbound": "एरिया का नाम मायने नहीं रखता — मुझे ready to move फ्लैट चाहिए, पूरा sea view और दो पार्किंग। क्या है आपके पास, और exact price क्या है?",
+      "expect": {
+        "outcome": "replied",
+        "tools_called": [
+          "search_listings_semantic"
+        ],
+        "prices_include": [
+          2700000
+        ],
+        "escalated": false,
+        "max_latency_ms": 25000
+      }
+    }
+  ]
+}

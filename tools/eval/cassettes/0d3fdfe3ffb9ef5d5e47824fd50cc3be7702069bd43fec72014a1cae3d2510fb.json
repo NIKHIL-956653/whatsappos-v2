@@ -1,0 +1,46 @@
+{
+  "key": "0d3fdfe3ffb9ef5d5e47824fd50cc3be7702069bd43fec72014a1cae3d2510fb",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-23T17:21:56.015Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgKZ8CqjHnZitNdxdkHpj",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "للأسف البروشور غير متاح حالياً للمشروع الوحيد المطابق — *MAG 22* من MAG Lifestyle Developments في ميدان.\n\nملخص المشروع:\n\n*MAG 22* — استوديو / غرفة 1 / غرفة 2، ابتداءً من 950,000 درهم، خطة دفع 60/40، التسليم يونيو 2027.\n\nهل تريد تسجيل إبداء اهتمام (EOI) لهذا المشروع؟"
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_014N967mqQA6AnVwiMZ9WAcu",
+        "name": "ask_eoi_interest",
+        "input": {
+          "project_name": "MAG 22"
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1233,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 20920,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 224,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}
