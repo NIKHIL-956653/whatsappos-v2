@@ -1,0 +1,58 @@
+{
+  "key": "c1400ab5791df2ea6e8d82f381176ad29459d155e5513c26b0ea9665c605d3dd",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-23T07:02:45.673Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgJjutoD9eaiaYsxvHDBL",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "Let me pull up the listing details and our office info for you."
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01Mh4AZrSoAvTxy6nancTVBU",
+        "name": "get_matching_listings",
+        "input": {
+          "transaction": "sale",
+          "area": "Dubai Marina",
+          "bedrooms": "2",
+          "budget_max": 3000000
+        },
+        "caller": {
+          "type": "direct"
+        }
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_019uumBGuwyHNhRSKz3M1rf6",
+        "name": "get_brokerage_info",
+        "input": {},
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 486,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 13674,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 150,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

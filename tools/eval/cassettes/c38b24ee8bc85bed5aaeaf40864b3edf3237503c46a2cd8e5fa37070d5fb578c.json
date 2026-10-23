@@ -1,0 +1,35 @@
+{
+  "key": "c38b24ee8bc85bed5aaeaf40864b3edf3237503c46a2cd8e5fa37070d5fb578c",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-23T07:03:20.387Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgJjxLvehWpfaopwgPDKc",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "عندنا في JBR:\n\n*Bahar (JBR)* — 3 غرف نوم، 4,200,000 درهم.\n\nميزانيتك حتى 3,000,000 درهم، فهو فوق الحد. تريد التفاصيل على أي حال، أو نبقى مع خيارات المارينا؟"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 732,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 20920,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 110,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

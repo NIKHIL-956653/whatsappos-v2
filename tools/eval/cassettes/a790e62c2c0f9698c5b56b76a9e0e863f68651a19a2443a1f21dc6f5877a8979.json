@@ -1,0 +1,46 @@
+{
+  "key": "a790e62c2c0f9698c5b56b76a9e0e863f68651a19a2443a1f21dc6f5877a8979",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-10-23T07:04:41.281Z",
+  "response": {
+    "model": "claude-haiku-5-5",
+    "id": "msg_011CgJk4QxQm5SJpYUAWCY9k",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01Bkbvo51hqKiqWwW7fxj152",
+        "name": "entailment_verdict",
+        "input": {
+          "rationale": "Nearly all property claims match the evidence (sea view, upgraded finishes, parking counts, beach access, chiller free, bathrooms, sqft, Marina view); the budget and price remarks are price figures or lead-side context, and no unsupported property claim is present.",
+          "unsupported_claims": []
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 2272,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 147,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

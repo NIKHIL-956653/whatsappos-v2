@@ -1,0 +1,46 @@
+{
+  "key": "c48afc926b2fbe326689de1c3a87bb90e22236dce2099efdca4d38f5aa100e2d",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-10-23T07:00:36.232Z",
+  "response": {
+    "model": "claude-haiku-5-5",
+    "id": "msg_011CgJjkS1Pyh3UiRw4vP2Hx",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_015TGyjnFHc1PdsRekfRBaqa",
+        "name": "entailment_verdict",
+        "input": {
+          "rationale": "The reply's bedroom counts, sqft, prices, partial marina view, full sea view, and upgraded finishes all match the evidence; the rest is a question.",
+          "unsupported_claims": []
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1648,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 112,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

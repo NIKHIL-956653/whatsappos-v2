@@ -1,0 +1,35 @@
+{
+  "key": "6bbef10a489133e10580e0ad64463f690a69b26ebb4e9c0c6aafeeefed6bebc4",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-23T07:02:05.412Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgJjryApQAYNm1YZhiq2h",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "Would you like to register an EOI for *MAG 22*? It locks your spot with the developer for launch day. Reply \"Yes\", \"Tell me more\", or \"Not now\"."
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1154,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 13674,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 44,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}
