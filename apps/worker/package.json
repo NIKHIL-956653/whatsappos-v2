@@ -10,6 +10,7 @@
     "./agent/agent-actions": "./src/agent/agent-actions.ts",
     "./lib/google-calendar": "./src/lib/google-calendar.ts",
     "./lib/analyse-lead": "./src/lib/analyse-lead.ts",
+    "./lib/translate-thread": "./src/lib/translate-thread.ts",
     "./eval": "./src/eval/index.ts"
   },
   "scripts": {

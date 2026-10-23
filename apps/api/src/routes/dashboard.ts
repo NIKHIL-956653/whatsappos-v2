@@ -3,7 +3,7 @@ import { type Logger, getEnv } from "@whatsappos/shared";
 import { Hono } from "hono";
 import { type DashboardEnv, type Role, requireRole } from "../lib/auth-middleware";
 import { parseCsvAsRecords } from "../lib/csv-parse";
-import { bidiIsolate, dirFor, formatAed, formatDateTime, t } from "../lib/i18n";
+import { bidiIsolate, dirFor, formatAed, formatDateTime, statusLabel, t } from "../lib/i18n";
 import { currentLocale, operatorLocaleMiddleware } from "../lib/i18n-hono";
 import {
   type ImportPreview,
@@ -345,8 +345,42 @@ export function createDashboardRoute(deps: DashboardRouteDeps): Hono<DashboardEn
       }
     }
 
+    // Operator live-translation (Phase 7): ?translate=1 renders each message
+    // with a translation into the operator's locale. Cached per message in
+    // messages.translations; one batched Haiku call covers the rest. Fail-open:
+    // a failed call still renders the thread, just without translations.
+    let translations: Record<string, string> | null = null;
+    if (c.req.query("translate") === "1") {
+      try {
+        const { mergeTranslations, translateThread } = await import(
+          "@whatsappos/worker/lib/translate-thread"
+        );
+        const target = currentLocale();
+        const fresh = await translateThread(deps.db, deps.log, {
+          brokerageId: data.brokerageId,
+          conversationId: data.conversationId,
+          messages: data.messages,
+          target,
+        });
+        translations = mergeTranslations(data.messages, target, fresh);
+      } catch (err) {
+        translations = {};
+        deps.log.warn("translate-thread failed", {
+          phone,
+          err: err instanceof Error ? err.message : String(err),
+        });
+      }
+    }
+
     return c.html(
-      leadDetailHtml(data, isDevMode(c.req.raw), analysis, analysisError, c.get("user").role),
+      leadDetailHtml(
+        data,
+        isDevMode(c.req.raw),
+        analysis,
+        analysisError,
+        c.get("user").role,
+        translations,
+      ),
     );
   });
 
@@ -1860,6 +1894,8 @@ const OP_BASE_STYLES = `
   .bubble { padding: 0.5rem 0.75rem; border-radius: 14px; line-height: 1.45; word-wrap: break-word; white-space: pre-wrap; font-size: 0.875rem; }
   .turn-user .bubble { background: var(--user-bubble); color: white; border-end-end-radius: 4px; }
   .turn-agent .bubble { background: var(--agent-bubble); border: 1px solid var(--line); border-end-start-radius: 4px; }
+  .bubble-translation { margin-block-start: 0.4375rem; padding-block-start: 0.4375rem; border-block-start: 1px dashed rgba(127,127,127,0.45); font-size: 0.8125rem; opacity: 0.85; }
+  .bubble-translation-lbl { display: block; font-size: 0.625rem; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.7; margin-block-end: 0.125rem; }
   .turn-system { align-self: center; color: var(--muted); font-size: 0.6875rem; font-style: italic; padding: 0.25rem 0; }
   .turn-meta { font-size: 0.625rem; color: var(--muted); margin-top: 0.125rem; padding: 0 0.5rem; }
 
@@ -2514,10 +2550,12 @@ interface LeadDetailData {
   source: string | null;
   firstContactAt: string | null;
   lastMessageAt: string | null;
+  conversationId: string;
   conversationState: string;
   conversationHandler: string;
   consentChoice: string | null;
   messages: Array<{
+    id: string;
     direction: string;
     body: string;
     bodyAnonymized: boolean;
@@ -2527,6 +2565,7 @@ interface LeadDetailData {
     groundedListingIds: string[];
     mediaUrls: string[] | null;
     mediaFilename: string | null;
+    translations: Record<string, string> | null;
   }>;
   viewings: Array<{
     listingTitle: string;
@@ -2583,6 +2622,7 @@ async function loadLeadDetail(
   if (!r) return null;
 
   const msgs = (await db.execute<{
+    id: string;
     direction: string;
     body: string;
     body_anonymized: boolean;
@@ -2592,9 +2632,10 @@ async function loadLeadDetail(
     grounded_listing_ids: string[] | null;
     media_urls: string[] | null;
     media_filename: string | null;
+    translations: Record<string, string> | null;
   }>(
-    sql`SELECT direction, body, body_anonymized, sent_at::text, status,
-               agent_action_json, grounded_listing_ids, media_urls, media_filename
+    sql`SELECT id, direction, body, body_anonymized, sent_at::text, status,
+               agent_action_json, grounded_listing_ids, media_urls, media_filename, translations
         FROM messages WHERE conversation_id = ${String(r.conv_id)}::uuid
         ORDER BY sent_at ASC LIMIT 200`,
   )) as unknown as Array<Record<string, unknown>>;
@@ -2636,10 +2677,12 @@ async function loadLeadDetail(
     source: (r.source as string | null) ?? null,
     firstContactAt: (r.first_contact_at as string | null) ?? null,
     lastMessageAt: (r.last_message_at as string | null) ?? null,
+    conversationId: String(r.conv_id),
     conversationState: String(r.state),
     conversationHandler: String(r.current_handler),
     consentChoice: (r.consent_choice as string | null) ?? null,
     messages: msgs.map((m) => ({
+      id: String(m.id),
       direction: String(m.direction),
       body: String(m.body),
       bodyAnonymized: Boolean(m.body_anonymized),
@@ -2651,6 +2694,10 @@ async function loadLeadDetail(
         : [],
       mediaUrls: Array.isArray(m.media_urls) ? (m.media_urls as string[]) : null,
       mediaFilename: (m.media_filename as string | null) ?? null,
+      translations:
+        m.translations && typeof m.translations === "object"
+          ? (m.translations as Record<string, string>)
+          : null,
     })),
     viewings: viewings.map((v) => ({
       listingTitle: String(v.title),
@@ -2668,97 +2715,102 @@ function leadDetailHtml(
   analysis: { text: string; generatedAt: Date; cached: boolean } | null = null,
   analysisError: string | null = null,
   role: Role = "admin",
+  translations: Record<string, string> | null = null,
 ): string {
+  const loc = currentLocale();
   const statusPill = d.optedOut
-    ? `<span class="pill pill-opted-out">⊘ Opted out</span>`
+    ? `<span class="pill pill-opted-out">${t(loc, "ov.pillOptedOut")}</span>`
     : d.escalated
-      ? `<span class="pill pill-escalated">! Needs human</span>`
+      ? `<span class="pill pill-escalated">${t(loc, "ov.pillNeedsHuman")}</span>`
       : d.qualificationStatus === "qualified"
-        ? `<span class="pill pill-qualified">✓ Qualified</span>`
+        ? `<span class="pill pill-qualified">${t(loc, "ov.pillQualified")}</span>`
         : `<span class="pill pill-qualifying">⋯ ${escapeHtml(d.qualificationStatus)}</span>`;
 
   const requirementCard = `<div class="card">
-    <h2 class="section" style="margin-top:0">Captured requirements</h2>
+    <h2 class="section" style="margin-top:0">${t(loc, "lead.capturedReqs")}</h2>
     <div class="meta-grid">
-      <div><div class="lbl">Area</div><div>${d.area ? escapeHtml(d.area) : "<span style='color:var(--muted)'>—</span>"}</div></div>
-      <div><div class="lbl">Bedrooms</div><div>${d.bedrooms ? escapeHtml(d.bedrooms) : "<span style='color:var(--muted)'>—</span>"}</div></div>
-      <div><div class="lbl">Budget</div><div>${d.budgetMax ? `AED ${d.budgetMax.toLocaleString()}${d.budgetMin && d.budgetMin !== d.budgetMax ? ` (min ${d.budgetMin.toLocaleString()})` : ""}` : "<span style='color:var(--muted)'>—</span>"}</div></div>
-      <div><div class="lbl">Timeline</div><div>${d.timeline ? escapeHtml(d.timeline) : "<span style='color:var(--muted)'>—</span>"}</div></div>
-      <div><div class="lbl">Financing</div><div>${d.financing ? escapeHtml(d.financing) : "<span style='color:var(--muted)'>—</span>"}</div></div>
-      <div><div class="lbl">Language</div><div>${d.preferredLanguage ? escapeHtml(d.preferredLanguage) : "<span style='color:var(--muted)'>—</span>"}</div></div>
+      <div><div class="lbl">${t(loc, "ov.fArea")}</div><div>${d.area ? escapeHtml(d.area) : "<span style='color:var(--muted)'>—</span>"}</div></div>
+      <div><div class="lbl">${t(loc, "ov.fBeds")}</div><div>${d.bedrooms ? escapeHtml(d.bedrooms) : "<span style='color:var(--muted)'>—</span>"}</div></div>
+      <div><div class="lbl">${t(loc, "ov.fBudget")}</div><div>${d.budgetMax ? `${formatAed(d.budgetMax, loc)}${d.budgetMin && d.budgetMin !== d.budgetMax ? ` (min ${d.budgetMin.toLocaleString()})` : ""}` : "<span style='color:var(--muted)'>—</span>"}</div></div>
+      <div><div class="lbl">${t(loc, "ov.fTimeline")}</div><div>${d.timeline ? escapeHtml(d.timeline) : "<span style='color:var(--muted)'>—</span>"}</div></div>
+      <div><div class="lbl">${t(loc, "ov.fFinancing")}</div><div>${d.financing ? escapeHtml(d.financing) : "<span style='color:var(--muted)'>—</span>"}</div></div>
+      <div><div class="lbl">${t(loc, "lead.language")}</div><div>${d.preferredLanguage ? escapeHtml(d.preferredLanguage) : "<span style='color:var(--muted)'>—</span>"}</div></div>
     </div>
   </div>`;
 
   const handlerLabel =
     d.conversationHandler === "ai"
-      ? "AI receptionist"
+      ? t(loc, "lead.handlerAi")
       : d.conversationHandler === "escalated"
-        ? "Human agent (escalated)"
+        ? t(loc, "lead.handlerEscalated")
         : d.conversationHandler === "human"
-          ? "Human agent"
-          : "Awaiting choice";
+          ? t(loc, "lead.handlerHuman")
+          : t(loc, "lead.handlerAwaiting");
   const stateLabel =
     d.conversationState === "active"
-      ? "Open"
+      ? t(loc, "lead.stateOpen")
       : d.conversationState === "escalated"
-        ? "Needs human"
+        ? t(loc, "lead.stateNeedsHuman")
         : d.conversationState === "spam"
-          ? "Spam (silent)"
+          ? t(loc, "lead.stateSpam")
           : d.conversationState;
   const consentLabel =
     d.consentChoice === "ai"
-      ? "Talk to AI"
+      ? t(loc, "lead.consentAi")
       : d.consentChoice === "ai_implicit"
-        ? "Talk to AI (implicit)"
+        ? t(loc, "lead.consentAiImplicit")
         : d.consentChoice === "human"
-          ? "Wait for human"
+          ? t(loc, "lead.consentHuman")
           : d.consentChoice === "pending"
-            ? "Asked, no reply yet"
+            ? t(loc, "lead.consentPending")
             : d.consentChoice === "none"
-              ? "Opted out"
+              ? t(loc, "lead.consentNone")
               : null;
   const conversationCard = `<div class="card">
-    <h2 class="section" style="margin-top:0">Conversation state</h2>
+    <h2 class="section" style="margin-top:0">${t(loc, "lead.convState")}</h2>
     <div class="meta-grid">
-      <div><div class="lbl">Status</div><div>${escapeHtml(stateLabel)}</div></div>
-      <div><div class="lbl">Who's handling</div><div>${escapeHtml(handlerLabel)}</div></div>
-      <div><div class="lbl">Lead chose</div><div>${consentLabel ? escapeHtml(consentLabel) : "<span style='color:var(--muted)'>—</span>"}</div></div>
-      <div><div class="lbl">Came from</div><div>${d.source ? escapeHtml(d.source) : "<span style='color:var(--muted)'>—</span>"}</div></div>
-      <div><div class="lbl">First contact</div><div>${d.firstContactAt ? friendlyDate(d.firstContactAt) : "—"}</div></div>
-      <div><div class="lbl">Last message</div><div>${d.lastMessageAt ? friendlyDate(d.lastMessageAt) : "—"}</div></div>
+      <div><div class="lbl">${t(loc, "lead.status")}</div><div>${escapeHtml(stateLabel)}</div></div>
+      <div><div class="lbl">${t(loc, "lead.whoHandling")}</div><div>${escapeHtml(handlerLabel)}</div></div>
+      <div><div class="lbl">${t(loc, "lead.leadChose")}</div><div>${consentLabel ? escapeHtml(consentLabel) : "<span style='color:var(--muted)'>—</span>"}</div></div>
+      <div><div class="lbl">${t(loc, "lead.cameFrom")}</div><div>${d.source ? escapeHtml(d.source) : "<span style='color:var(--muted)'>—</span>"}</div></div>
+      <div><div class="lbl">${t(loc, "lead.firstContact")}</div><div>${d.firstContactAt ? friendlyDate(d.firstContactAt) : "—"}</div></div>
+      <div><div class="lbl">${t(loc, "lead.lastMessage")}</div><div>${d.lastMessageAt ? friendlyDate(d.lastMessageAt) : "—"}</div></div>
     </div>
   </div>`;
 
   const viewingsCard =
     d.viewings.length > 0
       ? `<div class="card">
-      <h2 class="section" style="margin-top:0">Viewings (${d.viewings.length})</h2>
+      <h2 class="section" style="margin-top:0">${t(loc, "lead.viewings")} (${d.viewings.length})</h2>
       <table>
-        <thead><tr><th>Listing</th><th>When</th><th>Agent</th><th>Status</th></tr></thead>
+        <thead><tr><th>${t(loc, "lead.thListing")}</th><th>${t(loc, "lead.thWhen")}</th><th>${t(loc, "lead.thAgent")}</th><th>${t(loc, "lead.thStatus")}</th></tr></thead>
         <tbody>
           ${d.viewings
             .map(
               (v) => `<tr>
               <td><div style="font-weight:600">${escapeHtml(v.listingTitle)}</div><div style="color:var(--muted);font-size:0.75rem">${escapeHtml(v.listingArea)}</div></td>
-              <td>${new Date(v.scheduledAt).toLocaleString("en-GB", { dateStyle: "short", timeStyle: "short" })}</td>
+              <td>${formatDateTime(new Date(v.scheduledAt), loc)}</td>
               <td>${v.agentName ? escapeHtml(v.agentName) : "<span style='color:var(--muted)'>—</span>"}</td>
-              <td><span class="pill ${v.status === "confirmed" ? "pill-qualified" : v.status === "cancelled" ? "pill-opted-out" : "pill-qualifying"}">${escapeHtml(v.status)}</span></td>
+              <td><span class="pill ${v.status === "confirmed" ? "pill-qualified" : v.status === "cancelled" ? "pill-opted-out" : "pill-qualifying"}">${statusLabel(loc, v.status)}</span></td>
             </tr>`,
             )
             .join("")}
         </tbody>
       </table>
     </div>`
-      : `<div class="card"><h2 class="section" style="margin-top:0">Viewings</h2><div class="empty">No viewings booked yet.</div></div>`;
+      : `<div class="card"><h2 class="section" style="margin-top:0">${t(loc, "lead.viewings")}</h2><div class="empty">${t(loc, "lead.noViewings")}</div></div>`;
 
   const chatTurns = d.messages
     .map((m) => {
       if (m.direction === "system") {
-        return `<div class="turn turn-system">${escapeHtml(m.body)}</div>`;
+        return `<div class="turn turn-system" dir="auto">${escapeHtml(m.body)}</div>`;
       }
       const role = m.direction === "inbound" ? "user" : "agent";
-      const body = m.bodyAnonymized ? "(deleted)" : m.body;
-      const t = new Date(m.sentAt).toLocaleString("en-GB", { hour: "2-digit", minute: "2-digit" });
+      const body = m.bodyAnonymized ? t(loc, "lead.deletedBody") : m.body;
+      const timeStr = new Date(m.sentAt).toLocaleTimeString(loc === "ar" ? "ar-AE" : "en-GB", {
+        hour: "2-digit",
+        minute: "2-digit",
+      });
       const trace = devMode && m.direction === "outbound" ? renderTraceForOutbound(m) : "";
       // Outbound media (off-plan brochure PDFs etc.) renders inside the bubble
       // below the caption as a clickable attachment link.
@@ -2769,15 +2821,31 @@ function leadDetailHtml(
       const mediaHtml = mediaUrl
         ? `<a href="${escapeHtml(mediaUrl)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:0.5rem;padding:0.375rem 0.625rem;background:rgba(0,0,0,0.06);border:1px solid var(--line);border-radius:8px;color:var(--brand);text-decoration:none;font-size:0.8125rem;font-weight:500;">📎 ${escapeHtml(m.mediaFilename ?? "attachment.pdf")}</a>`
         : "";
-      return `<div class="turn turn-${role}"><div class="bubble">${escapeHtml(body)}${mediaHtml}</div><div class="turn-meta">${role} · ${t}${role === "agent" && m.groundedListingIds.length > 0 ? ` · grounded ${m.groundedListingIds.length}` : ""}</div></div>${trace}`;
+      const roleLbl = role === "user" ? t(loc, "lead.roleUser") : t(loc, "lead.roleAgent");
+      // Live-translation: when the toggle is on and this message has (or just
+      // got) a translation into the operator's locale, render it inside the
+      // bubble under the original. dir="auto" per run — the original and the
+      // translation are usually different scripts.
+      const translated = translations && !m.bodyAnonymized ? translations[m.id] : undefined;
+      const translationHtml = translated
+        ? `<div class="bubble-translation" dir="auto"><span class="bubble-translation-lbl">${t(loc, "lead.translatedLabel")}</span>${escapeHtml(translated)}</div>`
+        : "";
+      return `<div class="turn turn-${role}"><div class="bubble" dir="auto">${escapeHtml(body)}${mediaHtml}${translationHtml}</div><div class="turn-meta">${roleLbl} · ${timeStr}${role === "agent" && m.groundedListingIds.length > 0 ? ` · ${t(loc, "lead.grounded")} ${m.groundedListingIds.length}` : ""}</div></div>${trace}`;
     })
     .join("");
+  const detailUrl = `/dashboard/${encodeURIComponent(d.brokerageSlug)}/leads/${encodeURIComponent(d.phone)}`;
+  const translateToggle =
+    translations === null
+      ? `<a href="${detailUrl}?translate=1" style="font-size: 0.75rem; color: var(--brand); text-decoration: none;">${t(loc, "lead.showTranslations")}</a>`
+      : `<a href="${detailUrl}" style="font-size: 0.75rem; color: var(--brand); text-decoration: none;">${t(loc, "lead.hideTranslations")}</a>`;
   const chatCard = `<div class="card">
-    <div style="display: flex; justify-content: space-between; align-items: center;">
-      <h2 class="section" style="margin: 0">Conversation (${d.messages.length})</h2>
-      <a href="/chat/${encodeURIComponent(d.phone)}" style="font-size: 0.75rem; color: var(--brand); text-decoration: none;">Open in chat UI →</a>
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.75rem;">
+      <h2 class="section" style="margin: 0">${t(loc, "lead.conversation")} (${d.messages.length})</h2>
+      <span style="flex:1"></span>
+      ${translateToggle}
+      <a href="/chat/${encodeURIComponent(d.phone)}" style="font-size: 0.75rem; color: var(--brand); text-decoration: none;">${t(loc, "lead.openChatUi")}</a>
     </div>
-    <div class="chat-thread">${chatTurns || `<div class="empty">No messages yet.</div>`}</div>
+    <div class="chat-thread">${chatTurns || `<div class="empty">${t(loc, "lead.noMessages")}</div>`}</div>
   </div>`;
 
   const slugEnc = encodeURIComponent(d.brokerageSlug);
@@ -2788,30 +2856,30 @@ function leadDetailHtml(
         <div class="analysis-head">
           <span class="analysis-icon">✦</span>
           <div>
-            <div class="analysis-title">Lead overview</div>
-            <div class="analysis-sub">${analysis.cached ? "Cached · " : "Just generated · "}${friendlyDate(analysis.generatedAt.toISOString())}</div>
+            <div class="analysis-title">${t(loc, "lead.overviewTitle")}</div>
+            <div class="analysis-sub">${analysis.cached ? `${t(loc, "lead.cached")} · ` : `${t(loc, "lead.justGenerated")} · `}${friendlyDate(analysis.generatedAt.toISOString())}</div>
           </div>
           <span style="flex:1"></span>
-          <a class="btn-secondary" href="${analyseUrl}" style="font-size: 0.75rem; padding: 0.375rem 0.75rem;">Refresh</a>
+          <a class="btn-secondary" href="${analyseUrl}" style="font-size: 0.75rem; padding: 0.375rem 0.75rem;">${t(loc, "lead.refresh")}</a>
         </div>
         <p class="analysis-body">${escapeHtml(analysis.text)}</p>
       </div>`
     : analysisError
-      ? `<div class="card form-error">Couldn't generate the overview: ${escapeHtml(analysisError)}</div>`
+      ? `<div class="card form-error">${t(loc, "lead.analyseError", { msg: escapeHtml(analysisError) })}</div>`
       : "";
   const body = `
   <div class="back-bar">
-    <a class="back-link" href="/dashboard/${slugEnc}">← Overview</a>
+    <a class="back-link" href="/dashboard/${slugEnc}">${t(loc, "lead.backOverview")}</a>
     <span class="back-sep">·</span>
-    <a class="back-link" href="/dashboard/${slugEnc}/escalations">Escalations</a>
+    <a class="back-link" href="/dashboard/${slugEnc}/escalations">${t(loc, "nav.escalations")}</a>
     <span style="flex:1"></span>
-    <a class="btn-primary" href="${analyseUrl}" style="font-size: 0.8125rem; padding: 0.4375rem 0.875rem;">✦ Analyse conversation</a>
-    <a class="btn-secondary" href="/chat/${phoneEnc}" style="font-size: 0.8125rem;">Open in chat</a>
+    <a class="btn-primary" href="${analyseUrl}" style="font-size: 0.8125rem; padding: 0.4375rem 0.875rem;">${t(loc, "lead.analyseConversation")}</a>
+    <a class="btn-secondary" href="/chat/${phoneEnc}" style="font-size: 0.8125rem;">${t(loc, "lead.openInChat")}</a>
   </div>
   ${analysisCard}
   <div class="card lead-hero">
     <div>
-      ${d.name ? `<div class="lead-hero-name">${escapeHtml(d.name)}</div><div class="lead-hero-phone">${escapeHtml(d.phone)}</div>` : `<div class="lead-hero-name">${escapeHtml(d.phone)}</div>`}
+      ${d.name ? `<div class="lead-hero-name">${bidiIsolate(escapeHtml(d.name))}</div><div class="lead-hero-phone">${bidiIsolate(escapeHtml(d.phone))}</div>` : `<div class="lead-hero-name">${bidiIsolate(escapeHtml(d.phone))}</div>`}
     </div>
     <div>${statusPill}</div>
   </div>
@@ -2819,7 +2887,7 @@ function leadDetailHtml(
   ${conversationCard}
   ${viewingsCard}
   ${chatCard}
-  <div style="margin-top: 1rem;"><a class="back" href="/dashboard/${slugEnc}">← Back to overview</a></div>
+  <div style="margin-top: 1rem;"><a class="back" href="/dashboard/${slugEnc}">${t(loc, "lead.backToOverview")}</a></div>
   `;
 
   return opPageShell({
@@ -2827,7 +2895,7 @@ function leadDetailHtml(
     slug: d.brokerageSlug,
     active: "overview",
     title: d.name ?? d.phone,
-    crumb: "Lead",
+    crumb: t(loc, "lead.crumb"),
     body,
     aiPaused: d.aiPaused,
     devMode,
@@ -2949,24 +3017,25 @@ function agentsHtml(
   ok: string | null,
   role: Role = "admin",
 ): string {
+  const loc = currentLocale();
   const slugEnc = encodeURIComponent(d.brokerageSlug);
   const searchBar = `<div class="section-head" style="margin-top: 0;">
     <div></div>
     <form method="GET" action="/dashboard/${slugEnc}/agents" class="search-form">
-      <input type="search" name="q" value="${escapeHtml(d.searchQuery)}" placeholder="Search by name, email, or phone…" autocomplete="off">
-      ${d.searchQuery ? `<a class="search-clear" href="/dashboard/${slugEnc}/agents">Clear</a>` : ""}
+      <input type="search" name="q" value="${escapeHtml(d.searchQuery)}" placeholder="${t(loc, "list.searchAgentsPh")}" autocomplete="off">
+      ${d.searchQuery ? `<a class="search-clear" href="/dashboard/${slugEnc}/agents">${t(loc, "list.clear")}</a>` : ""}
     </form>
   </div>`;
   const empty = d.searchQuery
     ? `<div class="empty-state">
         <div class="empty-state-glyph">○</div>
-        <div class="empty-state-title">No agents match "${escapeHtml(d.searchQuery)}"</div>
-        <div class="empty-state-sub">Try a different search, or <a href="/dashboard/${slugEnc}/agents">clear the filter</a>.</div>
+        <div class="empty-state-title">${t(loc, "list.noAgentsMatch", { q: escapeHtml(d.searchQuery) })}</div>
+        <div class="empty-state-sub">${t(loc, "list.tryDifferent")} <a href="/dashboard/${slugEnc}/agents">${t(loc, "list.clear")}</a></div>
       </div>`
     : `<div class="empty-state">
         <div class="empty-state-glyph">○</div>
-        <div class="empty-state-title">No agents yet</div>
-        <div class="empty-state-sub">Add your first agent so the bot can route viewing confirmations to them.</div>
+        <div class="empty-state-title">${t(loc, "list.noAgentsYet")}</div>
+        <div class="empty-state-sub">${t(loc, "list.noAgentsSub")}</div>
       </div>`;
   const body =
     d.rows.length === 0
@@ -2974,7 +3043,7 @@ function agentsHtml(
       : `${searchBar}<div class="card" style="padding: 0;">
         <table>
           <thead><tr>
-            <th style="padding-inline-start: 1rem;">Name</th><th>Languages</th><th>Listings</th><th>Slack ID</th><th>Status</th><th style="padding-inline-end: 1rem;"></th>
+            <th style="padding-inline-start: 1rem;">${t(loc, "list.thName")}</th><th>${t(loc, "list.thLanguages")}</th><th>${t(loc, "list.thListings")}</th><th>Slack ID</th><th>${t(loc, "list.thStatus")}</th><th style="padding-inline-end: 1rem;"></th>
           </tr></thead>
           <tbody>
             ${d.rows
@@ -2992,8 +3061,8 @@ function agentsHtml(
                 <td>${a.languages.map((l) => escapeHtml(l)).join(", ") || "—"}</td>
                 <td>${a.listingsCount}</td>
                 <td><code style="font-size: 0.75rem; color: var(--muted);">${a.slackUserId ? escapeHtml(a.slackUserId) : "—"}</code></td>
-                <td>${a.active ? `<span class="pill pill-active">Active</span>` : `<span class="pill pill-inactive">Inactive</span>`}</td>
-                <td style="padding-inline-end: 1rem; text-align: end;">${role === "admin" ? `<a class="table-edit-link" href="/dashboard/${encodeURIComponent(d.brokerageSlug)}/agents/${encodeURIComponent(a.id)}/edit">Edit</a>` : ""}</td>
+                <td>${a.active ? `<span class="pill pill-active">${t(loc, "list.pillActive")}</span>` : `<span class="pill pill-inactive">${t(loc, "list.pillInactive")}</span>`}</td>
+                <td style="padding-inline-end: 1rem; text-align: end;">${role === "admin" ? `<a class="table-edit-link" href="/dashboard/${encodeURIComponent(d.brokerageSlug)}/agents/${encodeURIComponent(a.id)}/edit">${t(loc, "list.edit")}</a>` : ""}</td>
               </tr>`,
               )
               .join("")}
@@ -3003,14 +3072,14 @@ function agentsHtml(
   // Admins see the Add + Pause buttons in the header; non-admins get no header actions.
   const headerActions =
     role === "admin"
-      ? `<a class="btn-primary" href="/dashboard/${encodeURIComponent(d.brokerageSlug)}/agents/new">+ Add agent</a> ${renderAiPauseToggle(d.brokerageSlug, d.aiPaused)}`
+      ? `<a class="btn-primary" href="/dashboard/${encodeURIComponent(d.brokerageSlug)}/agents/new">${t(loc, "list.addAgent")}</a> ${renderAiPauseToggle(d.brokerageSlug, d.aiPaused)}`
       : "";
   return opPageShell({
     brokerageName: d.brokerageName,
     slug: d.brokerageSlug,
     active: "agents",
-    title: `Agents (${d.rows.length})`,
-    crumb: "People",
+    title: `${t(loc, "list.agentsTitle")} (${d.rows.length})`,
+    crumb: t(loc, "list.crumbPeople"),
     body,
     aiPaused: d.aiPaused,
     devMode,
@@ -3234,6 +3303,7 @@ function listingsHtml(
   ok: string | null,
   role: Role = "admin",
 ): string {
+  const loc = currentLocale();
   const slugEnc2 = encodeURIComponent(d.brokerageSlug);
   const filterHref = (tx: string, area: string) => {
     const p = new URLSearchParams();
@@ -3281,8 +3351,8 @@ function listingsHtml(
       </div>`
     : `<div class="empty-state">
         <div class="empty-state-glyph">⌂</div>
-        <div class="empty-state-title">No listings yet</div>
-        <div class="empty-state-sub">Add your first listing so the bot has something to show leads.</div>
+        <div class="empty-state-title">${t(loc, "list.noListingsYet")}</div>
+        <div class="empty-state-sub">${t(loc, "list.noListingsSub")}</div>
       </div>`;
   const body =
     d.rows.length === 0
@@ -3290,7 +3360,7 @@ function listingsHtml(
       : `${searchBar}<div class="card" style="padding: 0;">
         <table>
           <thead><tr>
-            <th style="padding-inline-start: 1rem;">Title</th><th>Area</th><th>Beds</th><th>Price</th><th>Type</th><th>Agent</th><th style="padding-inline-end: 1rem;"></th>
+            <th style="padding-inline-start: 1rem;">${t(loc, "list.thTitle")}</th><th>${t(loc, "list.thArea")}</th><th>${t(loc, "list.thBeds")}</th><th>${t(loc, "list.thPrice")}</th><th>${t(loc, "list.thType")}</th><th>${t(loc, "list.thAgent")}</th><th style="padding-inline-end: 1rem;"></th>
           </tr></thead>
           <tbody>
             ${d.rows
@@ -3302,10 +3372,10 @@ function listingsHtml(
                 </td>
                 <td>${escapeHtml(l.area)}</td>
                 <td>${escapeHtml(l.bedrooms)}</td>
-                <td>AED ${l.priceAed.toLocaleString()}${l.rentPeriod ? `/${l.rentPeriod}` : ""}</td>
-                <td><span class="pill ${l.transaction === "sale" ? "pill-sale" : "pill-rent"}">${escapeHtml(l.transaction)}</span></td>
+                <td>${formatAed(l.priceAed, loc)}${l.rentPeriod ? `/${l.rentPeriod}` : ""}</td>
+                <td><span class="pill ${l.transaction === "sale" ? "pill-sale" : "pill-rent"}">${l.transaction === "sale" ? t(loc, "list.sale") : l.transaction === "rent" ? t(loc, "list.rent") : escapeHtml(l.transaction)}</span></td>
                 <td style="color: var(--muted); font-size: 0.875rem;">${l.agentName ? escapeHtml(l.agentName) : "—"}</td>
-                <td style="padding-inline-end: 1rem; text-align: end;">${role === "admin" ? `<a class="table-edit-link" href="/dashboard/${encodeURIComponent(d.brokerageSlug)}/listings/${encodeURIComponent(l.id)}/edit">Edit</a>` : ""}</td>
+                <td style="padding-inline-end: 1rem; text-align: end;">${role === "admin" ? `<a class="table-edit-link" href="/dashboard/${encodeURIComponent(d.brokerageSlug)}/listings/${encodeURIComponent(l.id)}/edit">${t(loc, "list.edit")}</a>` : ""}</td>
               </tr>`,
               )
               .join("")}
@@ -3314,14 +3384,14 @@ function listingsHtml(
       </div>`;
   const headerActions =
     role === "admin"
-      ? `<a class="btn-secondary" href="/dashboard/${encodeURIComponent(d.brokerageSlug)}/listings/import">Import CSV</a> <a class="btn-primary" href="/dashboard/${encodeURIComponent(d.brokerageSlug)}/listings/new">+ Add listing</a> ${renderAiPauseToggle(d.brokerageSlug, d.aiPaused)}`
+      ? `<a class="btn-secondary" href="/dashboard/${encodeURIComponent(d.brokerageSlug)}/listings/import">${t(loc, "list.importCsv")}</a> <a class="btn-primary" href="/dashboard/${encodeURIComponent(d.brokerageSlug)}/listings/new">${t(loc, "list.addListing")}</a> ${renderAiPauseToggle(d.brokerageSlug, d.aiPaused)}`
       : "";
   return opPageShell({
     brokerageName: d.brokerageName,
     slug: d.brokerageSlug,
     active: "listings",
-    title: `Listings (${d.rows.length})`,
-    crumb: "Inventory",
+    title: `${t(loc, "list.listingsTitle")} (${d.rows.length})`,
+    crumb: t(loc, "list.crumbInventory"),
     body,
     aiPaused: d.aiPaused,
     devMode,

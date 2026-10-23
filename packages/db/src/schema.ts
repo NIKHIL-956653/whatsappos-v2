@@ -449,6 +449,8 @@ export const messages = pgTable(
     imageDescription: text("image_description"),
     twilioSid: text("twilio_sid").unique(),
     agentActionJson: jsonb("agent_action_json"),
+    /** Per-message translation cache for the operator view: {"en": "...", "ar": "..."} (migration 0020). */
+    translations: jsonb("translations"),
     groundedListingIds: uuid("grounded_listing_ids").array(),
     hallucinationCheckResult: text("hallucination_check_result"),
     genericCheckResult: text("generic_check_result"),
