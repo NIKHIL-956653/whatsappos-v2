@@ -1,19 +1,19 @@
 {
   "key": "9fc9e4aca8b5294895e71330516e1ac187c9f1c601307ed0af0f1061b4b263c6",
   "model": "claude-haiku-5-5",
-  "recorded_at": "2026-10-22T17:31:33.571Z",
+  "recorded_at": "2026-10-22T18:48:52.765Z",
   "response": {
     "model": "claude-haiku-5-5",
-    "id": "msg_011CgHg4ACffKJN6gruBmhu2",
+    "id": "msg_011CgHmx8iegHL5KuEpMe3pB",
     "type": "message",
     "role": "assistant",
     "content": [
       {
         "type": "tool_use",
-        "id": "toolu_01XAR6cjfMCgmK88ZhPyikMW",
+        "id": "toolu_01WZGEcU2seudsA9ARZPBmdS",
         "name": "gate_verdict",
         "input": {
-          "rationale": "Lead asks for a 2BHK in Marina with a budget up to AED 3M (30 lakh), a property inquiry and budget qualification.",
+          "rationale": "Lead asks for a 2-bedroom in Marina with a budget up to AED 3,000,000 (qualification, not negotiation).",
           "spam": false,
           "spam_kind": null,
           "scope": "ok",
@@ -37,7 +37,7 @@
         "ephemeral_5m_input_tokens": 0,
         "ephemeral_1h_input_tokens": 0
       },
-      "output_tokens": 197,
+      "output_tokens": 194,
       "output_tokens_details": {
         "thinking_tokens": 0
       },

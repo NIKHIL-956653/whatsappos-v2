@@ -1,0 +1,46 @@
+{
+  "key": "47b5b3b98412a9ae735be6d8dd29954205f0112b43aa3c5bea31dee3bb6778de",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-10-22T18:46:08.193Z",
+  "response": {
+    "model": "claude-haiku-5-5",
+    "id": "msg_011CgHmjx86Pobw8d3jhgQA2",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01PzZb6XD8hFiS7Wgfbnvib8",
+        "name": "entailment_verdict",
+        "input": {
+          "rationale": "All concrete property claims (bed/bath counts, sqft, prices, partial marina view, vacant on transfer, full sea view, upgraded finishes) match the evidence; \"within your budget\" is a budget claim not verifiable from the evidence but is not a property attribute, and prices are verified separately.",
+          "unsupported_claims": []
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1625,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 157,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

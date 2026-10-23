@@ -1,20 +1,16 @@
 {
   "key": "5f36f02ce51e068b431f791bbc22655b9b1bea33818f2df04b2211f2b633d224",
   "model": "claude-sonnet-4-6",
-  "recorded_at": "2026-10-22T17:31:19.190Z",
+  "recorded_at": "2026-10-22T18:48:38.942Z",
   "response": {
     "model": "claude-sonnet-4-6",
-    "id": "msg_011CgHg2uikZg1QzpAofnXbk",
+    "id": "msg_011CgHmw3wtjMENMnVWdkbYm",
     "type": "message",
     "role": "assistant",
     "content": [
       {
-        "type": "text",
-        "text": "लीड के पास पहले से दुबई मरीना, 2BR, बजट ≤30L, कैश है — Marina Gate 2 से मैच करता है। डिटेल्स लाता हूँ।"
-      },
-      {
         "type": "tool_use",
-        "id": "toolu_01Ho4TBefhVoAXcyGcDPC6kM",
+        "id": "toolu_01JCeMMrFXxogntCaL8Qzw85",
         "name": "get_matching_listings",
         "input": {
           "transaction": "sale",
@@ -39,7 +35,7 @@
         "ephemeral_5m_input_tokens": 24203,
         "ephemeral_1h_input_tokens": 0
       },
-      "output_tokens": 178,
+      "output_tokens": 113,
       "service_tier": "standard",
       "inference_geo": "global",
       "speed": "standard"

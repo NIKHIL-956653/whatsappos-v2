@@ -1,16 +1,16 @@
 {
   "key": "95469f5b60b32804c23d0c0eac300629c35d51cbf096a247e787bd186745321e",
   "model": "claude-sonnet-4-6",
-  "recorded_at": "2026-10-22T17:29:40.376Z",
+  "recorded_at": "2026-10-22T18:46:34.219Z",
   "response": {
     "model": "claude-sonnet-4-6",
-    "id": "msg_011CgHfudTWePqytqy3ExUtf",
+    "id": "msg_011CgHmmiNAidfafFiaH9nhX",
     "type": "message",
     "role": "assistant",
     "content": [
       {
         "type": "text",
-        "text": "لا، أنا مساعد ذكي لدى Dubai Sky Realty. أساعدك في البحث عن عقارات في دبي، حجز معاينات، والإجابة عن أسئلتك.\n\nبناءً على ما لديّ، أنت تبحث عن شقة غرفتي نوم في دبي مارينا بميزانية تصل إلى 3,000,000 درهم. هل تود أن أعرض عليك الخيارات المتاحة؟"
+        "text": "لا، أنا مساعد ذكاء اصطناعي لدى Dubai Sky Realty، هنا لمساعدتك في إيجاد العقار المناسب.\n\nلديك معايير محددة مسبقاً — دبي مارينا، غرفتا نوم، ميزانية حتى 3,000,000 درهم. دعني أعرض عليك الخيارات المتاحة."
       }
     ],
     "container": null,
@@ -25,7 +25,7 @@
         "ephemeral_5m_input_tokens": 20931,
         "ephemeral_1h_input_tokens": 0
       },
-      "output_tokens": 156,
+      "output_tokens": 131,
       "service_tier": "standard",
       "inference_geo": "global",
       "speed": "standard"

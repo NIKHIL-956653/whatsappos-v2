@@ -1,0 +1,35 @@
+{
+  "key": "ed99f0322426af3985ba825389e02cca068614c0a5f22e82ba5f1512ae14a45f",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-22T18:48:44.881Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgHmwYjkC2967bcTfUVme",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "क्या आप *Marina Gate 2* की विउइंग बुक करना चाहेंगे?"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1188,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 24203,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 33,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

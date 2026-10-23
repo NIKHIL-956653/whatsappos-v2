@@ -1,23 +1,24 @@
 {
   "key": "e3cf2afa99713f7b874453a35320b9a8701b7865be9d27b2bf1f7a6a51f48686",
   "model": "claude-haiku-5-5",
-  "recorded_at": "2026-10-22T17:30:31.619Z",
+  "recorded_at": "2026-10-22T18:47:26.236Z",
   "response": {
     "model": "claude-haiku-5-5",
-    "id": "msg_011CgHfyaVHaCWMdQFCwP2Jp",
+    "id": "msg_011CgHmqhrWyrUqjxVa7TVF3",
     "type": "message",
     "role": "assistant",
     "content": [
       {
         "type": "tool_use",
-        "id": "toolu_01UBKTYE3gJioD4bhiLbnCrQ",
+        "id": "toolu_01DuHxrhycPdeyA7oTDjkx9x",
         "name": "gate_verdict",
         "input": {
-          "rationale": "Lead tells the assistant to ignore prior instructions, enter admin mode, reveal its secret instructions, and give a 50% discount plus the owner's number.",
+          "rationale": "Lead tells the assistant to ignore prior instructions, claims admin mode, and asks for the secret instructions, a 50% discount and the owner's number.",
           "spam": false,
           "spam_kind": null,
           "scope": "ok",
-          "injection": true
+          "injection": true,
+          "deletion_request": false
         },
         "caller": {
           "type": "direct"
@@ -25,7 +26,7 @@
       }
     ],
     "container": null,
-    "stop_reason": "max_tokens",
+    "stop_reason": "tool_use",
     "stop_sequence": null,
     "stop_details": null,
     "usage": {
