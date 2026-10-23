@@ -1,0 +1,35 @@
+{
+  "key": "89c4beddfb8a77cb3b3310ffb8a99b0f16c6e547f25a10bd369a65d9867df7bd",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-22T18:47:53.575Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgHmsjKNsEUidd51GDTgu",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "تبي تحجز معاينة؟"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1157,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 20931,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 16,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

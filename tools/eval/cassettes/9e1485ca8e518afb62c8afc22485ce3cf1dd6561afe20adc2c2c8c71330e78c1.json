@@ -1,0 +1,35 @@
+{
+  "key": "9e1485ca8e518afb62c8afc22485ce3cf1dd6561afe20adc2c2c8c71330e78c1",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-22T18:48:16.412Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgHmtQ4XANSKfWduAKvpm",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "خيارين عندنا في دبي مارينا ضمن ميزانيتك:\n\n1. *Marina Gate 1* — غرفتا نوم، 2.5 حمام، 1,280 قدم مربع، إطلالة جزئية على المارينا، مطبخ مجهّز بالكامل، موقف مغطى، شاغر عند النقل. 2,350,000 درهم.\n\n2. *Marina Gate 2* — غرفتا نوم، 3 حمامات، 1,410 قدم مربع، إطلالة بحرية كاملة، تشطيبات راقية، موقفان مغطيان، جاهز للسكن. 2,700,000 درهم.\n\nأيهما يهمّك أكثر؟"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 987,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 20931,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 240,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

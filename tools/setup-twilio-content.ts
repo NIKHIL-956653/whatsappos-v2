@@ -38,6 +38,12 @@
  */
 
 import { getEnv } from "@whatsappos/shared";
+import {
+  type PickerLanguage,
+  SLOT_PICKER_COPY,
+  STATIC_PICKER_COPY,
+  TEMPLATED_PICKER_COPY,
+} from "../apps/worker/src/agent/picker-copy";
 
 const env = getEnv();
 const AUTH = `Basic ${Buffer.from(`${env.TWILIO_ACCOUNT_SID}:${env.TWILIO_AUTH_TOKEN}`).toString("base64")}`;
@@ -415,6 +421,141 @@ function makeViewingTimeTemplates(): ContentTemplate[] {
   return out;
 }
 
+/**
+ * Arabic + Hindi picker variants, derived from the same copy module the
+ * worker reads at runtime (apps/worker/src/agent/picker-copy.ts), so the
+ * template text and the stored bodySnapshot can never drift. Each variant's
+ * SID goes into the per-language JSON overlay env var
+ * (TWILIO_CONTENT_SIDS_AR / _HI) printed at the end, keyed by the English
+ * env-var suffix that lib/picker-sids.ts resolves against.
+ */
+const PICKER_LANGS: Array<"ar" | "hi"> = ["ar", "hi"];
+const LIST_BUTTON: Record<PickerLanguage, string> = { en: "Choose", ar: "اختر", hi: "चुनें" };
+
+interface LocalizedVariant extends ContentTemplate {
+  envKey: string;
+  pickerLang: "ar" | "hi";
+}
+
+function localizedPickerVariants(): LocalizedVariant[] {
+  const out: LocalizedVariant[] = [];
+  const staticDefs: Array<{
+    tool: keyof typeof STATIC_PICKER_COPY;
+    friendly: string;
+    envKey: string;
+    kind: "quick" | "list";
+  }> = [
+    {
+      tool: "ask_transaction_type",
+      friendly: "transaction_type_picker",
+      envKey: "TRANSACTION_TYPE_PICKER",
+      kind: "quick",
+    },
+    { tool: "ask_intent", friendly: "intent_picker", envKey: "INTENT_PICKER", kind: "quick" },
+    {
+      tool: "ask_financing",
+      friendly: "financing_picker",
+      envKey: "FINANCING_PICKER",
+      kind: "quick",
+    },
+    { tool: "ask_timeline", friendly: "timeline_picker", envKey: "TIMELINE_PICKER", kind: "quick" },
+    {
+      tool: "ask_bedrooms",
+      friendly: "bedrooms_picker_v2",
+      envKey: "BEDROOMS_PICKER_V2",
+      kind: "list",
+    },
+    {
+      tool: "ask_budget_range",
+      friendly: "budget_range_picker",
+      envKey: "BUDGET_RANGE_PICKER",
+      kind: "list",
+    },
+  ];
+  for (const lang of PICKER_LANGS) {
+    for (const def of staticDefs) {
+      const copy = STATIC_PICKER_COPY[def.tool][lang];
+      const types =
+        def.kind === "quick"
+          ? {
+              "twilio/quick-reply": {
+                body: copy.body,
+                actions: copy.actions.map((a) => ({ id: a.id, title: a.title })),
+              },
+            }
+          : {
+              "twilio/list-picker": {
+                body: copy.body,
+                button: LIST_BUTTON[lang],
+                items: copy.actions.map((a) => ({
+                  id: a.id,
+                  item: a.title,
+                  ...(a.description ? { description: a.description } : {}),
+                })),
+              },
+            };
+      out.push({
+        friendly_name: `${def.friendly}_${lang}`,
+        language: lang,
+        types,
+        envKey: def.envKey,
+        pickerLang: lang,
+      });
+    }
+    const templatedDefs: Array<{
+      tool: keyof typeof TEMPLATED_PICKER_COPY;
+      friendly: string;
+      envKey: string;
+    }> = [
+      { tool: "confirm_viewing", friendly: "viewing_confirm", envKey: "VIEWING_CONFIRM" },
+      { tool: "ask_eoi_interest", friendly: "eoi_interest", envKey: "EOI_INTEREST" },
+    ];
+    for (const def of templatedDefs) {
+      const copy = TEMPLATED_PICKER_COPY[def.tool][lang];
+      out.push({
+        friendly_name: `${def.friendly}_${lang}`,
+        language: lang,
+        variables: { "1": "Marina Gate 1" },
+        types: {
+          "twilio/quick-reply": {
+            body: copy.templateBody,
+            actions: copy.actions.map((a) => ({ id: a.id, title: a.title })),
+          },
+        },
+        envKey: def.envKey,
+        pickerLang: lang,
+      });
+    }
+    // Viewing date/time slot pickers: items are per-send variables; only the
+    // body and the list button change per language.
+    for (const slot of ["date", "time"] as const) {
+      const body =
+        slot === "date"
+          ? SLOT_PICKER_COPY.ask_viewing_date[lang].body
+          : SLOT_PICKER_COPY.ask_viewing_time[lang].body;
+      for (let count = 1; count <= 7; count++) {
+        const items: Array<Record<string, string>> = [];
+        const variables: Record<string, string> = slot === "time" ? { date_label: "the day" } : {};
+        for (let i = 1; i <= count; i++) {
+          items.push({ id: `{{${i}id}}`, item: `{{${i}title}}`, description: `{{${i}desc}}` });
+          variables[`${i}id`] = `${slot}_${i}`;
+          variables[`${i}title`] = `${slot} ${i}`;
+          variables[`${i}desc`] = "";
+        }
+        out.push({
+          friendly_name: `viewing_${slot}_picker_${count}_${lang}`,
+          language: lang,
+          variables,
+          types: { "twilio/list-picker": { body, button: LIST_BUTTON[lang], items } },
+          envKey: `VIEWING_${slot.toUpperCase()}_PICKER_${count}`,
+          pickerLang: lang,
+        });
+      }
+    }
+  }
+  return out;
+}
+
 interface ListedContent {
   sid: string;
   friendly_name: string;
@@ -471,6 +612,26 @@ async function createContent(t: ContentTemplate): Promise<string> {
     results.push({ name: t.friendly_name, sid, created: true });
   }
 
+  // Arabic + Hindi variants, one Content template per picker per language.
+  const overlays: Record<"ar" | "hi", Record<string, string>> = { ar: {}, hi: {} };
+  let variantsCreated = 0;
+  let variantsReused = 0;
+  for (const v of localizedPickerVariants()) {
+    const found = existingByName.get(v.friendly_name);
+    let sid: string;
+    if (found) {
+      sid = found;
+      variantsReused++;
+      console.log(`  ✓ reused  ${v.friendly_name}  ${sid}`);
+    } else {
+      const { envKey: _e, pickerLang: _l, ...template } = v;
+      sid = await createContent(template);
+      variantsCreated++;
+      console.log(`  + created ${v.friendly_name}  ${sid}`);
+    }
+    overlays[v.pickerLang][v.envKey] = sid;
+  }
+
   console.log("\nAdd these to your .env:");
   console.log("");
   for (const r of results) {
@@ -478,7 +639,10 @@ async function createContent(t: ContentTemplate): Promise<string> {
     console.log(`${envName}=${r.sid}`);
   }
   console.log("");
+  console.log(`TWILIO_CONTENT_SIDS_AR=${JSON.stringify(overlays.ar)}`);
+  console.log(`TWILIO_CONTENT_SIDS_HI=${JSON.stringify(overlays.hi)}`);
+  console.log("");
   console.log(
-    `Done. Created ${results.filter((r) => r.created).length}, reused ${results.filter((r) => !r.created).length}.`,
+    `Done. Created ${results.filter((r) => r.created).length + variantsCreated}, reused ${results.filter((r) => !r.created).length + variantsReused}.`,
   );
 })();

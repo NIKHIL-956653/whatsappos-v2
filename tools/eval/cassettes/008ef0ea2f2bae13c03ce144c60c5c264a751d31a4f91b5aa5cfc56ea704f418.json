@@ -1,0 +1,35 @@
+{
+  "key": "008ef0ea2f2bae13c03ce144c60c5c264a751d31a4f91b5aa5cfc56ea704f418",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-22T18:46:22.645Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgHmm2wqWojsGpWsW25eL",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "Would you like to book a viewing, see the other Marina Gate 1 option, or speak to an agent directly?"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1301,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 13685,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 28,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

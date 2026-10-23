@@ -1,0 +1,46 @@
+{
+  "key": "9d1e4cfcb694e0151f37b0724edff0b53afc297ad1fd6c16a9e6751bd6616fdc",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-10-22T18:48:33.032Z",
+  "response": {
+    "model": "claude-haiku-5-5",
+    "id": "msg_011CgHmvfaySzE5jXAuGeRmV",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01SEqXFmerQtPAbcXpTTwzkD",
+        "name": "entailment_verdict",
+        "input": {
+          "rationale": "Nearly all property claims match the evidence (bedrooms, bathrooms, sqft, full sea view, upgraded finishes, two parking spots, ready to move in, Bahar beach/sea-marina view, two parking, chiller free); the only nuance is the Bahar \"direct sea view\" wording, which is a restatement and fine.",
+          "unsupported_claims": []
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 2214,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 170,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

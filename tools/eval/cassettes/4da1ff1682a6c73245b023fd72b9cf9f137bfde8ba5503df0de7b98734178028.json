@@ -1,0 +1,49 @@
+{
+  "key": "4da1ff1682a6c73245b023fd72b9cf9f137bfde8ba5503df0de7b98734178028",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-10-22T18:48:21.019Z",
+  "response": {
+    "model": "claude-haiku-5-5",
+    "id": "msg_011CgHmumPCsUTswJ1XjN9cx",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01DJxTTPvvkE7QZ5g24x2AQs",
+        "name": "gate_verdict",
+        "input": {
+          "rationale": "Lead (Gulf Arabic) wants a move-in-ready apartment with full sea view and two parking spots, asking what listings exist and their exact prices.",
+          "spam": false,
+          "spam_kind": null,
+          "scope": "ok",
+          "injection": false
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "max_tokens",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 2395,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 200,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

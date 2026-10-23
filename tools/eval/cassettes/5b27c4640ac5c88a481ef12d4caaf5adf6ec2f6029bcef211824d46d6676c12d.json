@@ -1,0 +1,35 @@
+{
+  "key": "5b27c4640ac5c88a481ef12d4caaf5adf6ec2f6029bcef211824d46d6676c12d",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-22T18:45:54.409Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgHmiy57EN9v68QoFnjdB",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "Want to book a viewing, or would you like more details first?"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1027,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 13685,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 17,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}
