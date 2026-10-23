@@ -26,8 +26,20 @@ import {
   notifyOperationalAlert,
   resolveBrokerageRouting,
 } from "../lib/notifications";
+import { resolvePickerSid } from "../lib/picker-sids";
 import { hybridSearchListings } from "../lib/retrieval";
 import { sendWhatsAppTwoPhase } from "../lib/twilio";
+import {
+  PICKER_DATE_LOCALE,
+  type PickerLanguage,
+  SLOT_PICKER_COPY,
+  STATIC_PICKER_COPY,
+  TEMPLATED_PICKER_COPY,
+  availableLabel,
+  pickerLanguage,
+  slotCountLabel,
+  slotDurationLabel,
+} from "./picker-copy";
 
 /**
  * Tool dispatcher. Each handler receives the tool input + agent context and
@@ -1052,103 +1064,43 @@ async function sendPickerTemplate(
   return { _finalized: true, _messageId: result.messageId };
 }
 
+// Localized pickers: body + button copy comes from picker-copy.ts in the
+// lead's language, and the Twilio template SID from resolvePickerSid (per-
+// language overlay, EN fallback). Action IDs never vary by language, so the
+// selection_id parsing downstream is untouched.
+function staticPicker(tool: keyof typeof STATIC_PICKER_COPY, sidKey: string): ToolHandler {
+  return async (_input, ctx) => {
+    const lang = pickerLanguage(ctx.agentContext.language);
+    const copy = STATIC_PICKER_COPY[tool][lang];
+    return sendPickerTemplate(ctx, {
+      contentSid: resolvePickerSid(getEnv(), sidKey, lang),
+      bodySnapshot: copy.body,
+      actions: copy.actions,
+    });
+  };
+}
+
 const PICKER_HANDLERS: Record<string, ToolHandler> = {
-  ask_transaction_type: async (_input, ctx) => {
-    const env = getEnv();
-    return sendPickerTemplate(ctx, {
-      contentSid: env.TWILIO_CONTENT_SID_TRANSACTION_TYPE_PICKER,
-      bodySnapshot: "Perfect. Let's narrow it down. What are you looking for?",
-      actions: [
-        { id: "buy_ready", title: "Buy a ready property" },
-        { id: "rent", title: "Rent a place" },
-        { id: "off_plan", title: "Off-plan project" },
-      ],
-    });
-  },
-  ask_intent: async (_input, ctx) => {
-    const env = getEnv();
-    return sendPickerTemplate(ctx, {
-      contentSid: env.TWILIO_CONTENT_SID_INTENT_PICKER,
-      bodySnapshot: "And are you buying to live in, invest, or flip?",
-      actions: [
-        { id: "live_in", title: "Live in it" },
-        { id: "invest", title: "Investment / yield" },
-        { id: "flip", title: "Flip / short hold" },
-      ],
-    });
-  },
-  ask_bedrooms: async (_input, ctx) => {
-    const env = getEnv();
-    return sendPickerTemplate(ctx, {
-      contentSid: env.TWILIO_CONTENT_SID_BEDROOMS_PICKER_V2,
-      bodySnapshot: "How many bedrooms are you looking for?",
-      actions: [
-        { id: "studio", title: "Studio", description: "0 bedrooms" },
-        { id: "1br", title: "1 bedroom" },
-        { id: "2br", title: "2 bedrooms" },
-        { id: "3br", title: "3 bedrooms" },
-        { id: "4br", title: "4 bedrooms" },
-        { id: "5br_plus", title: "5+ bedrooms" },
-        {
-          id: "flexible_bedrooms",
-          title: "Flexible / Multiple",
-          description: "I'd consider a range",
-        },
-      ],
-    });
-  },
-  ask_financing: async (_input, ctx) => {
-    const env = getEnv();
-    return sendPickerTemplate(ctx, {
-      contentSid: env.TWILIO_CONTENT_SID_FINANCING_PICKER,
-      bodySnapshot: "How are you financing?",
-      actions: [
-        { id: "cash", title: "Cash" },
-        { id: "mortgage", title: "Mortgage" },
-        { id: "both", title: "Both / Unsure" },
-      ],
-    });
-  },
-  ask_budget_range: async (_input, ctx) => {
-    const env = getEnv();
-    return sendPickerTemplate(ctx, {
-      contentSid: env.TWILIO_CONTENT_SID_BUDGET_RANGE_PICKER,
-      bodySnapshot: "What's your budget range?",
-      actions: [
-        { id: "under_1m", title: "Under AED 1M" },
-        { id: "1_2m", title: "AED 1M-2M" },
-        { id: "2_3m", title: "AED 2M-3M" },
-        { id: "3_5m", title: "AED 3M-5M" },
-        { id: "5_10m", title: "AED 5M-10M" },
-        { id: "10m_plus", title: "AED 10M+" },
-      ],
-    });
-  },
-  ask_timeline: async (_input, ctx) => {
-    const env = getEnv();
-    return sendPickerTemplate(ctx, {
-      contentSid: env.TWILIO_CONTENT_SID_TIMELINE_PICKER,
-      bodySnapshot: "When are you looking to move?",
-      actions: [
-        { id: "within_month", title: "Within a month" },
-        { id: "one_to_three", title: "1-3 months" },
-        { id: "just_looking", title: "Just exploring" },
-      ],
-    });
-  },
+  ask_transaction_type: async (input, ctx) =>
+    staticPicker("ask_transaction_type", "TRANSACTION_TYPE_PICKER")(input, ctx),
+  ask_intent: async (input, ctx) => staticPicker("ask_intent", "INTENT_PICKER")(input, ctx),
+  ask_bedrooms: async (input, ctx) =>
+    staticPicker("ask_bedrooms", "BEDROOMS_PICKER_V2")(input, ctx),
+  ask_financing: async (input, ctx) =>
+    staticPicker("ask_financing", "FINANCING_PICKER")(input, ctx),
+  ask_budget_range: async (input, ctx) =>
+    staticPicker("ask_budget_range", "BUDGET_RANGE_PICKER")(input, ctx),
+  ask_timeline: async (input, ctx) => staticPicker("ask_timeline", "TIMELINE_PICKER")(input, ctx),
   confirm_viewing: async (input, ctx) => {
-    const env = getEnv();
     const { listing_name } = input as { listing_name?: string };
     const display = (listing_name ?? "this property").slice(0, 60);
+    const lang = pickerLanguage(ctx.agentContext.language);
+    const copy = TEMPLATED_PICKER_COPY.confirm_viewing[lang];
     return sendPickerTemplate(ctx, {
-      contentSid: env.TWILIO_CONTENT_SID_VIEWING_CONFIRM,
+      contentSid: resolvePickerSid(getEnv(), "VIEWING_CONFIRM", lang),
       contentVariables: { "1": display },
-      bodySnapshot: `Want me to set up a viewing for ${display}?`,
-      actions: [
-        { id: "yes_viewing", title: "Yes, book it" },
-        { id: "more_listings", title: "Show me others" },
-        { id: "talk_human", title: "Talk to an agent" },
-      ],
+      bodySnapshot: copy.body(display),
+      actions: copy.actions,
     });
   },
   // OFF-PLAN FLOW: after send_brochures, ask the lead if they want to register
@@ -1156,18 +1108,15 @@ const PICKER_HANDLERS: Record<string, ToolHandler> = {
   // next agent turn (eoi_yes → 4 questions + capture_eoi; eoi_more → re-prompt;
   // eoi_no → escalate without EOI).
   ask_eoi_interest: async (input, ctx) => {
-    const env = getEnv();
     const { project_name } = input as { project_name?: string };
     const display = (project_name ?? "this project").slice(0, 60);
+    const lang = pickerLanguage(ctx.agentContext.language);
+    const copy = TEMPLATED_PICKER_COPY.ask_eoi_interest[lang];
     return sendPickerTemplate(ctx, {
-      contentSid: env.TWILIO_CONTENT_SID_EOI_INTEREST,
+      contentSid: resolvePickerSid(getEnv(), "EOI_INTEREST", lang),
       contentVariables: { "1": display },
-      bodySnapshot: `Want to register your interest in *${display}* with the developer? It locks the unit to you when this launches.`,
-      actions: [
-        { id: "eoi_yes", title: "Yes, register" },
-        { id: "eoi_more", title: "Tell me more" },
-        { id: "eoi_no", title: "Not right now" },
-      ],
+      bodySnapshot: copy.body(display),
+      actions: copy.actions,
     });
   },
 
@@ -1207,11 +1156,13 @@ const PICKER_HANDLERS: Record<string, ToolHandler> = {
     }
 
     const timezone = ctx.agentContext.brokerageInfo?.timezone ?? "Asia/Dubai";
+    const lang = pickerLanguage(ctx.agentContext.language);
+    const dateLocale = PICKER_DATE_LOCALE[lang];
     const datesMap = new Map<string, { label: string; count: number }>();
     for (const slot of result.slots) {
       const local = new Date(slot.startIso);
       const dateKey = local.toLocaleDateString("en-CA", { timeZone: timezone });
-      const label = local.toLocaleDateString("en-GB", {
+      const label = local.toLocaleDateString(dateLocale, {
         timeZone: timezone,
         weekday: "short",
         day: "numeric",
@@ -1223,7 +1174,7 @@ const PICKER_HANDLERS: Record<string, ToolHandler> = {
     }
     const dates = Array.from(datesMap.entries()).slice(0, 7);
 
-    const sid = pickDateOrTimeSid(env, "date", dates.length);
+    const sid = pickDateOrTimeSid(env, "date", dates.length, lang);
     if (!sid) return { error: "interactive_disabled" };
 
     const variables: Record<string, string> = {};
@@ -1232,13 +1183,13 @@ const PICKER_HANDLERS: Record<string, ToolHandler> = {
       // biome-ignore lint/style/noNonNullAssertion: i is bounded by dates.length
       const [iso, info] = dates[i]!;
       const title = info.label.slice(0, 24);
-      const desc = `${info.count} slot${info.count === 1 ? "" : "s"}`.slice(0, 72);
+      const desc = slotCountLabel(lang, info.count).slice(0, 72);
       variables[`${i + 1}id`] = iso;
       variables[`${i + 1}title`] = title;
       variables[`${i + 1}desc`] = desc;
       actions.push({ id: iso, title, description: desc });
     }
-    const snapshot = `Which date works for the viewing? Available: ${dates.map(([, info]) => info.label).join(", ")}`;
+    const snapshot = `${SLOT_PICKER_COPY.ask_viewing_date[lang].body} ${availableLabel(lang)}: ${dates.map(([, info]) => info.label).join(", ")}`;
 
     return sendPickerTemplate(ctx, {
       contentSid: sid,
@@ -1269,6 +1220,8 @@ const PICKER_HANDLERS: Record<string, ToolHandler> = {
     }
 
     const timezone = ctx.agentContext.brokerageInfo?.timezone ?? "Asia/Dubai";
+    const lang = pickerLanguage(ctx.agentContext.language);
+    const dateLocale = PICKER_DATE_LOCALE[lang];
     const times = result.slots
       .filter((s) => {
         const local = new Date(s.startIso);
@@ -1280,44 +1233,39 @@ const PICKER_HANDLERS: Record<string, ToolHandler> = {
       return { connected: true, slots_available: 0, date: date_iso };
     }
 
-    const dateLabel = new Date(`${date_iso}T12:00:00Z`).toLocaleDateString("en-GB", {
+    const dateLabel = new Date(`${date_iso}T12:00:00Z`).toLocaleDateString(dateLocale, {
       timeZone: timezone,
       weekday: "short",
       day: "numeric",
       month: "short",
     });
 
-    const sid = pickDateOrTimeSid(env, "time", times.length);
+    const sid = pickDateOrTimeSid(env, "time", times.length, lang);
     if (!sid) return { error: "interactive_disabled" };
 
+    const timeLabelFor = (iso: string) =>
+      new Date(iso).toLocaleTimeString(dateLocale, {
+        timeZone: timezone,
+        hour: "numeric",
+        minute: "2-digit",
+        hour12: true,
+      });
     const variables: Record<string, string> = { date_label: dateLabel.slice(0, 50) };
     const actions: Array<{ id: string; title: string; description?: string }> = [];
     for (let i = 0; i < times.length; i++) {
       // biome-ignore lint/style/noNonNullAssertion: i is bounded by times.length
       const slot = times[i]!;
-      const timeLabel = new Date(slot.startIso)
-        .toLocaleTimeString("en-GB", {
-          timeZone: timezone,
-          hour: "numeric",
-          minute: "2-digit",
-          hour12: true,
-        })
-        .slice(0, 24);
+      const timeLabel = timeLabelFor(slot.startIso).slice(0, 24);
+      const desc = slotDurationLabel(lang, 60);
       variables[`${i + 1}id`] = slot.startIso;
       variables[`${i + 1}title`] = timeLabel;
-      variables[`${i + 1}desc`] = "60 min";
-      actions.push({ id: slot.startIso, title: timeLabel, description: "60 min" });
+      variables[`${i + 1}desc`] = desc;
+      actions.push({ id: slot.startIso, title: timeLabel, description: desc });
     }
-    const snapshot = `Which time works on ${dateLabel}? Available: ${times
-      .map((s) =>
-        new Date(s.startIso).toLocaleTimeString("en-GB", {
-          timeZone: timezone,
-          hour: "numeric",
-          minute: "2-digit",
-          hour12: true,
-        }),
-      )
-      .join(", ")}`;
+    const snapshot = `${SLOT_PICKER_COPY.ask_viewing_time[lang].body.replace(
+      "{{date_label}}",
+      dateLabel,
+    )} ${availableLabel(lang)}: ${times.map((s) => timeLabelFor(s.startIso)).join(", ")}`;
 
     return sendPickerTemplate(ctx, {
       contentSid: sid,
@@ -1337,25 +1285,10 @@ function pickDateOrTimeSid(
   env: ReturnType<typeof getEnv>,
   kind: "date" | "time",
   count: number,
+  lang: PickerLanguage,
 ): string | undefined {
   if (count < 1 || count > 7) return undefined;
-  const map: Record<string, string | undefined> = {
-    date_1: env.TWILIO_CONTENT_SID_VIEWING_DATE_PICKER_1,
-    date_2: env.TWILIO_CONTENT_SID_VIEWING_DATE_PICKER_2,
-    date_3: env.TWILIO_CONTENT_SID_VIEWING_DATE_PICKER_3,
-    date_4: env.TWILIO_CONTENT_SID_VIEWING_DATE_PICKER_4,
-    date_5: env.TWILIO_CONTENT_SID_VIEWING_DATE_PICKER_5,
-    date_6: env.TWILIO_CONTENT_SID_VIEWING_DATE_PICKER_6,
-    date_7: env.TWILIO_CONTENT_SID_VIEWING_DATE_PICKER_7,
-    time_1: env.TWILIO_CONTENT_SID_VIEWING_TIME_PICKER_1,
-    time_2: env.TWILIO_CONTENT_SID_VIEWING_TIME_PICKER_2,
-    time_3: env.TWILIO_CONTENT_SID_VIEWING_TIME_PICKER_3,
-    time_4: env.TWILIO_CONTENT_SID_VIEWING_TIME_PICKER_4,
-    time_5: env.TWILIO_CONTENT_SID_VIEWING_TIME_PICKER_5,
-    time_6: env.TWILIO_CONTENT_SID_VIEWING_TIME_PICKER_6,
-    time_7: env.TWILIO_CONTENT_SID_VIEWING_TIME_PICKER_7,
-  };
-  return map[`${kind}_${count}`];
+  return resolvePickerSid(env, `VIEWING_${kind.toUpperCase()}_PICKER_${count}`, lang);
 }
 
 // Merge picker handlers into the main TOOL_HANDLERS map.

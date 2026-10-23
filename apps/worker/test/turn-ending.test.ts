@@ -97,7 +97,9 @@ describe("TURN_ENDING_TOOLS stays in step with the handlers", () => {
       const lines = raw.split("\n");
       const end = lines.findIndex((line, i) => i > 0 && /^\S/.test(line));
       const block = (end < 0 ? lines : lines.slice(0, end)).join("\n");
-      if (/_finalized: true|sendPickerTemplate\(ctx/.test(block)) found.add(name);
+      // staticPicker(...) is the localized-copy wrapper around
+      // sendPickerTemplate — calling it ends the turn the same way.
+      if (/_finalized: true|sendPickerTemplate\(ctx|staticPicker\(/.test(block)) found.add(name);
     }
     expect([...found].sort()).toEqual([...TURN_ENDING_TOOLS].sort());
   });
