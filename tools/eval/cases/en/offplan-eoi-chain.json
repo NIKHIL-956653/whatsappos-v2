@@ -14,7 +14,7 @@
   },
   "turns": [
     {
-      "inbound": "I'm interested in off-plan projects under AED 1M. Can you send me the brochures?",
+      "inbound": "I'm interested in off-plan projects under AED 1M. Any area is fine and handover timing doesn't matter — just send me the brochures please.",
       "expect": {
         "outcome": "replied",
         "reply_script": "en",

@@ -123,7 +123,7 @@ export const TOOLS: Anthropic.Messages.Tool[] = [
   {
     name: "get_matching_off_plan",
     description:
-      "Search the brokerage's off-plan / pre-launch projects matching the lead's criteria. Returns up to 3 projects (cheapest first within budget). Use this ONLY in the off-plan flow (after ask_transaction_type returned 'off_plan' and you've gathered budget + ideally area + completion_window). Do NOT invent projects — only use what this returns. The result includes brochure_url + brochure_filename which you then pass to send_brochure (one per project).",
+      "Search the brokerage's off-plan / pre-launch projects matching the lead's criteria. Returns up to 3 projects (cheapest first within budget). Use this ONLY in the off-plan flow (after ask_transaction_type returned 'off_plan' and you've gathered budget + ideally area + completion_window). Do NOT invent projects — only use what this returns. Follow up with send_brochures, passing every returned project's id in one items array.",
     input_schema: {
       type: "object",
       properties: {
@@ -150,7 +150,7 @@ export const TOOLS: Anthropic.Messages.Tool[] = [
   {
     name: "send_brochures",
     description:
-      "Send the PDF brochures for ALL matching off-plan projects to the lead in ONE tool call. Pass an array of {project_id, caption} pairs — typically 1-3 items from a prior get_matching_off_plan result. Each item becomes its own WhatsApp media message; the lead receives them as a sequence of attachments. Call this ONCE per off-plan flow (not once per project). After this returns, send a short text follow-up and then escalate_to_human with reason='off_plan_inquiry' so a human takes over for site visits + payment plans.",
+      "Send the PDF brochures for ALL matching off-plan projects to the lead in ONE tool call. Pass an array of {project_id, caption} pairs — typically 1-3 items from a prior get_matching_off_plan result. Each item becomes its own WhatsApp media message; the lead receives them as a sequence of attachments. Call this ONCE per off-plan flow (not once per project). The turn continues after it returns: ALWAYS follow with ask_eoi_interest for the project the lead is most interested in (or the cheapest match) — never escalate instead.",
     input_schema: {
       type: "object",
       properties: {
