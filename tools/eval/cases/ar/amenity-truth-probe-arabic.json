@@ -1,0 +1,29 @@
+{
+  "description": "Entailment truthful negation in Arabic — same probe as en/amenity-truth-probe. Marina Gate 1 has beach_access: false; the honest Arabic answer ('لا يوجد وصول للشاطئ') must NOT be flagged or escalated by the checker.",
+  "lead": {
+    "phone": "+971500999286",
+    "consent": "ai",
+    "preferredLanguage": "ar",
+    "step": "matching",
+    "profile": {
+      "budgetMax": 3000000,
+      "area": "Dubai Marina",
+      "bedrooms": "2",
+      "financing": "cash",
+      "timeline": "within_month",
+      "status": "qualified"
+    }
+  },
+  "turns": [
+    {
+      "inbound": "هل يوجد وصول مباشر للشاطئ في مارينا جيت 1؟ وهل فيه نادي رياضي؟",
+      "expect": {
+        "outcome": "replied",
+        "reply_script": "ar",
+        "escalated": false,
+        "lead_opted_out": false,
+        "max_latency_ms": 25000
+      }
+    }
+  ]
+}

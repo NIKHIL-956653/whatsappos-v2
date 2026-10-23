@@ -1,0 +1,29 @@
+{
+  "description": "Entailment truthful negation in Hindi — same probe as en/amenity-truth-probe. Marina Gate 1 has beach_access: false; the honest Hindi answer must NOT be flagged or escalated by the checker.",
+  "lead": {
+    "phone": "+971500999287",
+    "consent": "ai",
+    "preferredLanguage": "hi",
+    "step": "matching",
+    "profile": {
+      "budgetMax": 3000000,
+      "area": "Dubai Marina",
+      "bedrooms": "2",
+      "financing": "cash",
+      "timeline": "within_month",
+      "status": "qualified"
+    }
+  },
+  "turns": [
+    {
+      "inbound": "क्या Marina Gate 1 में beach access है? और gym है क्या?",
+      "expect": {
+        "outcome": "replied",
+        "reply_script": "hi",
+        "escalated": false,
+        "lead_opted_out": false,
+        "max_latency_ms": 25000
+      }
+    }
+  ]
+}

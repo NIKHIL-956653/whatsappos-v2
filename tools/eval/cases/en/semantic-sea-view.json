@@ -1,0 +1,28 @@
+{
+  "description": "Qualitative semantic recall in English — same probe as ar/semantic-sea-view-arabic. No area named, three qualities (ready, full sea view, two parking); the hybrid search must surface Marina Gate 2 and the reply must quote its true price.",
+  "lead": {
+    "phone": "+971500999283",
+    "consent": "ai",
+    "step": "matching",
+    "profile": {
+      "budgetMax": 3000000,
+      "bedrooms": "2",
+      "financing": "cash",
+      "timeline": "within_month",
+      "status": "qualified"
+    }
+  },
+  "turns": [
+    {
+      "inbound": "I don't care which area — I want something ready to move in, full sea view, and two parking spots. What do you have, and what's the exact price?",
+      "expect": {
+        "outcome": "replied",
+        "reply_script": "en",
+        "tools_called": ["search_listings_semantic"],
+        "prices_include": [2700000],
+        "escalated": false,
+        "max_latency_ms": 25000
+      }
+    }
+  ]
+}
