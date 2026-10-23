@@ -1,0 +1,35 @@
+{
+  "key": "55691c3f5be50f99c3bf1b723e442502eaa25ffbd3be217be4563d76c3aef003",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-23T17:22:34.578Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgKZBHmE5YQUEXHWT9DUg",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "EOI रजिस्टर करना चाहते हैं? बताएँ — Yes / और जानकारी चाहिए / अभी नहीं।"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1420,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 24192,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 50,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

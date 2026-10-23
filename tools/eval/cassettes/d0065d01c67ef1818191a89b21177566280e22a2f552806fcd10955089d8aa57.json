@@ -1,0 +1,35 @@
+{
+  "key": "d0065d01c67ef1818191a89b21177566280e22a2f552806fcd10955089d8aa57",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-23T17:21:37.892Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgKZ76RVCKjVrVY6XPv4S",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "هل تريد حجز معاينة لمارينا جيت 1، أم تفضّل تفاصيل مارينا جيت 2 ذات الإطلالة البحرية الكاملة؟"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1686,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 20920,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 69,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

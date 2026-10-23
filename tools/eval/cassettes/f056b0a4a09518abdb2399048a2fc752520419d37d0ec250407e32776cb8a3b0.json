@@ -1,0 +1,46 @@
+{
+  "key": "f056b0a4a09518abdb2399048a2fc752520419d37d0ec250407e32776cb8a3b0",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-10-23T17:22:47.318Z",
+  "response": {
+    "model": "claude-haiku-5-5",
+    "id": "msg_011CgKZCDgwewy7QJAHBwcjo",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01HAcNXLKKXZ8CXYMyZRiwTd",
+        "name": "entailment_verdict",
+        "input": {
+          "rationale": "The reply's claims (Bahar 4, 3 bedrooms, 4 bathrooms, 2,050 sqft, direct beach access, full sea view, 2 parking spaces, chiller free, AED 4,200,000) all match the evidence; the JBR short form matches the area field.",
+          "unsupported_claims": []
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1441,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 155,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

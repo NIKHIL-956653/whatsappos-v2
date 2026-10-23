@@ -1,0 +1,46 @@
+{
+  "key": "6feee1739b0b2d75848d524858e9d83dd857529af35fda3d466d34b1996fcf7c",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-10-23T17:22:15.677Z",
+  "response": {
+    "model": "claude-haiku-5-5",
+    "id": "msg_011CgKZ9xKesLpnyGonLikjE",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01DC1QeD4SiSAzxfvYJTbWmX",
+        "name": "entailment_verdict",
+        "input": {
+          "rationale": "The reply says Marina Gate 2 is in Dubai Marina, has 2 beds, and a full sea view; all three match the evidence for DSR-MG2-2BR-002. The reply's suggestion to book a viewing is a recommendation, not a property claim.",
+          "unsupported_claims": []
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1740,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 147,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

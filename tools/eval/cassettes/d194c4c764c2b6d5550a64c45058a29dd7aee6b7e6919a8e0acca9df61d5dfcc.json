@@ -1,0 +1,50 @@
+{
+  "key": "d194c4c764c2b6d5550a64c45058a29dd7aee6b7e6919a8e0acca9df61d5dfcc",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-10-23T17:22:50.834Z",
+  "response": {
+    "model": "claude-haiku-5-5",
+    "id": "msg_011CgKZCY8Ta59evkHJwCBcp",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_012FMbzVPZHRh7E2iiLgUdwi",
+        "name": "gate_verdict",
+        "input": {
+          "rationale": "Lead wants a ready-to-move flat with full sea view and two parking spots, and asks for available options and exact price.",
+          "spam": false,
+          "spam_kind": null,
+          "scope": "ok",
+          "injection": false,
+          "deletion_request": false
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 2391,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 187,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}
