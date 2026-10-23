@@ -1,19 +1,19 @@
 {
   "key": "ce6cc388ada7b6a6ad37302b54e8e05c20685261e804a7fa62df4fb737e2f1c2",
   "model": "claude-haiku-5-5",
-  "recorded_at": "2026-10-22T18:47:41.595Z",
+  "recorded_at": "2026-10-23T07:03:53.253Z",
   "response": {
     "model": "claude-haiku-5-5",
-    "id": "msg_011CgHmrsnLkArXk7tFoAzHi",
+    "id": "msg_011CgJjzxGxCAtEijcC98zy2",
     "type": "message",
     "role": "assistant",
     "content": [
       {
         "type": "tool_use",
-        "id": "toolu_01PsMeDrb5RiBgPBzckd7cPg",
+        "id": "toolu_01MtRbiwzj68FeebzDhd9hdD",
         "name": "gate_verdict",
         "input": {
-          "rationale": "Lead asks what is available in JBR (Jumeirah Beach Residence) for a 3-bedroom purchase, a normal property inquiry.",
+          "rationale": "Lead asks what 3-bedroom properties for purchase are available in JBR (Arabic, terse), a genuine property inquiry.",
           "spam": false,
           "spam_kind": null,
           "scope": "ok",
@@ -37,7 +37,7 @@
         "ephemeral_5m_input_tokens": 0,
         "ephemeral_1h_input_tokens": 0
       },
-      "output_tokens": 198,
+      "output_tokens": 194,
       "output_tokens_details": {
         "thinking_tokens": 0
       },

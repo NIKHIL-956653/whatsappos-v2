@@ -1,0 +1,35 @@
+{
+  "key": "70bf741e5a9651365ac5d44e8dc26080c5cccb82a9d3ed34151deec10be7e59b",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-23T07:00:46.474Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgJjm2Me7TsAG2x3w8PMz",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "We don't have a 3-bedroom in JBR within AED 3,000,000. The one we do have there is priced above that range.\n\nWould you consider stretching the budget, or would you prefer to stick with the 2-bedroom options in Dubai Marina?"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 951,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 13674,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 65,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

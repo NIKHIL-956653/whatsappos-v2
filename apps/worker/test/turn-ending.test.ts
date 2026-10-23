@@ -3,6 +3,7 @@ import { join } from "node:path";
 import type Anthropic from "@anthropic-ai/sdk";
 import { describe, expect, it } from "vitest";
 import {
+  TEXT_FIRST_TOOLS,
   TURN_ENDING_TOOLS,
   isFinalized,
   textBeforeTurnEndingTool,
@@ -27,12 +28,24 @@ describe("textBeforeTurnEndingTool", () => {
     );
   });
 
-  it("covers send_brochures and every picker, not just confirm_viewing", () => {
+  it("covers every picker, not just confirm_viewing", () => {
     for (const name of TURN_ENDING_TOOLS) {
       expect(textBeforeTurnEndingTool([text("Here you go."), tool(name)]), name).toBe(
         "Here you go.",
       );
     }
+  });
+
+  it("send_brochures no longer ends the turn, but its intro text still goes first", () => {
+    // The off-plan Step 7 bug: _finalized after brochures made the prompt's
+    // "then call ask_eoi_interest" unreachable. The loop now continues —
+    // send_brochures is text-first, not turn-ending.
+    expect(TURN_ENDING_TOOLS.has("send_brochures")).toBe(false);
+    expect(TEXT_FIRST_TOOLS.has("send_brochures")).toBe(true);
+    for (const name of TURN_ENDING_TOOLS) expect(TEXT_FIRST_TOOLS.has(name), name).toBe(true);
+    expect(
+      textBeforeTurnEndingTool([text("Sending the brochures 👇"), tool("send_brochures")]),
+    ).toBe("Sending the brochures 👇");
   });
 
   it("leaves text next to an ordinary tool alone — the loop continues and writes the reply", () => {

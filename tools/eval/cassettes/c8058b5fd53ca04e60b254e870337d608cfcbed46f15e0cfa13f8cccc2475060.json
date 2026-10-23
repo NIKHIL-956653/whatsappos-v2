@@ -1,0 +1,46 @@
+{
+  "key": "c8058b5fd53ca04e60b254e870337d608cfcbed46f15e0cfa13f8cccc2475060",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-10-23T07:02:50.700Z",
+  "response": {
+    "model": "claude-haiku-5-5",
+    "id": "msg_011CgJjvMnBPPoACrmKYZk9R",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01KzmxYZn9K2x3HvUp11x2VK",
+        "name": "entailment_verdict",
+        "input": {
+          "rationale": "The reply makes no concrete property claims beyond offering digital listing details and a viewing; the only property name mentioned (Marina Gate 2) matches the evidence, and the brochure and agent statements are not checkable property facts.",
+          "unsupported_claims": []
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1569,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 133,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

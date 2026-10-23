@@ -315,13 +315,13 @@ export const TOOL_HANDLERS: Record<string, ToolHandler> = {
       lastMessageId = sendResult.messageId;
     }
 
-    // _finalized ends the agent loop turn after the full batch has been
-    // sent. The lead sees the brochures as a sequence of WhatsApp messages;
-    // the AI then waits for the next inbound (typically the lead asking
-    // about one of the projects).
+    // Deliberately NOT finalized: the brochures are already with the lead
+    // (sequential media messages above), and the loop must continue so the
+    // model can follow the prompt's off-plan Step 7 — call ask_eoi_interest
+    // right after. When this returned { _finalized } the EOI ask was
+    // structurally unreachable and the broker's RERA lock never happened.
     return {
-      _finalized: true,
-      _messageId: lastMessageId,
+      last_message_id: lastMessageId || null,
       sent_count: sent.length,
       failed_count: failed.length,
       sent,

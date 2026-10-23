@@ -31,7 +31,7 @@ import { maybeRefreshConversationSummary, needsSummaryRefresh } from "./summary"
 import { dispatchTool } from "./tool-handlers";
 import { TOOLS } from "./tools";
 import {
-  TURN_ENDING_TOOLS,
+  TEXT_FIRST_TOOLS,
   isFinalized,
   textBeforeTurnEndingTool,
   withTextAlreadySent,
@@ -492,7 +492,7 @@ The lead has not seen the welcome menu. Open your reply with one short line: ide
             truncation_retries: truncationRetries,
             placeholder_retries: placeholderRetries,
             sent_before_tools: toolUses
-              .filter((tu) => TURN_ENDING_TOOLS.has(tu.name))
+              .filter((tu) => TEXT_FIRST_TOOLS.has(tu.name))
               .map((tu) => tu.name),
           },
           log,
@@ -535,11 +535,12 @@ The lead has not seen the welcome menu. Open your reply with one short line: ide
             sqft: r.sqft ?? null,
           });
         }
-        // A turn-ending tool that could not send (interactive disabled, no
-        // slots) leaves the turn open; its text already went out above, so
-        // the fallback the model writes next must not repeat it.
+        // A text-first tool whose turn stays open (a picker that could not
+        // send, or send_brochures, which always continues into the EOI ask)
+        // had its text go out above, so the model's next message must not
+        // repeat it.
         const forModel =
-          leadTextSent && TURN_ENDING_TOOLS.has(tu.name) && !isFinalized(out)
+          leadTextSent && TEXT_FIRST_TOOLS.has(tu.name) && !isFinalized(out)
             ? withTextAlreadySent(out)
             : out;
         toolResults.push({

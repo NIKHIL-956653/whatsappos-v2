@@ -1,0 +1,35 @@
+{
+  "key": "72a10f8277bcc4d349c86d6995a8c3fc6e5bc073bf592123bbceb60e684eb70d",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-23T07:04:58.871Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgJk5nMYET4CsdGMTKjaG",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "विउइंग बुक करनी है?"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1743,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 24192,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 16,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

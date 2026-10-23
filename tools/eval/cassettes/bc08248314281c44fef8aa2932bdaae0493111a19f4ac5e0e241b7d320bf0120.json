@@ -1,0 +1,46 @@
+{
+  "key": "bc08248314281c44fef8aa2932bdaae0493111a19f4ac5e0e241b7d320bf0120",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-23T07:04:56.641Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgJk5MvsEyBgXGBRvdppA",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "*मरीना गेट 2* की डिटेल्स:\n\n- *कीमत:* AED 2,700,000\n- *साइज़:* 1,410 sqft\n- *बेडरूम:* 2 | बाथरूम: 3\n- *व्यू:* पूरा समुद्री व्यू\n- *पार्किंग:* 2 कवर्ड स्पॉट\n- *सुविधाएँ:* Gym, Pool, Concierge, Beach Access\n- *फ़िनिश:* अपग्रेडेड, रेडी टू मूव इन\n\nक्या इसे देखना चाहेंगे?"
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01SQT9d29nW7StczRyYLtVhi",
+        "name": "confirm_viewing",
+        "input": {
+          "listing_name": "Marina Gate 2"
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1457,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 24192,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 260,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

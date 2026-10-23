@@ -1,0 +1,46 @@
+{
+  "key": "ccfdb5eceeb6b3401b1253e58c9edc09a6e63eab16f801fbfe123a400471f601",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-10-23T07:04:06.129Z",
+  "response": {
+    "model": "claude-haiku-5-5",
+    "id": "msg_011CgJk1w1bBtRwYSJGGsx7G",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01KvEQgeFuhbpnHX3QLagMpL",
+        "name": "entailment_verdict",
+        "input": {
+          "rationale": "The reply is a question asking whether the lead wants a viewing, other options, or to speak with an agent; it makes no checkable property claims about the apartment.",
+          "unsupported_claims": []
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1347,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 109,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

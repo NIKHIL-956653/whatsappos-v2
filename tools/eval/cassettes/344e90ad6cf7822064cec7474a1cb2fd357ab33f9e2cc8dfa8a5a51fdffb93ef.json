@@ -1,0 +1,46 @@
+{
+  "key": "344e90ad6cf7822064cec7474a1cb2fd357ab33f9e2cc8dfa8a5a51fdffb93ef",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-10-23T07:00:15.138Z",
+  "response": {
+    "model": "claude-haiku-5-5",
+    "id": "msg_011CgJjisF9ByXZ9Rjeqy7J7",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_012PYQJQMfcpSSKUbmrtQQ3e",
+        "name": "entailment_verdict",
+        "input": {
+          "rationale": "The reply only asks whether the lead wants a viewing and names the two listings, which are scheduling talk and questions with no checkable property claims.",
+          "unsupported_claims": []
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1722,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 105,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}
