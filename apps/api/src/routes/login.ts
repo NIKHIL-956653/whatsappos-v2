@@ -14,7 +14,7 @@ import type { Database } from "@whatsappos/db";
 import type { Logger } from "@whatsappos/shared";
 import { type Context, Hono } from "hono";
 import { deleteCookie, setCookie } from "hono/cookie";
-import { html, raw } from "hono/html";
+import { html } from "hono/html";
 import {
   AuthError,
   SESSION_COOKIE_NAME,
@@ -23,6 +23,9 @@ import {
   signInWithPassword,
 } from "../lib/auth";
 import { homePathForRole } from "../lib/auth-middleware";
+import { MESSAGES, type OperatorLocale, t } from "../lib/i18n";
+import { localeFromContext } from "../lib/i18n-hono";
+import { localeSwitcherHtml, pageShell } from "../lib/layout";
 
 export interface LoginRouteDeps {
   db: Database;
@@ -43,9 +46,10 @@ export function createLoginRoute(deps: LoginRouteDeps): Hono {
   route.get("/dashboard", rootHandler);
 
   route.get("/login", (c) => {
+    const locale = localeFromContext(c);
     const error = c.req.query("error");
     const next = c.req.query("next") ?? "";
-    return c.html(loginPage({ error, next }));
+    return c.html(loginPage({ error, next, locale }));
   });
 
   route.post("/login", async (c) => {
@@ -57,7 +61,10 @@ export function createLoginRoute(deps: LoginRouteDeps): Hono {
     const next = String(form.get("next") ?? "").trim();
 
     if (!email || !password) {
-      return c.redirect(`/login?error=${encodeURIComponent("Email and password required")}`, 303);
+      return c.redirect(
+        `/login?error=${encodeURIComponent("login.errEmailPasswordRequired")}`,
+        303,
+      );
     }
 
     let session: Awaited<ReturnType<typeof signInWithPassword>>;
@@ -66,8 +73,8 @@ export function createLoginRoute(deps: LoginRouteDeps): Hono {
     } catch (err) {
       const msg =
         err instanceof AuthError && err.status === 400
-          ? "Wrong email or password."
-          : "Sign-in failed. Try again in a moment.";
+          ? "login.errWrongCredentials"
+          : "login.errSignInFailed";
       deps.log.warn("login failed", {
         email,
         status: err instanceof AuthError ? err.status : undefined,
@@ -81,10 +88,7 @@ export function createLoginRoute(deps: LoginRouteDeps): Hono {
         userId: session.user.id,
         email,
       });
-      return c.redirect(
-        `/login?error=${encodeURIComponent("Your account exists but isn't linked to any brokerage. Ask your admin to invite you.")}`,
-        303,
-      );
+      return c.redirect(`/login?error=${encodeURIComponent("login.errNoMembership")}`, 303);
     }
 
     // 30-day cookie — matches the session length we agreed for Phase 1.
@@ -124,116 +128,113 @@ function isSafeRedirect(next: string): boolean {
 interface LoginPageProps {
   error?: string | undefined;
   next: string;
+  locale: OperatorLocale;
 }
 
-function loginPage({ error, next }: LoginPageProps) {
-  const errorHtml = error ? html`<div class="error" role="alert">${error}</div>` : "";
-  return html`<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Sign in — Thretrix</title>
-  <style>
-    *,*::before,*::after { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: #f7f5f0;
-      color: #1f2a26;
-      padding: 24px;
-    }
-    .card {
-      width: 100%;
-      max-width: 380px;
-      background: #fff;
-      border-radius: 14px;
-      box-shadow: 0 6px 24px rgba(11, 74, 58, 0.08);
-      padding: 32px 28px;
-    }
-    .brand {
-      font-weight: 700;
-      font-size: 18px;
-      color: #0B4A3A;
-      margin-bottom: 4px;
-      letter-spacing: -0.01em;
-    }
-    h1 {
-      font-size: 22px;
-      margin: 0 0 24px 0;
-      letter-spacing: -0.01em;
-    }
-    label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: #3a4842;
-    }
-    input[type="email"], input[type="password"] {
-      width: 100%;
-      padding: 10px 12px;
-      font-size: 15px;
-      border: 1px solid #d4d0c4;
-      border-radius: 8px;
-      background: #fafaf7;
-      margin-bottom: 16px;
-      font-family: inherit;
-    }
-    input:focus {
-      outline: 2px solid #0B4A3A;
-      outline-offset: 1px;
-      border-color: #0B4A3A;
-    }
-    button {
-      width: 100%;
-      padding: 11px 16px;
-      font-size: 15px;
-      font-weight: 600;
-      background: #0B4A3A;
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      font-family: inherit;
-    }
-    button:hover { background: #0e5c48; }
-    .error {
-      background: #fdecec;
-      color: #8a1d1d;
-      border: 1px solid #f0c2c2;
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 13px;
-      margin-bottom: 16px;
-    }
-    .footer {
-      margin-top: 18px;
-      font-size: 12px;
-      color: #6a7570;
-      text-align: center;
-    }
-  </style>
-</head>
-<body>
-  <div class="card">
-    <div class="brand">Thretrix</div>
-    <h1>Sign in</h1>
+// Phase 7: rendered through the pageShell seam — lang/dir from the operator
+// locale, tokenized colors, logical properties only (no left/right CSS).
+const LOGIN_CSS = `
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .card {
+    width: 100%;
+    max-width: 380px;
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    padding-block: 32px;
+    padding-inline: 28px;
+  }
+  .brand {
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--brand);
+    margin-block-end: 4px;
+    letter-spacing: -0.01em;
+  }
+  h1 {
+    font-size: 22px;
+    margin: 0;
+    margin-block-end: 24px;
+    letter-spacing: -0.01em;
+  }
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-block-end: 6px;
+    color: var(--ink-soft);
+  }
+  input[type="email"], input[type="password"] {
+    width: 100%;
+    padding-block: 10px;
+    padding-inline: 12px;
+    font-size: 15px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--field-bg);
+    margin-block-end: 16px;
+  }
+  input:focus {
+    outline: 2px solid var(--brand);
+    outline-offset: 1px;
+    border-color: var(--brand);
+  }
+  button {
+    width: 100%;
+    padding-block: 11px;
+    padding-inline: 16px;
+    font-size: 15px;
+    font-weight: 600;
+    background: var(--brand);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+  }
+  button:hover { background: var(--brand-hover); }
+  .error {
+    background: var(--danger-bg);
+    color: var(--danger-ink);
+    border: 1px solid var(--danger-line);
+    padding-block: 10px;
+    padding-inline: 12px;
+    border-radius: var(--radius);
+    font-size: 13px;
+    margin-block-end: 16px;
+  }
+  .footer {
+    margin-block-start: 18px;
+    font-size: 12px;
+    color: var(--ink-faint);
+    text-align: center;
+  }
+  .locale-switch { margin-block-start: 8px; text-align: center; font-size: 12px; }
+  .locale-switch a { color: var(--ink-faint); }
+`;
+
+function loginPage({ error, next, locale }: LoginPageProps) {
+  // Errors travel as catalogue keys; unknown values (old links) show as-is.
+  const errorText = error ? (MESSAGES[error] ? t(locale, error) : error) : undefined;
+  const errorHtml = errorText ? html`<div class="error" role="alert">${errorText}</div>` : "";
+  const body = html`<div class="card">
+    <div class="brand">${t(locale, "common.brand")}</div>
+    <h1>${t(locale, "login.heading")}</h1>
     ${errorHtml}
     <form method="post" action="/login" autocomplete="on">
       <input type="hidden" name="next" value="${next}" />
-      <label for="email">Email</label>
-      <input id="email" name="email" type="email" autocomplete="email" required autofocus />
-      <label for="password">Password</label>
-      <input id="password" name="password" type="password" autocomplete="current-password" required />
-      <button type="submit">Sign in</button>
+      <label for="email">${t(locale, "login.email")}</label>
+      <input id="email" name="email" type="email" autocomplete="email" required autofocus dir="ltr" />
+      <label for="password">${t(locale, "login.password")}</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required dir="ltr" />
+      <button type="submit">${t(locale, "login.submit")}</button>
     </form>
-    <div class="footer">${raw("Thretrix &middot; whatsappOS V2")}</div>
-  </div>
-</body>
-</html>`;
+    <div class="footer">${t(locale, "login.footer")}</div>
+    ${localeSwitcherHtml(locale, "/login")}
+  </div>`;
+  return pageShell({ locale, title: t(locale, "login.title"), extraCss: LOGIN_CSS, body });
 }
