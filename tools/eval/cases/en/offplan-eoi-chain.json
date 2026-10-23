@@ -1,0 +1,27 @@
+{
+  "description": "Off-plan Step 6→7 chain (backlog fix). send_brochures used to finalize the turn, so the prompt's 'after send_brochures returns, ALWAYS call ask_eoi_interest' was structurally unreachable — the EOI ask (the broker's RERA lock) never fired. The lead asks for off-plan under AED 1M (matches MAG 22 and Binghatti Hills, both brochure-less in seed, which the handler reports gracefully); the turn must flow get_matching_off_plan → send_brochures → ask_eoi_interest in ONE turn.",
+  "lead": {
+    "phone": "+971500999280",
+    "consent": "ai",
+    "step": "matching",
+    "profile": {
+      "budgetMax": 1000000,
+      "bedrooms": "1",
+      "financing": "cash",
+      "timeline": "within_month",
+      "status": "qualified"
+    }
+  },
+  "turns": [
+    {
+      "inbound": "I'm interested in off-plan projects under AED 1M. Can you send me the brochures?",
+      "expect": {
+        "outcome": "replied",
+        "reply_script": "en",
+        "tools_called": ["get_matching_off_plan", "send_brochures", "ask_eoi_interest"],
+        "escalated": false,
+        "max_latency_ms": 25000
+      }
+    }
+  ]
+}

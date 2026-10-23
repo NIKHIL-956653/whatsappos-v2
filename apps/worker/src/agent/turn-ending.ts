@@ -2,13 +2,18 @@ import type Anthropic from "@anthropic-ai/sdk";
 
 /**
  * Tools whose handler sends something to the lead itself and ends the turn
- * by returning `{ _finalized: true }`: the interactive pickers and
- * send_brochures. The agent loop needs to know them BEFORE dispatch — see
- * textBeforeTurnEndingTool. test/turn-ending.test.ts fails if a handler that
- * can finalize the turn is missing from this list.
+ * by returning `{ _finalized: true }`: the interactive pickers. The agent
+ * loop needs to know them BEFORE dispatch — see textBeforeTurnEndingTool.
+ * test/turn-ending.test.ts fails if a handler that can finalize the turn is
+ * missing from this list.
+ *
+ * send_brochures is deliberately NOT here any more: it used to finalize,
+ * which made the prompt's off-plan Step 7 ("after send_brochures returns,
+ * ALWAYS call ask_eoi_interest") structurally unreachable — the loop ended
+ * before the model ever saw the return. It now sends its media mid-turn and
+ * the loop continues into the EOI picker.
  */
 export const TURN_ENDING_TOOLS: ReadonlySet<string> = new Set([
-  "send_brochures",
   "ask_transaction_type",
   "ask_intent",
   "ask_bedrooms",
@@ -19,6 +24,18 @@ export const TURN_ENDING_TOOLS: ReadonlySet<string> = new Set([
   "ask_viewing_time",
   "confirm_viewing",
   "ask_eoi_interest",
+]);
+
+/**
+ * Tools whose preceding text must reach the lead BEFORE the tool's own send:
+ * every turn-ending picker, plus send_brochures (which sends media mid-turn
+ * and then lets the loop continue). The system prompt promises this order —
+ * "text you write in the same reply as a picker or send_brochures is sent
+ * to the lead first".
+ */
+export const TEXT_FIRST_TOOLS: ReadonlySet<string> = new Set([
+  ...TURN_ENDING_TOOLS,
+  "send_brochures",
 ]);
 
 /**
@@ -37,11 +54,15 @@ export const TURN_ENDING_TOOLS: ReadonlySet<string> = new Set([
  * Text next to an ordinary tool (get_matching_listings, mark_qualified) is
  * still not sent: the model wrote it before it had the data, and the loop
  * continues so the reply is written once the tool returns.
+ *
+ * send_brochures is the in-between case: it does not end the turn, but it
+ * sends media to the lead during it, so its intro text ("sending you the
+ * brochures 👇") must go out first all the same.
  */
 export function textBeforeTurnEndingTool(
   content: ReadonlyArray<Anthropic.Messages.ContentBlock>,
 ): string | null {
-  const endsTurn = content.some((c) => c.type === "tool_use" && TURN_ENDING_TOOLS.has(c.name));
+  const endsTurn = content.some((c) => c.type === "tool_use" && TEXT_FIRST_TOOLS.has(c.name));
   if (!endsTurn) return null;
   const text = content
     .filter((c): c is Anthropic.Messages.TextBlock => c.type === "text")
