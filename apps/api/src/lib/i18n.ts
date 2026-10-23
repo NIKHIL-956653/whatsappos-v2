@@ -87,6 +87,133 @@ export const MESSAGES: Catalogue = {
     en: "Your account isn't a member of any brokerage. Ask your admin for an invite.",
     ar: "حسابك ليس عضواً في أي وساطة عقارية. اطلب دعوة من المسؤول.",
   },
+
+  "me.title": { en: "My day", ar: "يومي" },
+  "me.goodMorning": { en: "Good morning", ar: "صباح الخير" },
+  "me.goodAfternoon": { en: "Good afternoon", ar: "مساء الخير" },
+  "me.goodEvening": { en: "Good evening", ar: "مساء الخير" },
+  "me.ledeObserver": {
+    en: "You have read-only access. Use the overview to see brokerage metrics.",
+    ar: "لديك صلاحية قراءة فقط. استخدم النظرة العامة لعرض مؤشرات الوساطة.",
+  },
+  "me.ledeLinked": {
+    en: "Here's what's on your plate today.",
+    ar: "هذا ما لديك اليوم.",
+  },
+  "me.ledeNotLinked": {
+    en: "Your account isn't linked to an agent profile yet.",
+    ar: "حسابك غير مرتبط بملف وسيط بعد.",
+  },
+  "me.observerTitle": { en: "Observer access", ar: "صلاحية مراقب" },
+  "me.observerBody": {
+    en: "You can view metrics and leads but can't edit anything.",
+    ar: "يمكنك عرض المؤشرات والعملاء المحتملين دون تعديل أي شيء.",
+  },
+  "me.openOverview": { en: "Open the overview", ar: "افتح النظرة العامة" },
+  "me.notLinkedTitle": {
+    en: "Account not linked to an agent profile",
+    ar: "الحساب غير مرتبط بملف وسيط",
+  },
+  "me.notLinkedBody": {
+    en: "Your login ({email}) doesn't match any agent in this brokerage. Ask your admin to either update an agent's email to match yours, or invite you again with the same email used on the agent profile. Until then this page is empty.",
+    ar: "بريدك ({email}) لا يطابق أي وسيط في هذه الوساطة. اطلب من المسؤول تحديث بريد أحد الوسطاء ليطابق بريدك، أو دعوتك مجدداً بنفس البريد المسجل في ملف الوسيط. حتى ذلك الحين ستبقى هذه الصفحة فارغة.",
+  },
+  "me.backToOverview": { en: "Back to overview", ar: "العودة إلى النظرة العامة" },
+  "me.qaEscalations": { en: "Escalations", ar: "التصعيدات" },
+  "me.qaListings": { en: "Browse listings", ar: "تصفح العقارات" },
+  "me.qaOverview": { en: "Brokerage overview", ar: "نظرة عامة على الوساطة" },
+  "me.viewingsHeading": { en: "Viewings — next 7 days", ar: "المعاينات — الأيام السبعة القادمة" },
+  "me.viewingsEmptyTitle": { en: "Nothing scheduled.", ar: "لا يوجد شيء مجدول." },
+  "me.viewingsEmptyBody": {
+    en: "No viewings in the next 7 days.",
+    ar: "لا معاينات خلال الأيام السبعة القادمة.",
+  },
+  "me.leadsHeading": { en: "My leads", ar: "عملائي المحتملون" },
+  "me.leadsEmptyTitle": { en: "No leads assigned to you.", ar: "لا عملاء محتملون مسندون إليك." },
+  "me.leadsEmptyBody": {
+    en: "New leads get auto-assigned via round-robin when a booking is requested.",
+    ar: "يُسند العملاء الجدد تلقائياً بالتناوب عند طلب حجز معاينة.",
+  },
+  "me.thWhen": { en: "When", ar: "الموعد" },
+  "me.thProperty": { en: "Property", ar: "العقار" },
+  "me.thLead": { en: "Lead", ar: "العميل" },
+  "me.thStatus": { en: "Status", ar: "الحالة" },
+  "me.thLookingFor": { en: "Looking for", ar: "يبحث عن" },
+  "me.thBudget": { en: "Budget", ar: "الميزانية" },
+  "me.thLastMsg": { en: "Last msg", ar: "آخر رسالة" },
+  "me.escalated": { en: "⚠ ESCALATED", ar: "⚠ مُصعَّد" },
+
+  "members.title": { en: "Members", ar: "الأعضاء" },
+  "members.lede": {
+    en: "Manage who can log in and what they can do.",
+    ar: "إدارة من يمكنه تسجيل الدخول وما يمكنه فعله.",
+  },
+  "members.inviteHeading": { en: "Invite a member", ar: "دعوة عضو" },
+  "members.email": { en: "Email", ar: "البريد الإلكتروني" },
+  "members.role": { en: "Role", ar: "الدور" },
+  "members.roleAgentOpt": {
+    en: "Agent — sees only their own leads",
+    ar: "وسيط — يرى عملاءه فقط",
+  },
+  "members.roleAdminOpt": { en: "Admin — full access", ar: "مسؤول — صلاحية كاملة" },
+  "members.roleObserverOpt": {
+    en: "Observer — read-only metrics",
+    ar: "مراقب — عرض المؤشرات فقط",
+  },
+  "members.sendInvite": { en: "Send invite", ar: "إرسال الدعوة" },
+  "members.inviteHint": {
+    en: "They'll receive an email with a link to set their password. If their email matches an existing agent profile, the accounts will be linked automatically.",
+    ar: "سيصلهم بريد برابط لتعيين كلمة المرور. إذا طابق بريدهم ملف وسيط موجود فسيُربط الحسابان تلقائياً.",
+  },
+  "members.currentMembers": { en: "Current members ({n})", ar: "الأعضاء الحاليون ({n})" },
+  "members.emptyMembers": {
+    en: "No members yet. Invite someone above.",
+    ar: "لا أعضاء بعد. ادعُ أحداً من الأعلى.",
+  },
+  "members.thEmail": { en: "Email", ar: "البريد" },
+  "members.thRole": { en: "Role", ar: "الدور" },
+  "members.thJoined": { en: "Joined", ar: "تاريخ الانضمام" },
+  "members.youPill": { en: "YOU", ar: "أنت" },
+  "members.remove": { en: "Remove", ar: "إزالة" },
+  "members.changeRoleAria": { en: "Change role", ar: "تغيير الدور" },
+  "members.confirmRemove": {
+    en: "Remove {email}? They will lose access immediately.",
+    ar: "إزالة {email}؟ سيفقد الوصول فوراً.",
+  },
+  "members.roleAdmin": { en: "Admin", ar: "مسؤول" },
+  "members.roleAgent": { en: "Agent", ar: "وسيط" },
+  "members.roleObserver": { en: "Observer", ar: "مراقب" },
+  "members.flashInvited": { en: "Invited {email} as {role}.", ar: "تمت دعوة {email} بدور {role}." },
+  "members.flashRoleUpdated": { en: "Role updated to {role}.", ar: "تم تحديث الدور إلى {role}." },
+  "members.flashRemoved": { en: "Removed {email}.", ar: "تمت إزالة {email}." },
+  "members.errValidEmail": {
+    en: "Enter a valid email address.",
+    ar: "أدخل بريداً إلكترونياً صحيحاً.",
+  },
+  "members.errInvalidRole": { en: "Invalid role.", ar: "دور غير صالح." },
+  "members.errMemberNotFound": { en: "Member not found.", ar: "العضو غير موجود." },
+  "members.errLastAdminDemote": {
+    en: "Can't demote the last admin. Promote someone else first.",
+    ar: "لا يمكن تخفيض آخر مسؤول. قم بترقية شخص آخر أولاً.",
+  },
+  "members.errLastAdminRemove": {
+    en: "Can't remove the last admin. Promote someone else first.",
+    ar: "لا يمكن إزالة آخر مسؤول. قم بترقية شخص آخر أولاً.",
+  },
+  "members.errRemoveSelf": { en: "You can't remove yourself.", ar: "لا يمكنك إزالة نفسك." },
+
+  "status.new": { en: "new", ar: "جديد" },
+  "status.qualifying": { en: "qualifying", ar: "قيد التأهيل" },
+  "status.qualified": { en: "qualified", ar: "مؤهل" },
+  "status.disqualified": { en: "disqualified", ar: "غير مؤهل" },
+  "status.viewing_requested": { en: "viewing requested", ar: "طلب معاينة" },
+  "status.proposed": { en: "proposed", ar: "مقترح" },
+  "status.confirmed": { en: "confirmed", ar: "مؤكد" },
+  "status.booked": { en: "booked", ar: "محجوز" },
+  "status.completed": { en: "completed", ar: "مكتمل" },
+  "status.cancelled": { en: "cancelled", ar: "ملغى" },
+  "status.won": { en: "won", ar: "تم الكسب" },
+  "status.lost": { en: "lost", ar: "خسر" },
 };
 
 /** Catalogue lookup with {var} interpolation; en fallback; key echo as last resort. */
@@ -131,6 +258,28 @@ export function formatDate(d: Date, locale: OperatorLocale, timeZone = "Asia/Dub
     month: "short",
     year: "numeric",
   });
+}
+
+/** Localized label for a lead/viewing status enum; unknown values pass through. */
+export function statusLabel(locale: OperatorLocale, status: string): string {
+  const entry = MESSAGES[`status.${status}`];
+  return entry ? (entry[locale] ?? entry.en) : status;
+}
+
+/** "5m ago" / "قبل ٥ دقائق" via Intl.RelativeTimeFormat; falls back to the raw ISO date. */
+export function formatRelative(iso: string, locale: OperatorLocale, now = Date.now()): string {
+  try {
+    const rtf = new Intl.RelativeTimeFormat(INTL_LOCALE[locale], { numeric: "auto" });
+    const ms = now - new Date(iso).getTime();
+    const minutes = Math.floor(ms / 60_000);
+    if (minutes < 1) return rtf.format(0, "minute");
+    if (minutes < 60) return rtf.format(-minutes, "minute");
+    const hours = Math.floor(minutes / 60);
+    if (hours < 24) return rtf.format(-hours, "hour");
+    return rtf.format(-Math.floor(hours / 24), "day");
+  } catch {
+    return iso.slice(0, 10);
+  }
 }
 
 export function formatDateTime(d: Date, locale: OperatorLocale, timeZone = "Asia/Dubai"): string {

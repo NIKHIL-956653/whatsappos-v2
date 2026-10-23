@@ -54,7 +54,12 @@ describe("login page — RTL / i18n (Phase 7)", () => {
 describe("converted surfaces use logical CSS only", () => {
   // Grows as pages convert. A physical direction property in a converted
   // file means the page breaks in one of the two directions.
-  const CONVERTED = ["src/lib/layout.ts", "src/routes/login.ts"];
+  const CONVERTED = [
+    "src/lib/layout.ts",
+    "src/routes/login.ts",
+    "src/routes/dashboard-me.ts",
+    "src/routes/dashboard-members.ts",
+  ];
   const BANNED = [
     "margin-left",
     "margin-right",
