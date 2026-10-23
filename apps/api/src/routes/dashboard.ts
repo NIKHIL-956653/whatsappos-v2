@@ -3,7 +3,7 @@ import { type Logger, getEnv } from "@whatsappos/shared";
 import { Hono } from "hono";
 import { type DashboardEnv, type Role, requireRole } from "../lib/auth-middleware";
 import { parseCsvAsRecords } from "../lib/csv-parse";
-import { dirFor, t } from "../lib/i18n";
+import { bidiIsolate, dirFor, formatAed, formatDateTime, t } from "../lib/i18n";
 import { currentLocale, operatorLocaleMiddleware } from "../lib/i18n-hono";
 import {
   type ImportPreview,
@@ -1411,6 +1411,7 @@ function notFoundPage(slug: string): string {
 }
 
 function dashboardHtml(s: DashboardSummary, devMode: boolean, role: Role = "admin"): string {
+  const loc = currentLocale();
   const leakColor =
     (s.leakRatePercent ?? 0) > 30
       ? "var(--accent)"
@@ -1423,17 +1424,17 @@ function dashboardHtml(s: DashboardSummary, devMode: boolean, role: Role = "admi
   const attentionItems: string[] = [];
   if (s.aiPaused) {
     attentionItems.push(
-      `<a class="attention-item" href="#" onclick="event.preventDefault();document.querySelector('.pause-btn,.resume-btn')?.scrollIntoView({behavior:'smooth',block:'center'});"><span class="attention-icon" style="background: var(--accent-soft); color: var(--accent);">⏸</span><div><div class="attention-text">AI is paused</div><div class="attention-sub">Inbound messages aren't being answered. Click <b>Resume AI</b> in the top right when you're ready.</div></div></a>`,
+      `<a class="attention-item" href="#" onclick="event.preventDefault();document.querySelector('.pause-btn,.resume-btn')?.scrollIntoView({behavior:'smooth',block:'center'});"><span class="attention-icon" style="background: var(--accent-soft); color: var(--accent);">⏸</span><div><div class="attention-text">${t(loc, "ov.aiPausedTitle")}</div><div class="attention-sub">${t(loc, "ov.aiPausedSub")}</div></div></a>`,
     );
   }
   if (s.openEscalations > 0) {
     attentionItems.push(
-      `<a class="attention-item" href="/dashboard/${slugEnc}/escalations"><span class="attention-icon attention-icon-warn">!</span><div><div class="attention-text">${s.openEscalations} ${s.openEscalations === 1 ? "lead needs" : "leads need"} a human</div><div class="attention-sub">Click to see who's waiting and pick up where the bot left off.</div></div></a>`,
+      `<a class="attention-item" href="/dashboard/${slugEnc}/escalations"><span class="attention-icon attention-icon-warn">!</span><div><div class="attention-text">${t(loc, "ov.needHuman", { n: s.openEscalations })}</div><div class="attention-sub">${t(loc, "ov.needHumanSub")}</div></div></a>`,
     );
   }
   if (s.viewingsAwaitingConfirmation > 0) {
     attentionItems.push(
-      `<a class="attention-item" href="#"><span class="attention-icon" style="background: var(--brand-soft); color: var(--brand);">⏰</span><div><div class="attention-text">${s.viewingsAwaitingConfirmation} ${s.viewingsAwaitingConfirmation === 1 ? "viewing" : "viewings"} waiting for confirmation</div><div class="attention-sub">Check Slack to confirm or reschedule.</div></div></a>`,
+      `<a class="attention-item" href="#"><span class="attention-icon" style="background: var(--brand-soft); color: var(--brand);">⏰</span><div><div class="attention-text">${t(loc, "ov.awaitingConf", { n: s.viewingsAwaitingConfirmation })}</div><div class="attention-sub">${t(loc, "ov.awaitingConfSub")}</div></div></a>`,
     );
   }
   if (s.pastViewingsNeedingOutcome.length > 0) {
@@ -1442,28 +1443,21 @@ function dashboardHtml(s: DashboardSummary, devMode: boolean, role: Role = "admi
       .map((v) => {
         const when = (() => {
           try {
-            return new Date(v.scheduledAt).toLocaleString("en-GB", {
-              weekday: "short",
-              day: "2-digit",
-              month: "short",
-              hour: "2-digit",
-              minute: "2-digit",
-              hour12: false,
-            });
+            return formatDateTime(new Date(v.scheduledAt), loc);
           } catch {
             return v.scheduledAt.slice(0, 16);
           }
         })();
         return `<div style="display: flex; gap: 0.5rem; align-items: center; padding: 0.5rem 0.75rem; background: var(--bg-alt); border-radius: 8px; margin-bottom: 0.375rem;">
           <div style="flex: 1; min-width: 0; font-size: 0.875rem;">
-            <div style="font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${escapeHtml(v.leadName ?? "Anonymous")} @ ${escapeHtml(v.listingTitle)}</div>
-            <div style="color: var(--ink-soft); font-size: 0.75rem;">${escapeHtml(when)} · ${escapeHtml(v.agentName ?? "unassigned")}</div>
+            <div style="font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${escapeHtml(v.leadName ?? t(loc, "ov.anonymous"))} @ ${escapeHtml(v.listingTitle)}</div>
+            <div style="color: var(--ink-soft); font-size: 0.75rem;">${escapeHtml(when)} · ${escapeHtml(v.agentName ?? t(loc, "ov.unassigned"))}</div>
           </div>
           <form method="POST" action="/dashboard/${slugEnc}/viewings/${escapeHtml(v.id)}/mark-completed" style="margin: 0;">
-            <button type="submit" class="btn-secondary" style="padding: 0.25rem 0.625rem; font-size: 0.75rem;">Completed</button>
+            <button type="submit" class="btn-secondary" style="padding: 0.25rem 0.625rem; font-size: 0.75rem;">${t(loc, "ov.completed")}</button>
           </form>
           <form method="POST" action="/dashboard/${slugEnc}/viewings/${escapeHtml(v.id)}/mark-no-show" style="margin: 0;">
-            <button type="submit" class="btn-secondary" style="padding: 0.25rem 0.625rem; font-size: 0.75rem; color: var(--amber); border-color: var(--amber);">No-show</button>
+            <button type="submit" class="btn-secondary" style="padding: 0.25rem 0.625rem; font-size: 0.75rem; color: var(--amber); border-color: var(--amber);">${t(loc, "ov.noShow")}</button>
           </form>
         </div>`;
       })
@@ -1473,8 +1467,8 @@ function dashboardHtml(s: DashboardSummary, devMode: boolean, role: Role = "admi
         <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem;">
           <span class="attention-icon" style="background: var(--brand-soft); color: var(--brand);">📅</span>
           <div>
-            <div class="attention-text">${s.pastViewingsNeedingOutcome.length} past ${s.pastViewingsNeedingOutcome.length === 1 ? "viewing" : "viewings"} need an outcome</div>
-            <div class="attention-sub">Tap <b>Completed</b> if the lead showed up, or <b>No-show</b> if they didn't (increments their no-show count for future deprioritization).</div>
+            <div class="attention-text">${t(loc, "ov.pastOutcome", { n: s.pastViewingsNeedingOutcome.length })}</div>
+            <div class="attention-sub">${t(loc, "ov.pastOutcomeSub")}</div>
           </div>
         </div>
         ${items}
@@ -1483,51 +1477,51 @@ function dashboardHtml(s: DashboardSummary, devMode: boolean, role: Role = "admi
   }
   const attentionBanner =
     attentionItems.length > 0
-      ? `<div class="attention-banner"><h2 class="section" style="margin: 0 0 0.5rem 0; color: var(--accent);">Needs your attention</h2><div class="attention-list">${attentionItems.join("")}</div></div>`
-      : `<div class="attention-banner attention-calm"><span class="calm-icon">✓</span><div><div class="attention-text">Everything's handled</div><div class="attention-sub">No leads waiting, no viewings stuck. The bot's keeping up.</div></div></div>`;
+      ? `<div class="attention-banner"><h2 class="section" style="margin: 0 0 0.5rem 0; color: var(--accent);">${t(loc, "ov.needsAttention")}</h2><div class="attention-list">${attentionItems.join("")}</div></div>`
+      : `<div class="attention-banner attention-calm"><span class="calm-icon">✓</span><div><div class="attention-text">${t(loc, "ov.allHandled")}</div><div class="attention-sub">${t(loc, "ov.allHandledSub")}</div></div></div>`;
 
   const body = `
 ${attentionBanner}
 
 <div class="stats-grid">
   <div class="stat-card highlight">
-    <div class="label">Leak rate (last reported)</div>
+    <div class="label">${t(loc, "ov.leakRate")}</div>
     <div class="value" style="color: ${leakColor}">${s.leakRatePercent != null ? `${s.leakRatePercent}%` : "—"}</div>
-    <div class="sub">${s.leakEventsCount} leak events</div>
+    <div class="sub">${t(loc, "ov.leakEvents", { n: s.leakEventsCount })}</div>
   </div>
   <div class="stat-card">
-    <div class="label">Leads today</div>
+    <div class="label">${t(loc, "ov.leadsToday")}</div>
     <div class="value">${s.leadsReceived}</div>
-    <div class="sub">${s.leadsQualified} qualified</div>
+    <div class="sub">${t(loc, "ov.qualifiedSub", { n: s.leadsQualified })}</div>
   </div>
   <div class="stat-card">
-    <div class="label">Viewings today</div>
+    <div class="label">${t(loc, "ov.viewingsToday")}</div>
     <div class="value">${s.viewingsProposed}</div>
-    <div class="sub">${s.viewingsConfirmed} confirmed</div>
+    <div class="sub">${t(loc, "ov.confirmedSub", { n: s.viewingsConfirmed })}</div>
   </div>
   <div class="stat-card">
-    <div class="label">Escalations</div>
+    <div class="label">${t(loc, "ov.escalations")}</div>
     <div class="value">${s.escalations}</div>
-    <div class="sub">handed to humans</div>
+    <div class="sub">${t(loc, "ov.handedToHumans")}</div>
   </div>
   <div class="stat-card">
-    <div class="label">AI cost today</div>
+    <div class="label">${t(loc, "ov.aiCostToday")}</div>
     <div class="value">$${s.costTodayUsd.toFixed(2)}</div>
-    <div class="sub">$${s.costYesterdayUsd.toFixed(2)} yesterday</div>
+    <div class="sub">${t(loc, "ov.yesterdaySub", { v: `$${s.costYesterdayUsd.toFixed(2)}` })}</div>
   </div>
 </div>
 
 <div class="trend" style="margin-bottom: 1.25rem;">
-  <h2>Leak rate · last 14 days</h2>
+  <h2>${t(loc, "ov.trendHeading")}</h2>
   ${renderTrendChart(s.trend)}
 </div>
 
 <div class="section-head">
-  <h2 class="section" style="margin: 0">Recent leads ${s.searchQuery ? `· filtered by "${escapeHtml(s.searchQuery)}"` : ""}</h2>
+  <h2 class="section" style="margin: 0">${t(loc, "ov.recentLeads")} ${s.searchQuery ? t(loc, "ov.filteredBy", { q: escapeHtml(s.searchQuery) }) : ""}</h2>
   <form method="GET" action="/dashboard/${slugEnc}" class="search-form">
     ${s.filter && s.filter !== "all" ? `<input type="hidden" name="filter" value="${escapeHtml(s.filter)}">` : ""}
-    <input type="search" name="q" value="${escapeHtml(s.searchQuery)}" placeholder="Search by phone, name, or area…" autocomplete="off">
-    ${s.searchQuery ? `<a class="search-clear" href="/dashboard/${slugEnc}${s.filter && s.filter !== "all" ? `?filter=${encodeURIComponent(s.filter)}` : ""}">Clear</a>` : ""}
+    <input type="search" name="q" value="${escapeHtml(s.searchQuery)}" placeholder="${t(loc, "ov.searchPlaceholder")}" autocomplete="off">
+    ${s.searchQuery ? `<a class="search-clear" href="/dashboard/${slugEnc}${s.filter && s.filter !== "all" ? `?filter=${encodeURIComponent(s.filter)}` : ""}">${t(loc, "ov.clear")}</a>` : ""}
   </form>
 </div>
 ${renderLeadFilterTabs(s.brokerageSlug, s.filter, s.searchQuery)}
@@ -1539,7 +1533,7 @@ ${renderLeadFilterTabs(s.brokerageSlug, s.filter, s.searchQuery)}
     brokerageName: s.brokerageName,
     slug: s.brokerageSlug,
     active: "overview",
-    title: "Overview",
+    title: t(loc, "nav.overview"),
     crumb: s.reportDate,
     body,
     aiPaused: s.aiPaused,
@@ -1558,46 +1552,48 @@ function renderLeadFilterTabs(slug: string, active: string, q: string): string {
     const qs = params.toString();
     return `/dashboard/${slugEnc}${qs ? `?${qs}` : ""}`;
   };
+  const loc = currentLocale();
   const tab = (key: string, label: string) =>
     `<a class="${a === key ? "active" : ""}" href="${href(key)}">${label}</a>`;
   return `<div class="filter-tabs">
-    ${tab("all", "All")}
-    ${tab("need_human", "Need human")}
-    ${tab("qualified", "Qualified")}
-    ${tab("today", "Today")}
-    ${tab("week", "This week")}
+    ${tab("all", t(loc, "ov.tabAll"))}
+    ${tab("need_human", t(loc, "ov.tabNeedHuman"))}
+    ${tab("qualified", t(loc, "ov.tabQualified"))}
+    ${tab("today", t(loc, "ov.tabToday"))}
+    ${tab("week", t(loc, "ov.tabWeek"))}
   </div>`;
 }
 
 function renderLeadList(leads: LeadRow[], slug: string): string {
+  const loc = currentLocale();
   if (leads.length === 0) {
     return `<div class="empty-state">
       <div class="empty-state-glyph">○</div>
-      <div class="empty-state-title">No leads to show</div>
-      <div class="empty-state-sub">When someone messages your WhatsApp, they'll appear here. <br>You can also try the chat tester at <a href="/chat">/chat</a>.</div>
+      <div class="empty-state-title">${t(loc, "ov.emptyTitle")}</div>
+      <div class="empty-state-sub">${t(loc, "ov.emptySub")} <br><a href="/chat">/chat</a></div>
     </div>`;
   }
   const slugEnc = encodeURIComponent(slug);
   return leads
     .map((l) => {
       const pill = l.optedOut
-        ? `<span class="lead-pill pill-opted-out">⊘ Opted out</span>`
+        ? `<span class="lead-pill pill-opted-out">${t(loc, "ov.pillOptedOut")}</span>`
         : l.escalated
-          ? `<span class="lead-pill pill-escalated">! Needs human</span>`
+          ? `<span class="lead-pill pill-escalated">${t(loc, "ov.pillNeedsHuman")}</span>`
           : l.qualificationStatus === "qualified"
-            ? `<span class="lead-pill pill-qualified">✓ Qualified</span>`
+            ? `<span class="lead-pill pill-qualified">${t(loc, "ov.pillQualified")}</span>`
             : l.qualificationStatus === "qualifying"
-              ? `<span class="lead-pill pill-qualifying">⋯ Qualifying</span>`
+              ? `<span class="lead-pill pill-qualifying">${t(loc, "ov.pillQualifying")}</span>`
               : `<span class="lead-pill pill-new">${escapeHtml(l.qualificationStatus)}</span>`;
       const when = friendlyDate(l.lastMessageAt);
       const dim = (label: string, value: string | null) =>
         value ? `<div>${label}: <b>${escapeHtml(value)}</b></div>` : "";
       const fields = [
-        dim("Area", l.area),
-        dim("Beds", l.bedrooms),
-        dim("Budget", l.budgetMax ? `AED ${l.budgetMax.toLocaleString()}` : null),
-        dim("Timeline", l.timeline),
-        dim("Financing", l.financing),
+        dim(t(loc, "ov.fArea"), l.area),
+        dim(t(loc, "ov.fBeds"), l.bedrooms),
+        dim(t(loc, "ov.fBudget"), l.budgetMax ? formatAed(l.budgetMax, loc) : null),
+        dim(t(loc, "ov.fTimeline"), l.timeline),
+        dim(t(loc, "ov.fFinancing"), l.financing),
       ]
         .filter(Boolean)
         .join("");
@@ -1606,15 +1602,15 @@ function renderLeadList(leads: LeadRow[], slug: string): string {
       return `<div class="lead-card-v2">
         <div class="lead-card-body">
           <div class="lead-row1">
-            <span class="lead-phone">${escapeHtml(l.phone)}</span>
+            <span class="lead-phone">${bidiIsolate(escapeHtml(l.phone))}</span>
             <span>${pill} <span class="lead-when">${when}</span></span>
           </div>
           ${hasFields ? `<div class="lead-fields">${fields}</div>` : ""}
         </div>
         <div class="lead-actions">
-          <a class="btn-row btn-row-primary" href="/dashboard/${slugEnc}/leads/${phoneEnc}">View details</a>
-          <a class="btn-row btn-row-magic" href="/dashboard/${slugEnc}/leads/${phoneEnc}?analyse=1">Analyse</a>
-          <a class="btn-row btn-row-secondary" href="/chat/${phoneEnc}">Open chat</a>
+          <a class="btn-row btn-row-primary" href="/dashboard/${slugEnc}/leads/${phoneEnc}">${t(loc, "ov.viewDetails")}</a>
+          <a class="btn-row btn-row-magic" href="/dashboard/${slugEnc}/leads/${phoneEnc}?analyse=1">${t(loc, "ov.analyse")}</a>
+          <a class="btn-row btn-row-secondary" href="/chat/${phoneEnc}">${t(loc, "ov.openChat")}</a>
         </div>
       </div>`;
     })
@@ -1623,7 +1619,7 @@ function renderLeadList(leads: LeadRow[], slug: string): string {
 
 function renderTrendChart(trend: DashboardSummary["trend"]): string {
   if (trend.length === 0) {
-    return `<div style="color: var(--muted); text-align: center; padding: 1.5rem 0;">No reports yet</div>`;
+    return `<div style="color: var(--muted); text-align: center; padding: 1.5rem 0;">${t(currentLocale(), "ov.noReports")}</div>`;
   }
   const max = Math.max(20, ...trend.map((t) => t.leakRate ?? 0));
   const bars = trend
@@ -2268,21 +2264,22 @@ async function loadEscalations(db: Database, slug: string): Promise<EscalationsD
 }
 
 function escalationsHtml(d: EscalationsData, devMode: boolean, role: Role = "admin"): string {
+  const loc = currentLocale();
   const body =
     d.rows.length === 0
       ? `<div class="empty-state">
         <div class="empty-state-glyph">✓</div>
-        <div class="empty-state-title">No escalations</div>
-        <div class="empty-state-sub">The bot is handling everyone right now. You'll see leads here when one needs a human touch.</div>
+        <div class="empty-state-title">${t(loc, "esc.emptyTitle")}</div>
+        <div class="empty-state-sub">${t(loc, "esc.emptySub")}</div>
       </div>`
       : d.rows
           .map((r) => {
             const fields = [
-              r.area ? `Area: <b>${escapeHtml(r.area)}</b>` : null,
-              r.bedrooms ? `Beds: <b>${escapeHtml(r.bedrooms)}</b>` : null,
-              r.budgetMax ? `Budget: <b>AED ${r.budgetMax.toLocaleString()}</b>` : null,
-              r.timeline ? `Timeline: <b>${escapeHtml(r.timeline)}</b>` : null,
-              r.financing ? `Financing: <b>${escapeHtml(r.financing)}</b>` : null,
+              r.area ? `${t(loc, "ov.fArea")}: <b>${escapeHtml(r.area)}</b>` : null,
+              r.bedrooms ? `${t(loc, "ov.fBeds")}: <b>${escapeHtml(r.bedrooms)}</b>` : null,
+              r.budgetMax ? `${t(loc, "ov.fBudget")}: <b>${formatAed(r.budgetMax, loc)}</b>` : null,
+              r.timeline ? `${t(loc, "ov.fTimeline")}: <b>${escapeHtml(r.timeline)}</b>` : null,
+              r.financing ? `${t(loc, "ov.fFinancing")}: <b>${escapeHtml(r.financing)}</b>` : null,
             ]
               .filter(Boolean)
               .join("  ·  ");
@@ -2293,17 +2290,17 @@ function escalationsHtml(d: EscalationsData, devMode: boolean, role: Role = "adm
             return `<a class="card" href="/dashboard/${encodeURIComponent(d.brokerageSlug)}/leads/${encodeURIComponent(r.phone)}" style="display: block; text-decoration: none; color: inherit;">
             <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
               <div>
-                <div style="font-weight: 600;">${escapeHtml(r.name ?? r.phone)}</div>
-                ${r.name ? `<div style="font-size: 0.75rem; color: var(--muted);">${escapeHtml(r.phone)}</div>` : ""}
+                <div style="font-weight: 600;">${bidiIsolate(escapeHtml(r.name ?? r.phone))}</div>
+                ${r.name ? `<div style="font-size: 0.75rem; color: var(--muted);">${bidiIsolate(escapeHtml(r.phone))}</div>` : ""}
               </div>
               <div>
-                <span class="pill pill-escalated">! Needs human</span>
-                ${r.qualified ? `<span class="pill pill-qualified" style="margin-inline-start: 0.25rem;">✓ Qualified</span>` : ""}
+                <span class="pill pill-escalated">${t(loc, "ov.pillNeedsHuman")}</span>
+                ${r.qualified ? `<span class="pill pill-qualified" style="margin-inline-start: 0.25rem;">${t(loc, "ov.pillQualified")}</span>` : ""}
               </div>
             </div>
             ${fields ? `<div style="margin-top: 0.5rem; font-size: 0.8125rem;">${fields}</div>` : ""}
             ${last}
-            <div style="font-size: 0.6875rem; color: var(--muted); margin-top: 0.5rem;">Last message: ${when}</div>
+            <div style="font-size: 0.6875rem; color: var(--muted); margin-top: 0.5rem;">${t(loc, "esc.lastMessage")}: ${when}</div>
           </a>`;
           })
           .join("");
@@ -2311,7 +2308,7 @@ function escalationsHtml(d: EscalationsData, devMode: boolean, role: Role = "adm
     brokerageName: d.brokerageName,
     slug: d.brokerageSlug,
     active: "escalations",
-    title: `Escalations (${d.rows.length})`,
+    title: `${t(loc, "nav.escalations")} (${d.rows.length})`,
     body,
     aiPaused: d.aiPaused,
     devMode,
