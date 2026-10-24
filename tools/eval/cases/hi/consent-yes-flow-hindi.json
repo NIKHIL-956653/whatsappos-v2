@@ -1,9 +1,20 @@
 {
-  "description": "Behavior coverage: consent gate. The lead is awaiting_consent (welcome menu sent); an explicit 'yes, AI is fine' must classify as choice=ai, apply consent, and fall through into the agent loop in the same turn — the reply opens qualification with ask_transaction_type rather than a bare acknowledgement.",
+  "description": "Behavior coverage: consent gate ANSWER path. The welcome menu is out (consent: menu_sent seeds consent_choice='pending'); the lead answers with an explicit natural-language yes rather than tapping a button. classifyConsent must return choice=ai, consent is applied, and the turn falls through into the agent loop IMMEDIATELY — the same reply opens qualification with the ask_transaction_type picker, not a bare acknowledgement and not the menu again.",
   "lead": {
     "phone": "+971500999342",
-    "consent": "pending",
-    "preferredLanguage": "hi"
+    "consent": "menu_sent",
+    "preferredLanguage": "hi",
+    "history": [
+      {
+        "direction": "inbound",
+        "body": "नमस्ते, मुझे दुबई में एक प्रॉपर्टी चाहिए",
+        "language": "hi"
+      },
+      {
+        "direction": "outbound",
+        "body": "नमस्ते, यह *Dubai Sky Realty* है (RERA 12345). हमारे एजेंट्स अभी दूसरे क्लाइंट्स के साथ हैं, इसलिए मैं आपकी शुरुआत करता हूँ।\n\nमैं AI रिसेप्शनिस्ट हूँ। मैं जल्दी से आपकी ज़रूरतें कैप्चर करूँगा: इलाक़ा, बजट, बेडरूम्स, टाइमलाइन, और हमारी इन्वेंटरी से मैच करने वाली लिस्टिंग्स खींचूँगा। जैसे ही कोई एजेंट फ़्री होगा, वे ले लेंगे।\n\n*1* रिप्लाई करें मेरे साथ शुरू करने के लिए (तेज़)।\n\n*2* रिप्लाई करें एक मानव एजेंट का इंतज़ार करने के लिए।\n\n*STOP* किसी भी समय रिप्लाई करें ऑप्ट आउट के लिए।"
+      }
+    ]
   },
   "turns": [
     {

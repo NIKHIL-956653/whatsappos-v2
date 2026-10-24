@@ -1,9 +1,20 @@
 {
-  "description": "Behavior coverage: consent gate. The lead is awaiting_consent (welcome menu sent); an explicit 'yes, AI is fine' must classify as choice=ai, apply consent, and fall through into the agent loop in the same turn — the reply opens qualification with ask_transaction_type rather than a bare acknowledgement.",
+  "description": "Behavior coverage: consent gate ANSWER path. The welcome menu is out (consent: menu_sent seeds consent_choice='pending'); the lead answers with an explicit natural-language yes rather than tapping a button. classifyConsent must return choice=ai, consent is applied, and the turn falls through into the agent loop IMMEDIATELY — the same reply opens qualification with the ask_transaction_type picker, not a bare acknowledgement and not the menu again.",
   "lead": {
     "phone": "+971500999332",
-    "consent": "pending",
-    "preferredLanguage": "ar"
+    "consent": "menu_sent",
+    "preferredLanguage": "ar",
+    "history": [
+      {
+        "direction": "inbound",
+        "body": "مرحبا، أبحث عن عقار في دبي",
+        "language": "ar"
+      },
+      {
+        "direction": "outbound",
+        "body": "مرحباً، هذه *Dubai Sky Realty* (RERA 12345). موظفونا مشغولون مع عملاء آخرين الآن، لذا سأبدأ معك.\n\nأنا المساعد الذكي. سأجمع بسرعة ما تبحث عنه: المنطقة، الميزانية، عدد غرف النوم، الإطار الزمني، وأعرض عليك القوائم المطابقة من مخزوننا. بمجرد أن يكون أحد الموظفين متاحاً، يتولى المحادثة.\n\nاكتب *1* لتبدأ معي الآن (أسرع).\n\nاكتب *2* لانتظار موظف بشري.\n\nاكتب *STOP* في أي وقت لإلغاء الاشتراك."
+      }
+    ]
   },
   "turns": [
     {

@@ -26,8 +26,15 @@ export interface EvalLead {
    *             from `step`, default "qualifying"), so the first inbound
    *             reaches the agent loop.
    * "pending" — fresh conversation; the first inbound hits the welcome/consent gate.
+   * "menu_sent" — the welcome menu already went out (consent_choice='pending');
+   *   this inbound is the lead's ANSWER to it. The only way to reach the
+   *   ai/human/stop/substantive switch in consent.ts — with just "ai" and
+   *   "pending" that branch was unreachable from any case, which is how the
+   *   first consent-yes cases silently asserted the wrong state. Pair it with
+   *   a history entry carrying the menu text so the brain sees what the lead
+   *   is answering.
    */
-  consent: "ai" | "pending";
+  consent: "ai" | "pending" | "menu_sent";
   /** Conversation step to start at when consent is "ai". Default "qualifying". */
   step?: EvalStep;
   /**
