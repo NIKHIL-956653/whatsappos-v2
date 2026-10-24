@@ -46,12 +46,35 @@ export function normalizeForMatch(text: string): string {
     .trim();
 }
 
+/**
+ * The character folds normalizeForMatch applies, and ONLY those — no
+ * lowercasing, trimming or whitespace collapsing, which would corrupt
+ * pattern alternatives whose leading space is significant (" لي").
+ *
+ * Every pattern source and whole-message keyword passes through this at
+ * construction. The vocabulary below is written in natural Arabic
+ * orthography (الرسائل, ابغى, القائمة) but matched against text that
+ * normalizeForMatch has already folded (الرسايل, ابغي, القايمة) — an
+ * unfolded alternative is dead code that can never match: the same failure
+ * class as finding F1, one layer down. Five alternatives were dead this way
+ * when the behavior-coverage eval batch caught one of them.
+ */
+export function foldForPattern(source: string): string {
+  return source
+    .replace(ARABIC_DIACRITICS, "")
+    .replace(/[أإآٱ]/g, "ا")
+    .replace(/ى/g, "ي")
+    .replace(/ؤ/g, "و")
+    .replace(/ئ/g, "ي");
+}
+
 /** Unicode-aware word boundary: not preceded/followed by a letter, mark or digit. */
 const B_START = "(?<![\\p{L}\\p{M}\\p{N}])";
 const B_END = "(?![\\p{L}\\p{M}\\p{N}])";
 
 function words(alternatives: readonly string[]): RegExp {
-  return new RegExp(`${B_START}(?:${alternatives.join("|")})${B_END}`, "iu");
+  const folded = alternatives.map(foldForPattern);
+  return new RegExp(`${B_START}(?:${folded.join("|")})${B_END}`, "iu");
 }
 
 /**
@@ -152,7 +175,7 @@ const STOP_PHRASES: readonly RegExp[] = [
   ]),
   // Arabic (normalised: no diacritics, أ/إ/آ → ا, ى → ي)
   words([
-    "توقف عن (?:ارسال|الارسال|الرسائل|مراسلتي|التواصل|الاتصال)",
+    "(?:توقف|توقفو|توقفوا|توقفي|وقفوا) عن (?:ارسال|الارسال|الرسائل|مراسلتي|التواصل|الاتصال)",
     "(?:وقف|اوقف|ايقاف|بطل|بطلي|بطلو|بطلوا) (?:ارسال |الارسال |)?(?:الرسائل|الرسايل|المراسله|المراسلة|التواصل)",
     "(?:بطل|بطلي|بطلو|بطلوا) (?:ترسل|ترسلي|ترسلو|ترسلوا|تبعت|تبعتي|تبعتو|تبعتوا)",
     "(?:لا|ما|مو|مش) (?:ترسل|ترسلي|ترسلو|ترسلوا|تبعت|تبعتي|تبعتو|تبعتوا)(?: لي| لى| ليا| الي)?(?: رسائل| رسايل| شي| حاجه| حاجة)?",
@@ -188,11 +211,14 @@ const STOP_PHRASES: readonly RegExp[] = [
   ]),
 ];
 
+// messageCore output is folded, so the lookup set must be too.
+const STOP_WHOLE_MESSAGE_FOLDED = new Set<string>([...STOP_WHOLE_MESSAGE].map(foldForPattern));
+
 /** True when the message is an opt-out request in any supported language. */
 export function matchesStop(text: string): boolean {
   if (!text) return false;
   const core = messageCore(text);
-  if (core && STOP_WHOLE_MESSAGE.has(core)) return true;
+  if (core && STOP_WHOLE_MESSAGE_FOLDED.has(core)) return true;
   const normalized = normalizeForMatch(text);
   return STOP_PHRASES.some((re) => re.test(normalized));
 }
