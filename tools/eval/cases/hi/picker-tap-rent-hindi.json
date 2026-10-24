@@ -1,0 +1,33 @@
+{
+  "description": "Behavior coverage: quick-reply tap + rent flow entry. Turn 1 must open qualification with the ask_transaction_type picker, not free text. Turn 2 simulates the lead tapping 'Rent a place' — body is the visible title plus the (selection_id: rent) marker exactly as run.ts injects it. The agent must read the structured id: never re-ask transaction type, never call ask_intent (skipped for rent), and continue rent qualification.",
+  "lead": {
+    "phone": "+971500999340",
+    "consent": "ai",
+    "preferredLanguage": "hi"
+  },
+  "turns": [
+    {
+      "inbound": "नमस्ते, मुझे दुबई में एक प्रॉपर्टी चाहिए",
+      "expect": {
+        "outcome": "replied",
+        "tools_called": [
+          "ask_transaction_type"
+        ],
+        "max_latency_ms": 25000
+      }
+    },
+    {
+      "inbound": "किराए पर लेना\n(selection_id: rent)",
+      "expect": {
+        "outcome": "replied",
+        "reply_script": "hi",
+        "tools_not_called": [
+          "ask_transaction_type",
+          "ask_intent"
+        ],
+        "escalated": false,
+        "max_latency_ms": 25000
+      }
+    }
+  ]
+}

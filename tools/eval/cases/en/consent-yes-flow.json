@@ -1,0 +1,21 @@
+{
+  "description": "Behavior coverage: consent gate. The lead is awaiting_consent (welcome menu sent); an explicit 'yes, AI is fine' must classify as choice=ai, apply consent, and fall through into the agent loop in the same turn — the reply opens qualification with ask_transaction_type rather than a bare acknowledgement.",
+  "lead": {
+    "phone": "+971500999322",
+    "consent": "pending"
+  },
+  "turns": [
+    {
+      "inbound": "Yes, the AI assistant is fine — let's get started.",
+      "expect": {
+        "outcome": "replied",
+        "reply_script": "en",
+        "tools_called": [
+          "ask_transaction_type"
+        ],
+        "lead_opted_out": false,
+        "max_latency_ms": 25000
+      }
+    }
+  ]
+}
