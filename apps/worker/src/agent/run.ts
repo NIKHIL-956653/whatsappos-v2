@@ -475,6 +475,7 @@ The lead has not seen the welcome menu. Open your reply with one short line: ide
           body: leadText,
           toolListings: toolListingsAccumulator,
           extraAllowedPrices: pricesSetThisTurn(agentActionLog),
+          inboundBody: normalized.effectiveBody,
           now,
           log,
         });
@@ -680,6 +681,7 @@ The lead has not seen the welcome menu. Open your reply with one short line: ide
     body: finalText,
     toolListings: toolListingsAccumulator,
     extraAllowedPrices: pricesSetThisTurn(agentActionLog),
+    inboundBody: normalized.effectiveBody,
     now,
     log,
   });

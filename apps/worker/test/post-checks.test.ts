@@ -164,3 +164,65 @@ describe("runPostChecks — layer 1 numeric guard (Phase 1, F2)", () => {
     expect(r.groundedListingIds).toEqual([]);
   });
 });
+
+describe("runPostChecks — lead-stated figures are grounded echoes", () => {
+  // The lead has NO persisted budget here: the figure exists only in the
+  // inbound message. Pre-fix, every one of these blocked and escalated
+  // (behavior-coverage eval, ar/language-switch-to-arabic).
+  const noBudget = { budgetMin: null, budgetMax: null };
+
+  it("allows echoing a budget the lead just stated — English", () => {
+    const r = runPostChecks({
+      ctx: ctx({ leadSummary: { ...ctx().leadSummary, ...noBudget } }),
+      body: "Got it — budget around AED 2,500,000, cash. When are you moving?",
+      inboundBody: "I'm looking to buy a 2 bedroom, budget around 2.5 million, paying cash.",
+      toolListings: [],
+      log,
+    });
+    expect(r.ok).toBe(true);
+  });
+
+  it("allows echoing a budget the lead just stated — Arabic مليون", () => {
+    const r = runPostChecks({
+      ctx: ctx({ language: "ar", leadSummary: { ...ctx().leadSummary, ...noBudget } }),
+      body: "ممتاز، فهمت: الميزانية حوالي ⁨2,500,000 درهم⁩، دفع كاش. متى تنتقل؟",
+      inboundBody: "أبحث عن شقة بغرفتين نوم، الميزانية حوالي 2.5 مليون، دفع كاش.",
+      toolListings: [],
+      log,
+    });
+    expect(r.ok).toBe(true);
+  });
+
+  it("allows echoing a size the lead just stated — sqft", () => {
+    const r = runPostChecks({
+      ctx: ctx({ leadSummary: { ...ctx().leadSummary, ...noBudget } }),
+      body: "Around 1,500 sqft, understood — I'll look for that.",
+      inboundBody: "something around 1500 sqft would be ideal",
+      toolListings: [],
+      log,
+    });
+    expect(r.ok).toBe(true);
+  });
+
+  it("still blocks a price the lead did NOT state and no tool returned", () => {
+    const r = runPostChecks({
+      ctx: ctx({ leadSummary: { ...ctx().leadSummary, ...noBudget } }),
+      body: "Marina Gate 2 is AED 3,100,000.",
+      inboundBody: "budget around 2.5 million",
+      toolListings: [],
+      log,
+    });
+    expect(r.ok).toBe(false);
+    expect(r.ungroundedPrices).toEqual(["AED 3,100,000"]);
+  });
+
+  it("an omitted inboundBody changes nothing", () => {
+    const r = runPostChecks({
+      ctx: ctx({ leadSummary: { ...ctx().leadSummary, ...noBudget } }),
+      body: "Your budget of AED 2,500,000 is noted.",
+      toolListings: [],
+      log,
+    });
+    expect(r.ok).toBe(false);
+  });
+});

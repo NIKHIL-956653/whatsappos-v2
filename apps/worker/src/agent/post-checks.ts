@@ -52,6 +52,18 @@ export interface PostCheckArgs {
    * to have made it back into ctx.leadSummary by the time post-check runs).
    */
   extraAllowedPrices?: number[];
+  /**
+   * The lead's message this turn. A figure the lead themselves stated is a
+   * grounded echo, not a claim — "الميزانية حوالي 2.5 مليون" read back as
+   * "2.5 مليون درهم" must not block the reply (behavior-coverage eval,
+   * ar/language-switch-to-arabic: a correct Arabic recap was blocked and the
+   * conversation escalated). ctx.leadSummary only covers budgets already
+   * persisted BEFORE the turn, and extraAllowedPrices only mark_qualified
+   * calls made DURING it — a just-stated figure was in neither. Trade-off
+   * accepted: the model may restate any figure the lead quoted this turn;
+   * it still cannot invent one.
+   */
+  inboundBody?: string;
   log: Logger;
   /** Override "now" for tests (unused while the after-hours stamp is disabled). */
   now?: Date;
@@ -99,6 +111,15 @@ export function runPostChecks(args: PostCheckArgs): PostCheckResult {
   }
   for (const v of args.extraAllowedPrices ?? []) {
     if (Number.isFinite(v)) allowedPriceValues.add(Math.round(v));
+  }
+  // Figures the lead stated in the message being answered (see inboundBody).
+  if (args.inboundBody) {
+    for (const mention of extractPriceMentions(args.inboundBody)) {
+      allowedPriceValues.add(Math.round(mention.valueAed));
+    }
+    for (const mention of extractAreaMentions(args.inboundBody)) {
+      allowedSqft.add(Math.round(mention.valueSqft));
+    }
   }
 
   const ungroundedPrices: string[] = [];
