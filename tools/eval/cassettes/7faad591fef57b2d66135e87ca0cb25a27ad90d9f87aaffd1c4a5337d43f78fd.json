@@ -1,0 +1,35 @@
+{
+  "key": "7faad591fef57b2d66135e87ca0cb25a27ad90d9f87aaffd1c4a5337d43f78fd",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-24T16:55:16.567Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgMQuRuVnLcHYfxtBJ3ux",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "ठीक है। मैंने *Marina Gate 2* के लिए कल दोपहर 3 बजे का अनुरोध *Layla Al-Mansouri* को भेज दिया है — वे जल्द कन्फ़र्म करेंगी।"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1507,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 24192,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 83,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

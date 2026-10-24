@@ -1,0 +1,35 @@
+{
+  "key": "07c16a6d5c51fef2bfdf52c1f975b5ed0e567941af98d76c687329e9c6a733cc",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-24T16:53:56.590Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgMQoZaD5ntQWS3CXWKuU",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "تمام. سنوقف المراسلات فوراً. إن غيّرت رأيك في المستقبل، نحن هنا."
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 682,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 20920,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 47,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

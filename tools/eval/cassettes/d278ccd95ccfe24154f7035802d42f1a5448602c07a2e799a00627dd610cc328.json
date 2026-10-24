@@ -1,0 +1,35 @@
+{
+  "key": "d278ccd95ccfe24154f7035802d42f1a5448602c07a2e799a00627dd610cc328",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-24T16:54:52.276Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgMQsh5GCmiT11Uz396u6",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "ठीक है. किस इलाक़े में ढूँढ रहे हैं?"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 672,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 24192,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 31,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

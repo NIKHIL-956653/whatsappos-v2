@@ -1,0 +1,44 @@
+{
+  "key": "196de937f3422f9d23d403ff8e361283933aabfba55334cc3534fc965ea9f1ad",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-24T16:53:33.038Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgMQmdQpunHCoDko5H68g",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "ممتاز، فهمت معك:\n\n- المنطقة: دبي مارينا\n- غرف النوم: 2\n- الميزانية: حوالي 2.5 مليون درهم\n- التمويل: كاش\n\nقبل ما أبحث، تقدر تخبرني متى تقريباً تبي تنتقل؟"
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01MXpeLe1xzBKK5N84HZcUu5",
+        "name": "ask_transaction_type",
+        "input": {},
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 546,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 13674,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 148,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

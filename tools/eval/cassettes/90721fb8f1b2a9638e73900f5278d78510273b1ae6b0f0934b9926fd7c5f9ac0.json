@@ -1,0 +1,35 @@
+{
+  "key": "90721fb8f1b2a9638e73900f5278d78510273b1ae6b0f0934b9926fd7c5f9ac0",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-24T16:54:05.322Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgMQp75GzXQ4s4tDwFUQ8",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "التقويم غير متصل حالياً. أخبرني بالتاريخ والوقت المناسب لك هذا الأسبوع (ضمن أيام الثلاثاء إلى الأحد، 10 صباحاً حتى 8 مساءً)، وسأرتب المعاينة فوراً."
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 761,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 20920,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 107,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}
