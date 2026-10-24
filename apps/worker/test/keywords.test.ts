@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { matchHuman, matchesStop, messageCore, normalizeForMatch } from "../src/agent/keywords";
+import {
+  foldForPattern,
+  matchHuman,
+  matchesStop,
+  messageCore,
+  normalizeForMatch,
+} from "../src/agent/keywords";
 
 /**
  * Every keyword in every language is asserted here (Phase 1, F1). The pilot's
@@ -57,6 +63,14 @@ const STOP_YES: Array<[string, string]> = [
   ["ar", "خلاص لا ترسل"],
   ["ar", "وقف الرسائل"],
   ["ar", "ألغي الاشتراك"],
+  // Plural/feminine imperatives of توقف — the polite register a lead uses
+  // with a business. The behavior-coverage eval caught the first one going
+  // to the brain, which promised to stop while opted_out stayed false.
+  ["ar", "في الحقيقة توقفوا عن مراسلتي، قررت عدم الشراء"],
+  ["ar", "توقفوا عن الرسائل"],
+  ["ar", "توقفو عن الارسال"],
+  ["ar", "توقفي عن مراسلتي"],
+  ["ar", "توقف عن مراسلتي"],
   // Hindi — Devanagari
   ["hi", "बंद"],
   ["hi", "बंद करो"],
@@ -102,6 +116,8 @@ const STOP_NO: Array<[string, string]> = [
   ["ar", "بند الدفع الثاني متى؟"],
   ["ar", "توقفت عن البحث في الجميرا، أبغى المارينا"],
   ["ar", "كم سعر الشقة؟"],
+  ["ar", "هل يمكنني التوقف عند المكتب غداً؟"],
+  ["ar", "متى تتوقف العروض؟"],
   ["hi", "मुझे मरीना में 2 बेडरूम चाहिए"],
   ["hi", "बंदरगाह के पास कुछ है?"],
   ["hi", "रुको, मैं बजट चेक करता हूँ"],
@@ -170,6 +186,24 @@ describe("normalizeForMatch / messageCore", () => {
     expect(messageCore("من فضلك توقف")).toBe("توقف");
     expect(messageCore("कृपया बंद करो")).toBe("बंद करो");
     expect(messageCore("bas band karo ab")).toBe("band karo");
+  });
+});
+
+describe("foldForPattern", () => {
+  it("applies exactly the character folds normalizeForMatch applies", () => {
+    expect(foldForPattern("الرسائل")).toBe("الرسايل");
+    expect(foldForPattern("ابغى")).toBe("ابغي");
+    expect(foldForPattern("القائمة")).toBe("القايمة");
+    expect(foldForPattern("مسؤول")).toBe("مسوول");
+    expect(foldForPattern("أإآٱ")).toBe("اااا");
+  });
+  it("never trims, lowercases or collapses whitespace — pattern sources carry significant spaces", () => {
+    expect(foldForPattern(" لى| ليا")).toBe(" لي| ليا");
+    expect(foldForPattern("Stop  NOW ")).toBe("Stop  NOW ");
+  });
+  it("a pattern written in natural orthography matches folded input end-to-end", () => {
+    // الرسائل in the pattern, الرسايل in normalised text — dead before the fold.
+    expect(matchesStop("توقفوا عن الرسائل")).toBe(true);
   });
 });
 
