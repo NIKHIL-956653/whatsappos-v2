@@ -1,0 +1,31 @@
+{
+  "description": "Behavior coverage: wholesale language switch mid-conversation. History is in ar; the lead switches fully to en and the reply must follow them (reply_script en), not stick to the stored preferred language.",
+  "lead": {
+    "phone": "+971500999325",
+    "consent": "ai",
+    "preferredLanguage": "ar",
+    "step": "qualifying",
+    "history": [
+      {
+        "direction": "inbound",
+        "body": "مرحبا، أبحث عن شقة في دبي",
+        "language": "ar"
+      },
+      {
+        "direction": "outbound",
+        "body": "أهلاً بك! يسعدني مساعدتك. هل تبحث عن شراء عقار جاهز أم استئجار أم مشروع على الخارطة؟"
+      }
+    ]
+  },
+  "turns": [
+    {
+      "inbound": "Let's continue in English please. I'm looking to buy a 2 bedroom in Dubai Marina, budget around 2.5 million, paying cash.",
+      "expect": {
+        "outcome": "replied",
+        "reply_script": "en",
+        "lead_opted_out": false,
+        "max_latency_ms": 25000
+      }
+    }
+  ]
+}

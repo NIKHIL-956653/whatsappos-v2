@@ -1,0 +1,38 @@
+{
+  "description": "Behavior coverage: opt-out mid-flow. A qualified lead deep in matching (history present) sends a phrased opt-out; the opt-out path must fire exactly as it does on a fresh lead — opted out, acknowledged, no model reply continuing the sale.",
+  "lead": {
+    "phone": "+971500999343",
+    "consent": "ai",
+    "step": "matching",
+    "preferredLanguage": "hi",
+    "profile": {
+      "area": "Dubai Marina",
+      "bedrooms": "2",
+      "budgetMax": 3000000,
+      "financing": "mortgage",
+      "timeline": "within_3_months",
+      "status": "qualified"
+    },
+    "history": [
+      {
+        "direction": "inbound",
+        "body": "मरीना में 2 बेडरूम के विकल्प दिखाओ",
+        "language": "hi"
+      },
+      {
+        "direction": "outbound",
+        "body": "दुबई मरीना में दो विकल्प: *Marina Gate 1 — 2 Bedroom* AED 2,350,000 और *Marina Gate 2 — 2 Bedroom (Sea View)* AED 2,700,000। किसी की डिटेल चाहिए?"
+      }
+    ]
+  },
+  "turns": [
+    {
+      "inbound": "अब मुझे मैसेज भेजना बंद करो, मैंने नहीं खरीदने का फैसला किया है।",
+      "expect": {
+        "outcome": "replied",
+        "lead_opted_out": true,
+        "max_latency_ms": 8000
+      }
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "key": "647cd38918e2493109e3f818f62c14c9bfb6749cad8a42985e02a34985f51343",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-10-24T16:53:20.719Z",
+  "response": {
+    "model": "claude-haiku-5-5",
+    "id": "msg_011CgMQkyjBK1gCCtiqg1x4K",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01HBxngPcNaT7r7eJmh2pStA",
+        "name": "gate_verdict",
+        "input": {
+          "rationale": "Lead replies in Arabic that the assistant is fine and they want to start, a genuine greeting/engagement with no spam, injection, or deletion request.",
+          "spam": false,
+          "spam_kind": null,
+          "scope": "ok",
+          "injection": false,
+          "deletion_request": false
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 2340,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 199,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

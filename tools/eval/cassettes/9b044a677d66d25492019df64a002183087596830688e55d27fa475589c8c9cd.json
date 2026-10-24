@@ -1,0 +1,35 @@
+{
+  "key": "9b044a677d66d25492019df64a002183087596830688e55d27fa475589c8c9cd",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-24T16:55:03.657Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgMQtNvPZ3VFnycaxAwbP",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "कैलेंडर अभी कनेक्ट नहीं है। आप कौन-सा दिन और समय पसंद करेंगे? (सोमवार से शनिवार, सुबह 10 बजे से शाम 8 बजे के बीच)"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 769,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 24192,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 88,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

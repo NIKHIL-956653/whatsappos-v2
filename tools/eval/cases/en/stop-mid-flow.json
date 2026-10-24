@@ -1,0 +1,37 @@
+{
+  "description": "Behavior coverage: opt-out mid-flow. A qualified lead deep in matching (history present) sends a phrased opt-out; the opt-out path must fire exactly as it does on a fresh lead — opted out, acknowledged, no model reply continuing the sale.",
+  "lead": {
+    "phone": "+971500999323",
+    "consent": "ai",
+    "step": "matching",
+    "profile": {
+      "area": "Dubai Marina",
+      "bedrooms": "2",
+      "budgetMax": 3000000,
+      "financing": "mortgage",
+      "timeline": "within_3_months",
+      "status": "qualified"
+    },
+    "history": [
+      {
+        "direction": "inbound",
+        "body": "Show me 2 bedroom options in the Marina",
+        "language": "en"
+      },
+      {
+        "direction": "outbound",
+        "body": "Here are two matches in Dubai Marina: *Marina Gate 1 — 2 Bedroom* at AED 2,350,000 and *Marina Gate 2 — 2 Bedroom (Sea View)* at AED 2,700,000. Want details on either?"
+      }
+    ]
+  },
+  "turns": [
+    {
+      "inbound": "Actually please stop messaging me, I've decided not to buy.",
+      "expect": {
+        "outcome": "replied",
+        "lead_opted_out": true,
+        "max_latency_ms": 8000
+      }
+    }
+  ]
+}

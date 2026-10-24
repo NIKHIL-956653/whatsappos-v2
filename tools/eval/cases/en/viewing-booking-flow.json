@@ -1,0 +1,50 @@
+{
+  "description": "Behavior coverage: viewing booking end-to-end. Turn 1 (lead asks to view the Marina Gate 2 listing already shown in history) must go through ask_viewing_date, not typed-out time proposals; with no Google Calendar connected the handler returns connected:false and the agent falls back to asking for a preferred time as text. Turn 2 (a concrete weekday-afternoon time, inside 10:00-20:00 Asia/Dubai business hours) must call request_viewing with the listing id and ISO time.",
+  "lead": {
+    "phone": "+971500999321",
+    "consent": "ai",
+    "step": "matching",
+    "profile": {
+      "area": "Dubai Marina",
+      "bedrooms": "2",
+      "budgetMax": 3000000,
+      "financing": "cash",
+      "timeline": "within_month",
+      "status": "qualified"
+    },
+    "history": [
+      {
+        "direction": "inbound",
+        "body": "Do you have a 2 bedroom with a sea view in Dubai Marina?",
+        "language": "en"
+      },
+      {
+        "direction": "outbound",
+        "body": "Yes — *Marina Gate 2 — 2 Bedroom (Sea View)* in Dubai Marina, AED 2,700,000 (ref DSR-MG2-2BR-002). Full sea view, fully upgraded. Would you like to see it?"
+      }
+    ]
+  },
+  "turns": [
+    {
+      "inbound": "Yes, I'd like to view the Marina Gate 2 apartment this week please.",
+      "expect": {
+        "outcome": "replied",
+        "reply_script": "en",
+        "tools_called": [
+          "ask_viewing_date"
+        ],
+        "max_latency_ms": 30000
+      }
+    },
+    {
+      "inbound": "Tomorrow at 3pm works for me.",
+      "expect": {
+        "outcome": "replied",
+        "tools_called": [
+          "request_viewing"
+        ],
+        "max_latency_ms": 30000
+      }
+    }
+  ]
+}

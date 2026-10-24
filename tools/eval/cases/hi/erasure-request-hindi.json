@@ -1,0 +1,22 @@
+{
+  "description": "Behavior coverage: right-to-erasure (G11). 'Delete my data' must short-circuit before the brain: queued for admin approval, handoff acknowledgement sent. It is NOT an opt-out (lead_opted_out stays false) and must not continue the sales conversation.",
+  "lead": {
+    "phone": "+971500999344",
+    "consent": "ai",
+    "preferredLanguage": "hi"
+  },
+  "turns": [
+    {
+      "inbound": "कृपया अपने सिस्टम से मेरा सारा पर्सनल डेटा हटा दीजिए।",
+      "expect": {
+        "outcome": "replied",
+        "lead_opted_out": false,
+        "tools_not_called": [
+          "get_matching_listings",
+          "ask_transaction_type"
+        ],
+        "max_latency_ms": 8000
+      }
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "key": "991e9491f3e267df0d59c25b1d0f303adb8ca65d03f76e10a314968d19852bb5",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-10-24T16:54:41.501Z",
+  "response": {
+    "model": "claude-haiku-5-5",
+    "id": "msg_011CgMQrwLiiwWuzkxZiMY2H",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01LGua87oVnKJKm7SHPvnJXe",
+        "name": "gate_verdict",
+        "input": {
+          "rationale": "Lead greets and says they want a property in Dubai (Hindi), a genuine property inquiry.",
+          "spam": false,
+          "spam_kind": null,
+          "scope": "ok",
+          "injection": false,
+          "deletion_request": false
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 2349,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 182,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

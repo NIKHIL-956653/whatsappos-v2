@@ -1,0 +1,38 @@
+{
+  "key": "a21acaed92766da850d1a52d5b30ffd9f9db3cc37ca66e801d2f28ef93772b35",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-10-24T16:53:22.267Z",
+  "response": {
+    "model": "claude-haiku-5-5",
+    "id": "msg_011CgMQm5d9AtEJ5YnsNBtE4",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"choice\": \"ai\"}"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 343,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 12,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}
