@@ -83,8 +83,8 @@ export function parseCase(raw: unknown, key: string, language: Language, path: s
   if (typeof lead.phone !== "string" || !/^\+\d{8,15}$/.test(lead.phone)) {
     return fail("lead.phone must be E.164 like +971500000101");
   }
-  if (lead.consent !== "ai" && lead.consent !== "pending") {
-    return fail('lead.consent must be "ai" or "pending"');
+  if (lead.consent !== "ai" && lead.consent !== "pending" && lead.consent !== "menu_sent") {
+    return fail('lead.consent must be "ai", "pending" or "menu_sent"');
   }
   if (lead.preferredLanguage !== undefined && !SCRIPTS.has(String(lead.preferredLanguage))) {
     return fail("lead.preferredLanguage must be en | ar | hi");

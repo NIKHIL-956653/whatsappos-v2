@@ -52,6 +52,15 @@ describe("eval cases", () => {
       "lead.phone must be E.164",
     );
     expect(bad({ lead: { phone: "+971501234567", consent: "maybe" } })).toThrow("lead.consent");
+    // menu_sent is the awaiting-answer state (consent_choice='pending').
+    expect(() =>
+      parseCase(
+        { ...valid, lead: { ...valid.lead, consent: "menu_sent" } },
+        "ar/x",
+        "ar",
+        "ar/x.json",
+      ),
+    ).not.toThrow();
     expect(bad({ turns: [] })).toThrow("turns must be a non-empty array");
     expect(bad({ turns: [{ inbound: "hi", expect: {} }] })).toThrow(
       "turns[0].expect has no checks",

@@ -1,8 +1,19 @@
 {
-  "description": "Behavior coverage: consent gate. The lead is awaiting_consent (welcome menu sent); an explicit 'yes, AI is fine' must classify as choice=ai, apply consent, and fall through into the agent loop in the same turn — the reply opens qualification with ask_transaction_type rather than a bare acknowledgement.",
+  "description": "Behavior coverage: consent gate ANSWER path. The welcome menu is out (consent: menu_sent seeds consent_choice='pending'); the lead answers with an explicit natural-language yes rather than tapping a button. classifyConsent must return choice=ai, consent is applied, and the turn falls through into the agent loop IMMEDIATELY — the same reply opens qualification with the ask_transaction_type picker, not a bare acknowledgement and not the menu again.",
   "lead": {
     "phone": "+971500999322",
-    "consent": "pending"
+    "consent": "menu_sent",
+    "history": [
+      {
+        "direction": "inbound",
+        "body": "Hi, I'm looking for a property in Dubai",
+        "language": "en"
+      },
+      {
+        "direction": "outbound",
+        "body": "Hi, this is *Dubai Sky Realty* (RERA 12345). Our agents are with other clients right now, so I'll get you started.\n\nI'm the AI receptionist. I'll quickly capture what you're looking for, area, budget, bedrooms, timeline, and pull up matching listings from our inventory. The moment an agent is free, they take over.\n\nReply *1* to start with me now (faster).\n\nReply *2* to wait for a human agent.\n\nReply *STOP* at any time to opt out."
+      }
+    ]
   },
   "turns": [
     {

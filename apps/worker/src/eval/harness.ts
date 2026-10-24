@@ -216,13 +216,25 @@ async function seedCase(
           consentChoice: "ai",
           consentGivenAt: new Date(),
         }
-      : {
-          brokerageId,
-          leadId,
-          state: "active",
-          currentStep: "awaiting_consent",
-          currentHandler: "none",
-        };
+      : c.lead.consent === "menu_sent"
+        ? {
+            // Welcome menu already sent; this turn's inbound is the answer.
+            // consentChoice='pending' is what routes consent.ts into its
+            // ai/human/stop/substantive switch.
+            brokerageId,
+            leadId,
+            state: "active",
+            currentStep: "awaiting_consent",
+            currentHandler: "none",
+            consentChoice: "pending",
+          }
+        : {
+            brokerageId,
+            leadId,
+            state: "active",
+            currentStep: "awaiting_consent",
+            currentHandler: "none",
+          };
   const convInsert = await db
     .insert(conversations)
     .values(convValues)
