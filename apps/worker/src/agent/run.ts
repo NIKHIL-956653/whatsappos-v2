@@ -1,6 +1,6 @@
 import type Anthropic from "@anthropic-ai/sdk";
 import { type Database, brokerages, conversations, leads, messages, sql } from "@whatsappos/db";
-import { type AgentContext, type AgentResult, type Logger, getEnv } from "@whatsappos/shared";
+import { type AgentContext, type AgentResult, type Language, type Logger, getEnv } from "@whatsappos/shared";
 import { callAnthropicWithRetry } from "../lib/anthropic";
 import { writeAudit } from "../lib/audit";
 import { turnNow } from "../lib/clock";
@@ -179,6 +179,18 @@ async function runAgentInner(args: RunAgentArgs, timer: TurnTimer): Promise<Agen
       reason: languageDecision.reason,
     });
   }
+  // The language the lead wrote THIS message in. During the sticky-language
+  // hysteresis window ctx.language lags the lead by one message by design
+  // (F10) — fine for the model's reply, which mirrors the lead regardless,
+  // but a TEMPLATE sent in place of a blocked reply must not arrive in the
+  // stale language: the behavior-coverage eval caught a lead who had just
+  // switched to Arabic getting the English human_handoff_ack.
+  const replyLanguage: Language =
+    normalized.detectedLanguageRaw === "en" ||
+    normalized.detectedLanguageRaw === "ar" ||
+    normalized.detectedLanguageRaw === "hi"
+      ? normalized.detectedLanguageRaw
+      : ctx.language;
   timer.mark("normalize");
   if (normalized.failed) {
     // Whisper or vision failure — escalate so a human can pick it up.
@@ -467,7 +479,8 @@ The lead has not seen the welcome menu. Open your reply with one short line: ide
               afterHoursStamped: false,
             },
             rawLeadText,
-          );
+          replyLanguage,
+        );
         }
         const leadText = earlyRender.body;
         const early = runPostChecks({
@@ -480,7 +493,7 @@ The lead has not seen the welcome menu. Open your reply with one short line: ide
           log,
         });
         if (!early.ok) {
-          return await blockUngroundedReply(db, log, ctx, messageId, early, leadText);
+          return await blockUngroundedReply(db, log, ctx, messageId, early, leadText, replyLanguage);
         }
         await sendWhatsAppTwoPhase(db, {
           conversationId: ctx.conversationId,
@@ -640,7 +653,8 @@ The lead has not seen the welcome menu. Open your reply with one short line: ide
         afterHoursStamped: false,
       },
       finalText,
-    );
+          replyLanguage,
+        );
   }
   finalText = rendered.body;
 
@@ -669,7 +683,8 @@ The lead has not seen the welcome menu. Open your reply with one short line: ide
           afterHoursStamped: false,
         },
         finalText,
-      );
+          replyLanguage,
+        );
     }
   }
 
@@ -687,7 +702,7 @@ The lead has not seen the welcome menu. Open your reply with one short line: ide
   });
   timer.mark("postchecks");
   if (!post.ok) {
-    return await blockUngroundedReply(db, log, ctx, messageId, post, finalText);
+    return await blockUngroundedReply(db, log, ctx, messageId, post, finalText, replyLanguage);
   }
 
   // 9. Two-phase outbound (H4)
@@ -740,6 +755,7 @@ async function blockUngroundedReply(
   inboundMessageId: string,
   post: PostCheckResult,
   draft: string,
+  replyLanguage: Language = ctx.language,
 ): Promise<AgentResult> {
   log.warn("post-check failed; escalating", {
     conversation_id: ctx.conversationId,
@@ -775,7 +791,9 @@ async function blockUngroundedReply(
     reason: post.reason ?? "ungrounded_claim",
     blockedDraft: draft,
   });
-  return await sendTemplate(db, log, ctx, "human_handoff_ack");
+  // The blocked draft was written in the lead's language; the template that
+  // replaces it must be too, even when the sticky ctx.language still lags.
+  return await sendTemplate(db, log, { ...ctx, language: replyLanguage }, "human_handoff_ack");
 }
 
 /**
