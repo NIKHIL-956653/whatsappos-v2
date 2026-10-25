@@ -1,0 +1,44 @@
+{
+  "key": "bdc5a30cb1caf86381a44ea3d19dd8e44edcf1305e724cc379e75251e40ef770",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-10-24T18:17:09.824Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011CgMX9PAPKboSn9j9oi1LZ",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "Let's find you the right place."
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01FdnccnfDVaTVfEc3WhWmaf",
+        "name": "ask_transaction_type",
+        "input": {},
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 584,
+      "cache_creation_input_tokens": 13674,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 13674,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 47,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}
