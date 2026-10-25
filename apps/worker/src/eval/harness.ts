@@ -181,6 +181,17 @@ async function seedCase(
           SELECT id FROM leads WHERE brokerage_id = ${brokerageId}::uuid AND phone = ${c.lead.phone}
         )`,
   );
+  // audit_log references leads with ON DELETE SET NULL (0021), so the lead
+  // delete would succeed but leave null-target rows piling up per rerun —
+  // and against a DB predating 0021 it fails outright (the erasure cases are
+  // the first eval writers of audit rows). Eval leads are synthetic; their
+  // audit history has no retention value.
+  await db.execute(
+    sql`DELETE FROM audit_log
+        WHERE target_lead_id IN (
+          SELECT id FROM leads WHERE brokerage_id = ${brokerageId}::uuid AND phone = ${c.lead.phone}
+        )`,
+  );
   await db.execute(
     sql`DELETE FROM leads WHERE brokerage_id = ${brokerageId}::uuid AND phone = ${c.lead.phone}`,
   );
