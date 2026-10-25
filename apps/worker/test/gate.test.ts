@@ -53,6 +53,7 @@ const clean = {
   scope: "ok",
   injection: false,
   deletion_request: false,
+  opt_out: false,
 };
 
 // biome-ignore lint/suspicious/noExplicitAny: placeholder db handle — recordAnthropicCost is mocked
@@ -89,6 +90,7 @@ describe("gate — one batched call (Phase 5)", () => {
       scope: "negotiation",
       injection: false,
       deletion_request: false,
+      opt_out: false,
       rationale: "Haggling on a listed price.",
       source: "model",
     });
@@ -167,6 +169,21 @@ describe("gate — verdict validation", () => {
     expect(out).toMatchObject({ spam: false, scope: "ok", injection: true, source: "partial" });
     expect(warn).toHaveBeenCalledWith("gate verdict had invalid fields; those defaulted", {
       fields: ["spam", "scope"],
+    });
+  });
+
+  it("reads opt_out and defaults it false when missing or invalid", () => {
+    // The semantic opt-out net behind the STOP regex: a true verdict opts the
+    // lead out, so the safe default on anything invalid is false.
+    expect(parseVerdict({ ...clean, opt_out: true })).toMatchObject({
+      opt_out: true,
+      source: "model",
+    });
+    const { opt_out: _dropped, ...withoutOptOut } = clean;
+    expect(parseVerdict(withoutOptOut)).toMatchObject({ opt_out: false, source: "partial" });
+    expect(parseVerdict({ ...clean, opt_out: "yes" })).toMatchObject({
+      opt_out: false,
+      source: "partial",
     });
   });
 

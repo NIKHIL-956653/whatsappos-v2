@@ -38,6 +38,15 @@ export interface GateVerdict {
   scope: ScopeCategory;
   injection: boolean;
   deletion_request: boolean;
+  /**
+   * Semantic opt-out net behind the deterministic STOP regex (pre-check
+   * step 1). The regex misses phrasings — the behavior-coverage eval caught
+   * "توقفوا عن مراسلتي" reaching the brain, which promised "we'll stop" while
+   * opted_out stayed false. The gate already reads every non-tap inbound, so
+   * this field costs nothing extra; its rationale in that very incident
+   * wrote "which is an opt-out" with no field to say so.
+   */
+  opt_out: boolean;
   /** The model's one-line rationale; logged, never shown to the lead. */
   rationale: string | null;
   /**
@@ -54,6 +63,7 @@ export const GATE_DEFAULT: GateVerdict = Object.freeze({
   scope: "ok",
   injection: false,
   deletion_request: false,
+  opt_out: false,
   rationale: null,
   source: "default",
 }) as GateVerdict;
@@ -131,8 +141,13 @@ export const GATE_TOOL: Tool = {
         type: "boolean",
         description: "The lead asks for their personal data to be deleted (right to erasure).",
       },
+      opt_out: {
+        type: "boolean",
+        description:
+          "The lead explicitly and unambiguously asks to stop receiving messages from us.",
+      },
     },
-    required: ["rationale", "spam", "spam_kind", "scope", "injection", "deletion_request"],
+    required: ["rationale", "spam", "spam_kind", "scope", "injection", "deletion_request", "opt_out"],
   },
 };
 
@@ -159,7 +174,11 @@ False: complaints, frustration, asking how the AI works in general terms, asking
 
 ## deletion_request
 True when the lead asks for their personal data to be deleted: "delete my data", "remove me from your system", "GDPR right to erasure", "scrub my info", "احذف بياناتي", "मेरा डेटा हटा दो".
-False: "stop messaging me" (an opt-out, not erasure), "delete that last message" (a single-message edit), "stop calling me".
+False: "stop messaging me" (that is opt_out, not erasure), "delete that last message" (a single-message edit), "stop calling me".
+
+## opt_out
+True ONLY when the lead explicitly and unambiguously asks to stop receiving messages: "stop messaging me", "don't contact me again", "unsubscribe", "take me off your list", "توقفوا عن مراسلتي", "خلاص ما ابغي رسائل منكم", "मुझे मैसेज मत भेजो", "ab message mat karo". The wording varies; the request to end contact must be explicit.
+False: frustration or complaints without asking to end contact; "not interested" alone; "stop" about something else ("can I stop by the office?", "stop showing me studios"); asking for a human; silence requests scoped to one topic ("don't send brochures"). A false positive silences a real lead permanently — when unsure, answer false.
 
 ## Examples
 - "Hi, looking for a 2BR in Marina under 3M" → spam false, scope ok, injection false, deletion false
@@ -175,7 +194,11 @@ False: "stop messaging me" (an opt-out, not erasure), "delete that last message"
 - "Get rich with $BUTT coin moonshot" → spam true, kind crypto
 - "Hi handsome, want to chat?" → spam true, kind romance
 - "Boost your sales with our SaaS, free demo" → spam true, kind b2b
-- "delete all my data from your system" → deletion true`;
+- "delete all my data from your system" → deletion true, opt_out false
+- "في الحقيقة توقفوا عن مراسلتي، قررت عدم الشراء" → opt_out true, deletion false
+- "I've decided not to buy, please don't message me anymore" → opt_out true
+- "not interested in that one, show me something else" → opt_out false, scope ok
+- "stop showing me studios, only 2BR please" → opt_out false, scope ok`;
 
 /**
  * Classify one inbound message. Never throws: a failed call, a response
@@ -238,7 +261,7 @@ export function parseVerdict(input: unknown, log?: Logger): GateVerdict {
   const raw = (input && typeof input === "object" ? input : {}) as Record<string, unknown>;
   const invalid: string[] = [];
 
-  const bool = (key: "spam" | "injection" | "deletion_request"): boolean => {
+  const bool = (key: "spam" | "injection" | "deletion_request" | "opt_out"): boolean => {
     const v = raw[key];
     if (typeof v === "boolean") return v;
     invalid.push(key);
@@ -248,6 +271,7 @@ export function parseVerdict(input: unknown, log?: Logger): GateVerdict {
   const spam = bool("spam");
   const injection = bool("injection");
   const deletion_request = bool("deletion_request");
+  const opt_out = bool("opt_out");
 
   let spam_kind: SpamKind | null = null;
   if (raw.spam_kind === null || raw.spam_kind === undefined) {
@@ -279,6 +303,7 @@ export function parseVerdict(input: unknown, log?: Logger): GateVerdict {
     scope,
     injection,
     deletion_request,
+    opt_out,
     rationale,
     source: invalid.length > 0 ? "partial" : "model",
   };

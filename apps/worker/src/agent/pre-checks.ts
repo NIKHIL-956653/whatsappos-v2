@@ -164,9 +164,25 @@ export async function runPreChecks(args: PreChecksArgs): Promise<PreCheckResult>
       scope: verdict.scope,
       injection: verdict.injection,
       deletion_request: verdict.deletion_request,
+      opt_out: verdict.opt_out,
       source: verdict.source,
       rationale: verdict.rationale,
     });
+  }
+
+  // Step 3b: semantic opt-out — the net behind step 1's regex. The gate has
+  // already read the message (no extra call); when it says the lead asked to
+  // stop, the outcome must be IDENTICAL to a regex match: flag set, ack sent,
+  // nothing else. Checked before spam/scope/injection — an opt-out wins over
+  // every other verdict, because the worst failure mode is the one the eval
+  // caught: the brain promising "we'll stop" while opted_out stays false.
+  if (verdict.opt_out) {
+    await markOptedOut(db, ctx.leadId, "gate_classifier");
+    log.info("pre-check opt-out (gate)", {
+      conversation_id: ctx.conversationId,
+      rationale: verdict.rationale,
+    });
+    return { shortCircuit: true, reason: "stop", replyTemplateKey: "opt_out_ack" };
   }
 
   // Step 4: spam
