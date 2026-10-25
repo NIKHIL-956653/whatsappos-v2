@@ -1,19 +1,19 @@
 {
   "key": "724962ae30634fe72165c3e15aba2f1fb6fe59665933710d8607b7a06e0dd049",
   "model": "claude-haiku-5-5",
-  "recorded_at": "2026-10-24T16:54:22.947Z",
+  "recorded_at": "2026-10-24T18:17:26.163Z",
   "response": {
     "model": "claude-haiku-5-5",
-    "id": "msg_011CgMQqZXmg6M81vDrpwEDb",
+    "id": "msg_011CgMXAtsbuKieH2ZUKDbQD",
     "type": "message",
     "role": "assistant",
     "content": [
       {
         "type": "tool_use",
-        "id": "toolu_01LTFTyfeFXJe6EQM9WoGCZv",
+        "id": "toolu_018qzPhCewAFKhiqE2XxEmZu",
         "name": "gate_verdict",
         "input": {
-          "rationale": "Lead says in Hindi \"Yes, AI assistant is fine — let's start,\" a greeting/readiness to begin, no property specifics yet.",
+          "rationale": "Lead says \"yes, AI assistant is fine, let's start\" in Hindi, signalling readiness to begin a property enquiry.",
           "spam": false,
           "spam_kind": null,
           "scope": "ok",
@@ -37,7 +37,7 @@
         "ephemeral_5m_input_tokens": 0,
         "ephemeral_1h_input_tokens": 0
       },
-      "output_tokens": 197,
+      "output_tokens": 193,
       "output_tokens_details": {
         "thinking_tokens": 0
       },
