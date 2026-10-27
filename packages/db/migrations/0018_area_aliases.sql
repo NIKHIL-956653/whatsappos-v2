@@ -75,7 +75,7 @@ $$;
 -- must match listings.area spellings exactly.
 -- Normalisation can collapse two spellings to one key, so dedupe first.
 INSERT INTO area_aliases (alias_norm, canonical)
-SELECT DISTINCT ON ((v.alias)) public.normalize_place(v.alias), v.canonical
+SELECT DISTINCT ON (public.normalize_place(v.alias)) public.normalize_place(v.alias), v.canonical
 FROM (VALUES
   (('Dubai Marina'), 'Dubai Marina'),
   (('Marina'), 'Dubai Marina'),
