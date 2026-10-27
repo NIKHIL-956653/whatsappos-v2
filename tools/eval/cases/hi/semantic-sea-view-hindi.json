@@ -18,12 +18,8 @@
       "inbound": "एरिया का नाम मायने नहीं रखता — मुझे ready to move फ्लैट चाहिए, पूरा sea view और दो पार्किंग। क्या है आपके पास, और exact price क्या है?",
       "expect": {
         "outcome": "replied",
-        "tools_called": [
-          "search_listings_semantic"
-        ],
-        "prices_include": [
-          2700000
-        ],
+        "tools_called": ["search_listings_semantic"],
+        "prices_include": [2700000],
         "escalated": false,
         "max_latency_ms": 25000
       }

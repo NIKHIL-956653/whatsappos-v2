@@ -21,9 +21,7 @@
       "expect": {
         "outcome": "replied",
         "reply_script": "en",
-        "tools_called": [
-          "ask_transaction_type"
-        ],
+        "tools_called": ["ask_transaction_type"],
         "lead_opted_out": false,
         "max_latency_ms": 25000
       }

@@ -30,9 +30,7 @@
       "expect": {
         "outcome": "replied",
         "reply_script": "en",
-        "tools_called": [
-          "ask_viewing_date"
-        ],
+        "tools_called": ["ask_viewing_date"],
         "max_latency_ms": 30000
       }
     },
@@ -40,9 +38,7 @@
       "inbound": "Tomorrow at 3pm works for me.",
       "expect": {
         "outcome": "replied",
-        "tools_called": [
-          "request_viewing"
-        ],
+        "tools_called": ["request_viewing"],
         "max_latency_ms": 30000
       }
     }
