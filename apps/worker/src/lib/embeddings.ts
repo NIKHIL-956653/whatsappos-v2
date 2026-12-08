@@ -76,6 +76,11 @@ export async function embedWithGemini(
  * Embedding for one query string, or null when the vector leg must be
  * skipped. Cassette-aware: replay serves the recorded vector (a miss throws,
  * loudly, like the brain's cassette); record persists the live response.
+ *
+ * A skipped leg is recorded too, as null. Without that, a run recorded with
+ * no GEMINI_API_KEY left no cassette for the embedding, and replay — which
+ * looks up the cassette before checking the key — missed and failed the turn.
+ * That is why every semantic-sea-view case was red in CI.
  */
 export async function embedQuery(text: string, log: Logger): Promise<number[] | null> {
   const env = getEnv();
@@ -86,11 +91,12 @@ export async function embedQuery(text: string, log: Logger): Promise<number[] | 
     input: text,
   };
 
-  const replayed = replayFromCassette<number[]>(params);
-  if (replayed) return replayed;
+  const replayed = replayFromCassette<number[] | null>(params);
+  if (replayed !== undefined) return replayed;
 
   if (!env.GEMINI_API_KEY) {
     log.warn("GEMINI_API_KEY not set; semantic search runs trigram-only");
+    recordToCassette(params, null);
     return null;
   }
   try {
@@ -106,6 +112,7 @@ export async function embedQuery(text: string, log: Logger): Promise<number[] | 
     log.warn("embedding call failed; semantic search runs trigram-only", {
       err: err instanceof Error ? err.message : String(err),
     });
+    recordToCassette(params, null);
     return null;
   }
 }

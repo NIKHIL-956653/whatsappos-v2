@@ -72,6 +72,13 @@ describe("embedQuery", () => {
     expect(await embedQuery("sea view", log)).toEqual([0.25, -0.5]);
   });
 
+  it("records a skipped vector leg so replay skips it too, instead of missing", async () => {
+    vi.stubEnv("ANTHROPIC_CASSETTE_MODE", "record");
+    expect(await embedQuery("sea view", log)).toBeNull();
+    vi.stubEnv("ANTHROPIC_CASSETTE_MODE", "replay");
+    expect(await embedQuery("sea view", log)).toBeNull();
+  });
+
   it("a replay miss throws loudly, exactly like the brain's cassette", async () => {
     vi.stubEnv("ANTHROPIC_CASSETTE_MODE", "replay");
     await expect(embedQuery("never recorded", log)).rejects.toThrow(CassetteMissError);
