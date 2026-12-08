@@ -1,22 +1,22 @@
 {
   "key": "50e7efa7861c464fed5326ebd417533ae5fd2939662dddaf5cf435d9bb593153",
   "model": "claude-sonnet-4-6",
-  "recorded_at": "2026-10-23T07:05:08.519Z",
+  "recorded_at": "2026-12-08T09:36:58.910Z",
   "response": {
     "model": "claude-sonnet-4-6",
-    "id": "msg_011CgJk6RyEQHiGCriZd9XCd",
+    "id": "msg_011Chp2t8wGMK5UzsLjB9dhK",
     "type": "message",
     "role": "assistant",
     "content": [
       {
         "type": "tool_use",
-        "id": "toolu_015cAp5SUnk3CYCA9xUyVERh",
+        "id": "toolu_01HVVrsStGybhgpthGTWM1o2",
         "name": "get_matching_listings",
         "input": {
+          "transaction": "sale",
           "area": "Dubai Marina",
           "bedrooms": "2",
-          "budget_max": 3000000,
-          "transaction": "sale"
+          "budget_max": 3000000
         },
         "caller": {
           "type": "direct"

@@ -1,0 +1,46 @@
+{
+  "key": "1eacaff7c431e74638e07ebd4715724a60a077a24fc39abeb8ecb80afdda3482",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-12-08T09:31:19.047Z",
+  "response": {
+    "model": "claude-haiku-5-5",
+    "id": "msg_011Chp2TBCkTz8DaEKJeeKb3",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01TxUgSVG33RamRXY5ZHpLhP",
+        "name": "entailment_verdict",
+        "input": {
+          "rationale": "The reply's amenity claims (gym, pool, concierge, no beach access), view, size, and parking all match the evidence for Marina Gate 1; the \"on the marina, not the beachfront\" location is supported by the Dubai Marina area and the building name, and the viewing question is not a checkable claim.",
+          "unsupported_claims": []
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1808,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 157,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

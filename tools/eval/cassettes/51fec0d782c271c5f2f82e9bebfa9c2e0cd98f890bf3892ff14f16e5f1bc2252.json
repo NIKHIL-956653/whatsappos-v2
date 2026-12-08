@@ -1,0 +1,35 @@
+{
+  "key": "51fec0d782c271c5f2f82e9bebfa9c2e0cd98f890bf3892ff14f16e5f1bc2252",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-12-08T09:35:12.112Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011Chp2kGhcudVBYzEkg8wNM",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "شراء، إيجار، أم مشروع على الخارطة؟"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 597,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 20920,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 26,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

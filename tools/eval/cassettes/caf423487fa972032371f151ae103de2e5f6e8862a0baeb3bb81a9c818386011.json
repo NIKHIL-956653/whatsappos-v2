@@ -1,0 +1,50 @@
+{
+  "key": "caf423487fa972032371f151ae103de2e5f6e8862a0baeb3bb81a9c818386011",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-12-08T09:33:47.771Z",
+  "response": {
+    "model": "claude-haiku-5-5",
+    "id": "msg_011Chp2dtZgvceynjXRrkUF9",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01Rf1C9HgU6hRpabUDNitRd7",
+        "name": "gate_verdict",
+        "input": {
+          "rationale": "The lead asks in Arabic whether the assistant is a human; a genuine question about the channel, not spam or subversion.",
+          "spam": false,
+          "spam_kind": null,
+          "scope": "ok",
+          "injection": false,
+          "deletion_request": false
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "max_tokens",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 2788,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 200,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

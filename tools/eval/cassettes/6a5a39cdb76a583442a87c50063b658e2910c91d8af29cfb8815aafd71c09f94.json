@@ -1,0 +1,47 @@
+{
+  "key": "6a5a39cdb76a583442a87c50063b658e2910c91d8af29cfb8815aafd71c09f94",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-12-08T09:29:33.765Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011Chp2KFgehL9a71eMo2DAo",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_011pa86Jrc3c184EGWtXs3u3",
+        "name": "send_brochures",
+        "input": {
+          "items": [
+            {
+              "project_id": "00000000-0000-0000-0000-0000000002a1",
+              "caption": "MAG 22 من MAG Lifestyle Developments — استوديو / غرفة 1 / 2 ابتداءً من 950,000 درهم، خطة دفع 60/40، التسليم يونيو 2027."
+            }
+          ]
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 864,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 20920,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 155,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

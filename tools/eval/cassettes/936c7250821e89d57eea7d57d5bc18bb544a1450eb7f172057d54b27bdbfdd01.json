@@ -1,0 +1,35 @@
+{
+  "key": "936c7250821e89d57eea7d57d5bc18bb544a1450eb7f172057d54b27bdbfdd01",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-12-08T09:34:08.329Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011Chp2fYcCKM1Zu1Gyx24aa",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "عندنا في JBR:\n\n*Bahar* — 3 غرف نوم، 4,200,000 درهم.\n\nتبي تفاصيل أكثر، أو تود معاينة أي منها؟"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 760,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 20920,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 69,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

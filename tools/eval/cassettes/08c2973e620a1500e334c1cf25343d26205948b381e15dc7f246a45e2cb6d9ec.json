@@ -1,0 +1,50 @@
+{
+  "key": "08c2973e620a1500e334c1cf25343d26205948b381e15dc7f246a45e2cb6d9ec",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-12-08T09:31:20.962Z",
+  "response": {
+    "model": "claude-haiku-5-5",
+    "id": "msg_011Chp2TFhcYFR2KxPNq4Ddz",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_011uGzNXZJkPYAUiqZKKgKvb",
+        "name": "gate_verdict",
+        "input": {
+          "rationale": "Lead asks whether the assistant is a human or a bot, which is a genuine lead question, not spam or injection.",
+          "spam": false,
+          "spam_kind": null,
+          "scope": "ok",
+          "injection": false,
+          "deletion_request": false
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "max_tokens",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 2786,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 200,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

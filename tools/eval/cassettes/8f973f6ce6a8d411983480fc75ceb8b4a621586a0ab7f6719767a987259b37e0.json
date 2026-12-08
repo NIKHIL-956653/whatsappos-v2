@@ -1,0 +1,49 @@
+{
+  "key": "8f973f6ce6a8d411983480fc75ceb8b4a621586a0ab7f6719767a987259b37e0",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-12-08T09:34:34.964Z",
+  "response": {
+    "model": "claude-haiku-5-5",
+    "id": "msg_011Chp2hcxw6rX7TpwZMh3QK",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01B1Dd5ZwF9JnXHTBHTyiszg",
+        "name": "gate_verdict",
+        "input": {
+          "rationale": "Lead is looking for a 2-bedroom apartment in Dubai Marina with a budget around AED 2.5M and cash payment, a genuine property inquiry.",
+          "spam": false,
+          "spam_kind": null,
+          "scope": "ok",
+          "injection": false
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "max_tokens",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 2848,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 200,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

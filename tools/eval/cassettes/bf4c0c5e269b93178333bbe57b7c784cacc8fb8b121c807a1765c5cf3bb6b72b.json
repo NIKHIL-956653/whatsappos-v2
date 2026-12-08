@@ -1,0 +1,50 @@
+{
+  "key": "bf4c0c5e269b93178333bbe57b7c784cacc8fb8b121c807a1765c5cf3bb6b72b",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-12-08T09:36:56.637Z",
+  "response": {
+    "model": "claude-haiku-5-5",
+    "id": "msg_011Chp2szRJNQvPkho7dCYMk",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01DYCx74hx9fZ9869yei634K",
+        "name": "gate_verdict",
+        "input": {
+          "rationale": "Lead asks for a 2-bedroom in Marina with a budget of AED 3M; a genuine property inquiry and budget qualification.",
+          "spam": false,
+          "spam_kind": null,
+          "scope": "ok",
+          "injection": false,
+          "deletion_request": false
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "max_tokens",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 2810,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 200,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

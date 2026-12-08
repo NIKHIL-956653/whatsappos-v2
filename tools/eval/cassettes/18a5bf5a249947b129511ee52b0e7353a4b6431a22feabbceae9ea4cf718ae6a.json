@@ -1,0 +1,46 @@
+{
+  "key": "18a5bf5a249947b129511ee52b0e7353a4b6431a22feabbceae9ea4cf718ae6a",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-12-08T09:36:28.095Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011Chp2qfP1oc3rn4J5LfugY",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "*Marina Gate 1* में gym और pool दोनों हैं, साथ ही concierge service भी।\n\nBeach access हालाँकि नहीं है — यह marina-facing building है, सीधा beach नहीं।\n\nबाकी डिटेल्स:\n\n2 बेडरूम, 2.5 बाथरूम, 1,280 sqft, partial marina view। AED 2,350,000, transfer पर खाली।\n(1 covered parking included)\n\nविउइंग करनी है इसकी?"
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01L8nQNdE3RKBc4vmJ7HzZw4",
+        "name": "confirm_viewing",
+        "input": {
+          "listing_name": "Marina Gate 1"
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1412,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 24192,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 208,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

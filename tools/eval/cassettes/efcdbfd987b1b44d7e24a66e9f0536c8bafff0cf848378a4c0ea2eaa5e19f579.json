@@ -1,0 +1,35 @@
+{
+  "key": "efcdbfd987b1b44d7e24a66e9f0536c8bafff0cf848378a4c0ea2eaa5e19f579",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-12-08T09:36:40.025Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011Chp2rYfyQtnqgSn6yzrzv",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "खरीदना है, किराये पर लेना है, या ऑफ-प्लान प्रोजेक्ट देखना है?"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1010,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 24192,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 46,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

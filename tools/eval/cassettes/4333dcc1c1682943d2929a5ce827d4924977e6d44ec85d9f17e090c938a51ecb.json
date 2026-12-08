@@ -1,0 +1,35 @@
+{
+  "key": "4333dcc1c1682943d2929a5ce827d4924977e6d44ec85d9f17e090c938a51ecb",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-12-08T09:35:35.203Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011Chp2n1uRohMHD3WTpAkx8",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "تود تحديد موعد معاينة، أو تبغى تفاصيل أكثر؟"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1132,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 20920,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 35,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

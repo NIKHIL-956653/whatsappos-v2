@@ -1,0 +1,46 @@
+{
+  "key": "152e0c64bfa2ea6390f86232b9b327d4aefd54337aee91b3e9c93e49d2bbdda8",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-12-08T09:34:57.910Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011Chp2iedgCnGcpWYF25zCE",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "عندنا مشروع واحد يطابق ميزانيتك حالياً:\n\n*MAG 22* من MAG Lifestyle Developments — ميدان، دبي.\nاستوديو / غرفة 1 / غرفة 2، ابتداءً من 950,000 درهم.\nخطة دفع 60/40 (60% خلال الإنشاء، 40% عند التسليم). التسليم يونيو 2027.\n\nللأسف البروشور غير متاح إلكترونياً الآن — لكن موظفنا يقدر يرسله لك مباشرة ويجاوب على أي استفسار.\n\nتريد تسجيل إبداء اهتمام (EOI) بهذا المشروع لحجز اسمك مع المطوّر؟"
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01VwXn5pAFJzQspcftoisc7S",
+        "name": "ask_eoi_interest",
+        "input": {
+          "project_name": "MAG 22"
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1271,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 20920,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 306,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

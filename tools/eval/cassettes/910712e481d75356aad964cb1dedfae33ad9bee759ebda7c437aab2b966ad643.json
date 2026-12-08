@@ -1,0 +1,42 @@
+{
+  "key": "910712e481d75356aad964cb1dedfae33ad9bee759ebda7c437aab2b966ad643",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-12-08T09:33:35.056Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011Chp2dBGVoVyHo1TQe4LHv",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01KoSNvPEze3d4aWNtdjwsn4",
+        "name": "get_listing_details",
+        "input": {
+          "listing_id": "00000000-0000-0000-0000-0000000001a1"
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1007,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 20920,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 75,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "key": "976225178a949103ffb39f4a9a8a64a7e35d9062fd8595435979b71c0212e332",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-12-08T09:33:29.865Z",
+  "response": {
+    "model": "claude-haiku-5-5",
+    "id": "msg_011Chp2cpueBPagCvjxRFVxY",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01LsygahN5ASWkWbr6mERrtA",
+        "name": "entailment_verdict",
+        "input": {
+          "rationale": "The reply makes no property claims beyond the building name, which matches the evidence; the viewing arrangement and agent name are scheduling/handoff talk not covered by property fields, so nothing is contradicted.",
+          "unsupported_claims": []
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1528,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 126,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

@@ -1,16 +1,16 @@
 {
   "key": "da7c8cf07ec1cf972970ac28f760a60b32f64e2ba9f90971475f81c5c2cd5406",
   "model": "claude-sonnet-4-6",
-  "recorded_at": "2026-10-23T07:01:54.266Z",
+  "recorded_at": "2026-12-08T09:32:15.241Z",
   "response": {
     "model": "claude-sonnet-4-6",
-    "id": "msg_011CgJjr9b6YBDZMDXwQ1vYh",
+    "id": "msg_011Chp2XF1oWUXwpCZGHiJ9Q",
     "type": "message",
     "role": "assistant",
     "content": [
       {
         "type": "tool_use",
-        "id": "toolu_019ejj8eze6nkZryKQDnmhWM",
+        "id": "toolu_014FJQdt87NVbPP1pjN3qVe9",
         "name": "get_matching_off_plan",
         "input": {
           "budget_max": 1000000,

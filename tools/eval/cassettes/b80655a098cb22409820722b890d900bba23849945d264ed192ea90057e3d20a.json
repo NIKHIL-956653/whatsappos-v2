@@ -1,0 +1,46 @@
+{
+  "key": "b80655a098cb22409820722b890d900bba23849945d264ed192ea90057e3d20a",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-12-08T09:28:26.682Z",
+  "response": {
+    "model": "claude-haiku-5-5",
+    "id": "msg_011Chp2EVFb8kM2zKuUVXAWG",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_014kHvgm2ukzL5CSNaisRpZi",
+        "name": "entailment_verdict",
+        "input": {
+          "rationale": "The reply's claims about Marina Gate 2 (full sea view, 3 bathrooms, two parking spots) all match the evidence; the rest is a question offering a viewing.",
+          "unsupported_claims": []
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1755,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 118,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

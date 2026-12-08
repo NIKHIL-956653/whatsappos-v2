@@ -1,16 +1,16 @@
 {
   "key": "452cb8304d37aba7fc2c26a00b0d04a390faedccd0947bc23ea9903ae9d70023",
   "model": "claude-sonnet-4-6",
-  "recorded_at": "2026-10-24T16:54:59.402Z",
+  "recorded_at": "2026-12-08T09:38:03.726Z",
   "response": {
     "model": "claude-sonnet-4-6",
-    "id": "msg_011CgMQtDgGaW9AR7knd2PKU",
+    "id": "msg_011Chp2xzQwimy1GmEcKgQvH",
     "type": "message",
     "role": "assistant",
     "content": [
       {
         "type": "tool_use",
-        "id": "toolu_01GyM8BV7WXoLSTYVCmnca14",
+        "id": "toolu_01XMn5S8GvhMpZ7SJLYZHTVj",
         "name": "ask_viewing_date",
         "input": {},
         "caller": {

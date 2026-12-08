@@ -1,0 +1,46 @@
+{
+  "key": "b17369b0eac37facb1b5cc443d060161978af29bf6af358d30e1f02b61593fc4",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-12-08T09:32:50.827Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011Chp2Zjb5YoNkS7wEGwm8K",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "One match in JBR:\n\n*{{listing:DSR-BAHAR-3BR-003:name}}* — {{listing:DSR-BAHAR-3BR-003:bedrooms}} bed, {{listing:DSR-BAHAR-3BR-003:bathrooms}} bath, {{listing:DSR-BAHAR-3BR-003:sqft}}, direct beach access, full sea and Marina view, 2 parking spaces, chiller free. {{listing:DSR-BAHAR-3BR-003:price}}.\n\nWant to book a viewing?"
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01DX56Tm9cCP2LiBnAoZwdiS",
+        "name": "confirm_viewing",
+        "input": {
+          "listing_name": "Bahar (JBR) — 3 Bedroom"
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 802,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 13674,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 201,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

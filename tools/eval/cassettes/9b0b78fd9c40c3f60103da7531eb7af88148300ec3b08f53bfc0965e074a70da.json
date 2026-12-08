@@ -1,0 +1,46 @@
+{
+  "key": "9b0b78fd9c40c3f60103da7531eb7af88148300ec3b08f53bfc0965e074a70da",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-12-08T09:35:36.142Z",
+  "response": {
+    "model": "claude-haiku-5-5",
+    "id": "msg_011Chp2n8oQvPsaLwDTwG4PM",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01XUX3gNvHos51NWcp42rXwo",
+        "name": "entailment_verdict",
+        "input": {
+          "rationale": "The reply is a short Arabic question offering a viewing appointment or more details; it makes no concrete property claims that the evidence would need to support or contradict.",
+          "unsupported_claims": []
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1341,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 109,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

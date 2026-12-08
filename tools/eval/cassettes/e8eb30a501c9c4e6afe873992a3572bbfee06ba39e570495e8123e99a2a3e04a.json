@@ -1,0 +1,46 @@
+{
+  "key": "e8eb30a501c9c4e6afe873992a3572bbfee06ba39e570495e8123e99a2a3e04a",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-12-08T09:26:42.088Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011Chp26Yfzesj483JnRjBsR",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "*Marina Gate 2* is {{listing:DSR-MG2-2BR-002:sqft}} with a price of {{listing:DSR-MG2-2BR-002:price}}.\n\nIt's a {{listing:DSR-MG2-2BR-002:bedrooms}} bed, {{listing:DSR-MG2-2BR-002:bathrooms}} bath unit with a full sea view and upgraded finishes."
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_016YAHYQs1Q79xt5H4JZN7c2",
+        "name": "confirm_viewing",
+        "input": {
+          "listing_name": "Marina Gate 2"
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 909,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 13674,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 160,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

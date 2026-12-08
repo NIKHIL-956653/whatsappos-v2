@@ -1,0 +1,47 @@
+{
+  "key": "d98cd942f41a1b1489b836c229576e037a402883674b4ecb6861173223c80b12",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-12-08T09:37:17.918Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011Chp2uX7YbhEc1a6tnsrZj",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01EW9wCnBeKWxmX4rgVSXuB7",
+        "name": "send_brochures",
+        "input": {
+          "items": [
+            {
+              "project_id": "00000000-0000-0000-0000-0000000002a1",
+              "caption": "MAG 22 by MAG Lifestyle Developments — Studio/1BR/2BR, AED 9.5 लाख से, 60/40 payment plan, handover June 2027."
+            }
+          ]
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 847,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 24192,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 135,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

@@ -1,16 +1,16 @@
 {
   "key": "ce7de7403742e6c54640caa15eb2790293917623fa574080d6ab394aea5432ea",
   "model": "claude-sonnet-4-6",
-  "recorded_at": "2026-10-23T07:03:55.853Z",
+  "recorded_at": "2026-12-08T09:35:27.976Z",
   "response": {
     "model": "claude-sonnet-4-6",
-    "id": "msg_011CgJk16Ps1QGBRf9yyuT8S",
+    "id": "msg_011Chp2mSU1u1xfcBJ7QJHUy",
     "type": "message",
     "role": "assistant",
     "content": [
       {
         "type": "tool_use",
-        "id": "toolu_01XjAcNcNgWmXoUrwcA2wu3e",
+        "id": "toolu_01Y1YNXPaV7dGLwF9z6viqtm",
         "name": "get_matching_listings",
         "input": {
           "area": "جي بي آر",

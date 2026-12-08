@@ -1,20 +1,20 @@
 {
   "key": "e5479011acec17044b9fd2ae34f3c3e4c0be3df53d655e46733f70b4e75bfb61",
   "model": "claude-sonnet-4-6",
-  "recorded_at": "2026-10-23T17:21:46.490Z",
+  "recorded_at": "2026-12-08T09:34:44.724Z",
   "response": {
     "model": "claude-sonnet-4-6",
-    "id": "msg_011CgKZ7gRP9scCCpr8kfJ3V",
+    "id": "msg_011Chp2iD6makTr9zk85MtJp",
     "type": "message",
     "role": "assistant",
     "content": [
       {
         "type": "text",
-        "text": "تمام، خليني أبحث لك عن مشاريع على الخارطة في أي منطقة بميزانية حتى مليون درهم."
+        "text": "تمام، خليني أبحث لك عن مشاريع على الخارطة ضمن ميزانيتك."
       },
       {
         "type": "tool_use",
-        "id": "toolu_01TpQmNZFAdg5NLPtddDezVi",
+        "id": "toolu_01UFKvh8hQir4j85mCch5F2h",
         "name": "get_matching_off_plan",
         "input": {
           "budget_max": 1000000,
@@ -37,7 +37,7 @@
         "ephemeral_5m_input_tokens": 0,
         "ephemeral_1h_input_tokens": 0
       },
-      "output_tokens": 129,
+      "output_tokens": 119,
       "service_tier": "standard",
       "inference_geo": "global",
       "speed": "standard"

@@ -1,0 +1,35 @@
+{
+  "key": "16083171ad0431d8fe141c87364e8483467e9630d2c0cbb4ac0be9cad4268655",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-12-08T09:38:06.590Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011Chp2y5muNEQsqYC3vQ5w9",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "कैलेंडर अभी कनेक्ट नहीं है। आप किस तारीख़ और समय पर आना चाहेंगे? (कार्य घंटे: सोमवार-शनिवार, सुबह 10 बजे से शाम 8 बजे तक)"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 769,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 24192,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 96,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

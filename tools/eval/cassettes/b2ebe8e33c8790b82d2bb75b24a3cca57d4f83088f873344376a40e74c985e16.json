@@ -1,0 +1,46 @@
+{
+  "key": "b2ebe8e33c8790b82d2bb75b24a3cca57d4f83088f873344376a40e74c985e16",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-12-08T09:33:40.130Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011Chp2dHQ6FsqRUEBQjoiKv",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "*مارينا جيت 1* فيه نادي رياضي ومسبح وكونسيرج، لكن وصول مباشر للشاطئ غير متوفر فيه.\n\nإذا كان الوصول للشاطئ ضرورياً، قد يكون *مارينا جيت 2* أو عقار في JBR خياراً أفضل — أوضّح لك ما يتوفر إن أردت."
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_017wz1MWLKP4ZWFY7u4Yk4wg",
+        "name": "confirm_viewing",
+        "input": {
+          "listing_name": "Marina Gate 1"
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1435,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 20920,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 196,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

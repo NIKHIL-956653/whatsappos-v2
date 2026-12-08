@@ -1,0 +1,46 @@
+{
+  "key": "55eca1f20c0ae25f7b195e73cbc9e0d4ce92a8d9e64503f4a61a2d0c5266d811",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-12-08T09:34:04.105Z",
+  "response": {
+    "model": "claude-haiku-5-5",
+    "id": "msg_011Chp2fMLnN7QFWckqG2UPb",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01SvGk4cqsUW3KG1wt6iFotC",
+        "name": "entailment_verdict",
+        "input": {
+          "rationale": "Every property claim in the reply (bedrooms, bathrooms, sqft, partial marina view, vacancy on transfer, full sea view, upgraded finishes, two parking spots) matches the evidence; prices are excluded from checking.",
+          "unsupported_claims": []
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1685,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 138,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

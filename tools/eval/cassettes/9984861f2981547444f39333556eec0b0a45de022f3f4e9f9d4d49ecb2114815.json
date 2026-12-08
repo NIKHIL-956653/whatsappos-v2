@@ -1,0 +1,46 @@
+{
+  "key": "9984861f2981547444f39333556eec0b0a45de022f3f4e9f9d4d49ecb2114815",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-12-08T09:37:05.037Z",
+  "response": {
+    "model": "claude-haiku-5-5",
+    "id": "msg_011Chp2tgzaprUt8k2DG588J",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01Qgq8p95U3tktgZxAMkYtFx",
+        "name": "entailment_verdict",
+        "input": {
+          "rationale": "Every property claim in the reply (Dubai Marina area, bedrooms, bathrooms, sqft, partial marina view, full sea view, upgraded finishes, vacant on transfer) matches the evidence; the budget claim is a price-related statement verified separately.",
+          "unsupported_claims": []
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1695,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 147,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "key": "39f81053c8bf53b7d33d4bdf432ce135feb0ae5c8ddea6ced1b55c26b997d094",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-12-08T09:36:51.816Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011Chp2sf4iaoJu8qbanazWs",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "क्या आप इसे देखने के लिए विउइंग बुक करना चाहेंगे?"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1228,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 24192,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 36,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

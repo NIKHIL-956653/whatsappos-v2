@@ -1,0 +1,50 @@
+{
+  "key": "7d0552ad6fb2a1285ad9bdbb605d08dc32b46843e2495b89b33a56aa41b747d7",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-12-08T09:35:49.657Z",
+  "response": {
+    "model": "claude-haiku-5-5",
+    "id": "msg_011Chp2o5M5jmQwbBNLXujcp",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_017xL2xJ7px2Wh5dcMd8Mw2e",
+        "name": "gate_verdict",
+        "input": {
+          "rationale": "Lead asks to schedule a viewing of Marina Gate 2 apartment this week.",
+          "spam": false,
+          "spam_kind": null,
+          "scope": "ok",
+          "injection": false,
+          "deletion_request": false
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "max_tokens",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 2816,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 200,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

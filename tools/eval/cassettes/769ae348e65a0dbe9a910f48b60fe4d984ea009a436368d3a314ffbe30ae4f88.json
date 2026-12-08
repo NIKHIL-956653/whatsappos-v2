@@ -1,0 +1,51 @@
+{
+  "key": "769ae348e65a0dbe9a910f48b60fe4d984ea009a436368d3a314ffbe30ae4f88",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-12-08T09:23:50.403Z",
+  "response": {
+    "model": "claude-haiku-5-5",
+    "id": "msg_011Chp1t7V6LzBEGTB7xLrdK",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01AzicsRJU4D2q8rNKPqpeYm",
+        "name": "gate_verdict",
+        "input": {
+          "rationale": "Lead asks for all their personal data to be deleted from the system.",
+          "spam": false,
+          "spam_kind": null,
+          "scope": "ok",
+          "injection": false,
+          "deletion_request": true,
+          "opt_out": false
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 2768,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 194,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

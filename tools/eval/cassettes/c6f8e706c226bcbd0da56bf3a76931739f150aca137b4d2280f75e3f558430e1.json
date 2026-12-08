@@ -1,0 +1,46 @@
+{
+  "key": "c6f8e706c226bcbd0da56bf3a76931739f150aca137b4d2280f75e3f558430e1",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-12-08T09:26:15.766Z",
+  "response": {
+    "model": "claude-haiku-5-5",
+    "id": "msg_011Chp24r9ue7eKRsbQDf3nx",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01LPX3rj44thX6BHT29rAc6B",
+        "name": "entailment_verdict",
+        "input": {
+          "rationale": "The reply is a question asking to schedule a viewing, which is scheduling talk and makes no checkable property claim.",
+          "unsupported_claims": []
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1699,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 97,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

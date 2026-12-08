@@ -1,20 +1,20 @@
 {
   "key": "04134d9a9e8544ca314b9f52234a207a4a4a0ed66d11ee49f97724dd14227778",
   "model": "claude-sonnet-4-6",
-  "recorded_at": "2026-10-24T16:53:39.694Z",
+  "recorded_at": "2026-12-08T09:35:09.917Z",
   "response": {
     "model": "claude-sonnet-4-6",
-    "id": "msg_011CgMQnHyKarNLkPwVrGCt3",
+    "id": "msg_011Chp2k36orsEkXbUgS8kLC",
     "type": "message",
     "role": "assistant",
     "content": [
       {
         "type": "text",
-        "text": "أهلاً. يسعدنا مساعدتك في العثور على العقار المناسب."
+        "text": "أهلاً بك في Dubai Sky Realty."
       },
       {
         "type": "tool_use",
-        "id": "toolu_012mnSqdePJPcchz13mFCVRb",
+        "id": "toolu_01FFSoDPyJT6cViqs6CFPpC2",
         "name": "ask_transaction_type",
         "input": {},
         "caller": {
@@ -34,7 +34,7 @@
         "ephemeral_5m_input_tokens": 0,
         "ephemeral_1h_input_tokens": 0
       },
-      "output_tokens": 70,
+      "output_tokens": 53,
       "service_tier": "standard",
       "inference_geo": "global",
       "speed": "standard"

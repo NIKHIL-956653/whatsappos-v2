@@ -1,0 +1,35 @@
+{
+  "key": "ee4abf3f837fa8625cfee58d1588181ad966e387b26164d51a61d6b611f8c4ec",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-12-08T09:28:25.879Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011Chp2EGugfNjxSBkTa6eXy",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "تود حجز معاينة، أم تعرض عليك خيار ثانٍ في *مارينا جيت 2* (إطلالة بحرية كاملة، 3 حمامات، موقفان للسيارة)؟"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1684,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 20920,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 78,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

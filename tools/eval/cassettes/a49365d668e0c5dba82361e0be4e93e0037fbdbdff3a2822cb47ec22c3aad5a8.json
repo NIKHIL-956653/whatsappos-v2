@@ -1,21 +1,21 @@
 {
   "key": "a49365d668e0c5dba82361e0be4e93e0037fbdbdff3a2822cb47ec22c3aad5a8",
   "model": "claude-sonnet-4-6",
-  "recorded_at": "2026-10-23T07:05:24.399Z",
+  "recorded_at": "2026-12-08T09:37:43.206Z",
   "response": {
     "model": "claude-sonnet-4-6",
-    "id": "msg_011CgJk7Tpt4mMuPBbFDe7WX",
+    "id": "msg_011Chp2wQP34QyXnv1FHQJ5g",
     "type": "message",
     "role": "assistant",
     "content": [
       {
         "type": "text",
-        "text": "ठीक है, दुबई मरीना में 2 बेडरूम के लिए AED 20 लाख — देखता हूँ।\n\nपहले एक जानकारी और चाहिए — कैश में लेंगे या मॉर्गेज?"
+        "text": "ठीक है, कुछ और जानकारी चाहिए ताकि सही विकल्प दिखा सकूँ।"
       },
       {
         "type": "tool_use",
-        "id": "toolu_01AbXKjXxKabpR3Qk73MsmUv",
-        "name": "ask_financing",
+        "id": "toolu_01K9vCiNnJGHThVHhFLcvfdW",
+        "name": "ask_transaction_type",
         "input": {},
         "caller": {
           "type": "direct"
@@ -34,7 +34,7 @@
         "ephemeral_5m_input_tokens": 0,
         "ephemeral_1h_input_tokens": 0
       },
-      "output_tokens": 119,
+      "output_tokens": 81,
       "service_tier": "standard",
       "inference_geo": "global",
       "speed": "standard"

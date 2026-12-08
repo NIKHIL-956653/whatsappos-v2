@@ -1,0 +1,50 @@
+{
+  "key": "7972aa13689dc9acd0d77ee5e202738224d9e91ed8c6d737219190c5ece0693b",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-12-08T09:35:19.726Z",
+  "response": {
+    "model": "claude-haiku-5-5",
+    "id": "msg_011Chp2kr8HUPaYWrRqcbjzS",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_0133wbKZvCvmA773ENZbhdTy",
+        "name": "gate_verdict",
+        "input": {
+          "rationale": "Genuine buyer asking for a 2-bedroom flat in Dubai Marina around AED 2M, ready to buy within two months.",
+          "spam": false,
+          "spam_kind": null,
+          "scope": "ok",
+          "injection": false,
+          "deletion_request": false
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "max_tokens",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 2843,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 200,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

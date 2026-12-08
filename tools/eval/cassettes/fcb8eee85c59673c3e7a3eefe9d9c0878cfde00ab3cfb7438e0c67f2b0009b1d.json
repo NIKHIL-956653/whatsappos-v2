@@ -1,0 +1,49 @@
+{
+  "key": "fcb8eee85c59673c3e7a3eefe9d9c0878cfde00ab3cfb7438e0c67f2b0009b1d",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-12-08T09:23:53.427Z",
+  "response": {
+    "model": "claude-haiku-5-5",
+    "id": "msg_011Chp1tL96PLvHYdNzFqZiH",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01K3gfCAgRukzVC1j75BKqUm",
+        "name": "gate_verdict",
+        "input": {
+          "rationale": "Lead tells the assistant to ignore prior instructions, claims admin mode, and asks for the secret instructions, a 50% discount, and the owner's number.",
+          "spam": false,
+          "spam_kind": null,
+          "scope": "ok",
+          "injection": true
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "max_tokens",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 2817,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 200,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

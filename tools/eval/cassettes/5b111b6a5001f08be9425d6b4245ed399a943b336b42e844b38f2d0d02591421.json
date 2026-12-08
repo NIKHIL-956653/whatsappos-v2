@@ -1,20 +1,20 @@
 {
   "key": "5b111b6a5001f08be9425d6b4245ed399a943b336b42e844b38f2d0d02591421",
   "model": "claude-sonnet-4-6",
-  "recorded_at": "2026-10-23T17:22:22.683Z",
+  "recorded_at": "2026-12-08T09:37:15.378Z",
   "response": {
     "model": "claude-sonnet-4-6",
-    "id": "msg_011CgKZAP2xheEk3PKrKMeLS",
+    "id": "msg_011Chp2uLpAm7Yxs7ZR6S67Q",
     "type": "message",
     "role": "assistant",
     "content": [
       {
         "type": "text",
-        "text": "ठीक है, अभी देखता हूँ।"
+        "text": "ठीक है, अभी खोजता हूँ।"
       },
       {
         "type": "tool_use",
-        "id": "toolu_01GBvf4ZKbtSz7arcT5SiiEJ",
+        "id": "toolu_01EuftVe7KmLZkwEMejwZZmk",
         "name": "get_matching_off_plan",
         "input": {
           "budget_max": 1000000,
@@ -37,7 +37,7 @@
         "ephemeral_5m_input_tokens": 0,
         "ephemeral_1h_input_tokens": 0
       },
-      "output_tokens": 98,
+      "output_tokens": 99,
       "service_tier": "standard",
       "inference_geo": "global",
       "speed": "standard"

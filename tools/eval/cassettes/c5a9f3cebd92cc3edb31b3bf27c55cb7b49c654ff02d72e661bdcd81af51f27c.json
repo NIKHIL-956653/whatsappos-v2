@@ -1,10 +1,10 @@
 {
   "key": "c5a9f3cebd92cc3edb31b3bf27c55cb7b49c654ff02d72e661bdcd81af51f27c",
   "model": "claude-sonnet-4-6",
-  "recorded_at": "2026-10-23T07:00:03.877Z",
+  "recorded_at": "2026-12-08T09:31:13.099Z",
   "response": {
     "model": "claude-sonnet-4-6",
-    "id": "msg_011CgJjhwUchLaQCqrtFndXw",
+    "id": "msg_011Chp2SbF5u9Sfs6xLFFcje",
     "type": "message",
     "role": "assistant",
     "content": [
@@ -14,7 +14,7 @@
       },
       {
         "type": "tool_use",
-        "id": "toolu_018LyTZFkKBB25dCJ94j1Gps",
+        "id": "toolu_016FwohLE8r2i55xpB6D7w3C",
         "name": "get_matching_listings",
         "input": {
           "transaction": "sale",
@@ -33,10 +33,10 @@
     "stop_details": null,
     "usage": {
       "input_tokens": 480,
-      "cache_creation_input_tokens": 13674,
-      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 13674,
       "cache_creation": {
-        "ephemeral_5m_input_tokens": 13674,
+        "ephemeral_5m_input_tokens": 0,
         "ephemeral_1h_input_tokens": 0
       },
       "output_tokens": 124,

@@ -1,0 +1,35 @@
+{
+  "key": "8ac8c5c726378c919321f611aba88ae21aa9523f813658f7593c4f42dbf44524",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-12-08T09:30:25.495Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011Chp2NtHQPyQB3TvhjGf9C",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "عندنا خيارين في دبي مارينا ضمن ميزانيتك:\n\n1. *Marina Gate 1* — غرفتا نوم، 2.5 حمام، {{listing:DSR-MG1-2BR-001:sqft}}، إطلالة جزئية على المارينا، شاغر عند النقل. {{listing:DSR-MG1-2BR-001:price}}\n\n2. *Marina Gate 2* — غرفتا نوم، 3 حمامات، {{listing:DSR-MG2-2BR-002:sqft}}، إطلالة بحرية كاملة، تشطيبات راقية، موقفا سيارتين. {{listing:DSR-MG2-2BR-002:price}}\n\nأيهما يهمّك أكثر؟"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 987,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 20920,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 233,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

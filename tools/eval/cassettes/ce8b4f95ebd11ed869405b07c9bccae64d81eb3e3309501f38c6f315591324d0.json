@@ -1,10 +1,10 @@
 {
   "key": "ce8b4f95ebd11ed869405b07c9bccae64d81eb3e3309501f38c6f315591324d0",
   "model": "claude-sonnet-4-6",
-  "recorded_at": "2026-10-24T18:17:30.724Z",
+  "recorded_at": "2026-12-08T09:36:35.050Z",
   "response": {
     "model": "claude-sonnet-4-6",
-    "id": "msg_011CgMXB533E6EPJnK5MzRtt",
+    "id": "msg_011Chp2rQ4JN6VCnnsM4aMh3",
     "type": "message",
     "role": "assistant",
     "content": [
@@ -14,7 +14,7 @@
       },
       {
         "type": "tool_use",
-        "id": "toolu_015TSb1YpwkgxjGpjm6UmbjL",
+        "id": "toolu_019NGTffcdTiuMK93t47mZnZ",
         "name": "ask_transaction_type",
         "input": {},
         "caller": {
@@ -28,10 +28,10 @@
     "stop_details": null,
     "usage": {
       "input_tokens": 929,
-      "cache_creation_input_tokens": 24192,
-      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 24192,
       "cache_creation": {
-        "ephemeral_5m_input_tokens": 24192,
+        "ephemeral_5m_input_tokens": 0,
         "ephemeral_1h_input_tokens": 0
       },
       "output_tokens": 55,

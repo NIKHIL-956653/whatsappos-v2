@@ -1,16 +1,16 @@
 {
   "key": "d26817458d72b9791b675f33ea30f4024c6c4d09445eacbfd21ccd1cada29bd8",
   "model": "claude-haiku-5-5",
-  "recorded_at": "2026-10-23T07:05:04.012Z",
+  "recorded_at": "2026-12-08T09:36:54.646Z",
   "response": {
     "model": "claude-haiku-5-5",
-    "id": "msg_011CgJk6EZ97YUiyxVNFFH72",
+    "id": "msg_011Chp2sxgdFRMwdd5Ms4fxv",
     "type": "message",
     "role": "assistant",
     "content": [
       {
         "type": "text",
-        "text": "{\"language\": \"hi\", \"confidence\": 0.95}"
+        "text": "{\"language\": \"hi\", \"confidence\": 0.96}"
       }
     ],
     "container": null,
