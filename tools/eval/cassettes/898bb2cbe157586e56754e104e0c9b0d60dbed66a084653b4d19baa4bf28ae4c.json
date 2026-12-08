@@ -1,0 +1,35 @@
+{
+  "key": "898bb2cbe157586e56754e104e0c9b0d60dbed66a084653b4d19baa4bf28ae4c",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-12-08T18:22:14.449Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011ChpiwEBXS4YVPGjUZ9EUf",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "MAG 22 के लिए EOI रजिस्टर करना चाहते हैं? बताइए:\n\n- *हाँ, रजिस्टर करें* — आपका नाम डेवलपर के साथ लॉक हो जाएगा\n- *और बताइए* — EOI के बारे में ज़्यादा जानकारी चाहिए\n- *अभी नहीं* — सिर्फ़ देख रहे हैं"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1360,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 24220,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 144,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

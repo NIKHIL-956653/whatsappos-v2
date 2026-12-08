@@ -1,0 +1,35 @@
+{
+  "key": "241f2cc2c7abba7a109ac8874b36b8525cd96f74d8cb516f18818e202ca197aa",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-12-08T18:20:33.072Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011ChpiopmR9Z5PibcXB8wmC",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "تمام. في أي منطقة تفضل، وكم غرفة نوم تحتاج؟"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 612,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 21308,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 36,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

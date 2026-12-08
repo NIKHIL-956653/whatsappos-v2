@@ -1,0 +1,35 @@
+{
+  "key": "3cbb52f8a035ff380dee1bc4265367625e4759748b56f27f8a49a4fcd15f45a3",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-12-08T18:21:19.740Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011ChpisJVd6GB4qLQ6RwnJS",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "أرسلت طلبك إلى *Layla Al-Mansouri* — ستؤكد معاينة *Marina Gate 2* غداً الساعة 3 عصراً قريباً."
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1502,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 21308,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 61,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

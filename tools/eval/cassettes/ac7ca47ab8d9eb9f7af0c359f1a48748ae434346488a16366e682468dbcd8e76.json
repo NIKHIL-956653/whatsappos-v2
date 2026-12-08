@@ -1,0 +1,44 @@
+{
+  "key": "ac7ca47ab8d9eb9f7af0c359f1a48748ae434346488a16366e682468dbcd8e76",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-12-08T18:17:03.126Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011ChpiYR4EM4XrVy8HMncfa",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "Let's find you something."
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01GZfWLwwbFtmhFtwuxrenn7",
+        "name": "ask_transaction_type",
+        "input": {},
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 584,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 13864,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 45,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "key": "df5486a28140972352cadedf5585c18b7581fb6516972dea2e2447b17f63a57c",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-12-08T18:19:32.436Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011ChpijNAeyAst2eLePQqLz",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "دعني أبحث لك."
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01AuqjPMC7hg1Q7FLShbdT8y",
+        "name": "get_matching_listings",
+        "input": {
+          "area": "JBR",
+          "bedrooms": "2",
+          "budget_max": 3000000,
+          "transaction": "sale"
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 769,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 21308,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 124,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

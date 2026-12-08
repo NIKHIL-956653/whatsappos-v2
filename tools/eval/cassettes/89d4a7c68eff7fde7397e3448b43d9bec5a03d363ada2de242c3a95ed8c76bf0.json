@@ -1,0 +1,44 @@
+{
+  "key": "89d4a7c68eff7fde7397e3448b43d9bec5a03d363ada2de242c3a95ed8c76bf0",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-12-08T18:20:07.323Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011ChpimYruE7tN4Np6K5VLz",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "واضح، شكراً. قبل ما أبحث لك، محتاج أعرف متى تقريباً تبي تنتقل؟"
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01KDFScdueGkXPxbtabiakD9",
+        "name": "ask_transaction_type",
+        "input": {},
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 546,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 13864,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 85,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

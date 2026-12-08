@@ -1,0 +1,35 @@
+{
+  "key": "197d680300c4f7ebd4b30723fad44fbff890c589c81d6f8b134a768c9275fde8",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-12-08T18:17:45.333Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011ChpibQCUFv25AJpuXbMPM",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "Would you like to register an Expression of Interest (EOI) for MAG 22? It locks your name with the developer at launch and ties the purchase to Dubai Sky Realty so we can support you through the full deal. Usually involves a small refundable deposit.\n\nReply \"Yes\" to register, \"Tell me more\" if you have questions, or \"Not now\" if you'd prefer to skip for now."
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1133,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 13864,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 92,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

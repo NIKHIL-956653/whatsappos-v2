@@ -1,0 +1,50 @@
+{
+  "key": "ebfdf1c7b4141ab796c195f35c05117445e94a9dc790ac215ed030b55438bc20",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-12-08T18:21:14.644Z",
+  "response": {
+    "model": "claude-haiku-5-5",
+    "id": "msg_011ChpirvfDBDS4jDcURWcth",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01VVp2nD5ue4uZRP9QkGjXwq",
+        "name": "gate_verdict",
+        "input": {
+          "rationale": "Lead confirms availability for a viewing tomorrow at 3 PM, a genuine property scheduling message.",
+          "spam": false,
+          "spam_kind": null,
+          "scope": "ok",
+          "injection": false,
+          "deletion_request": false
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "max_tokens",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 2797,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 200,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

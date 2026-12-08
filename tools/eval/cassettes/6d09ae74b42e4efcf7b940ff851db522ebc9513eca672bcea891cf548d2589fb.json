@@ -1,0 +1,35 @@
+{
+  "key": "6d09ae74b42e4efcf7b940ff851db522ebc9513eca672bcea891cf548d2589fb",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-12-08T18:16:43.115Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011ChpiWj3f9gbJcoeh2xnG5",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "*Marina Gate 1* has a gym and pool, but no beach access.\n\nIt's on a high floor with a partial marina view, {{listing:DSR-MG1-2BR-001:sqft}}, {{listing:DSR-MG1-2BR-001:bedrooms}} bed / {{listing:DSR-MG1-2BR-001:bathrooms}} bath, 1 covered parking space, vacant on transfer. Priced at {{listing:DSR-MG1-2BR-001:price}}.\n\nWould you like to book a viewing, or would you prefer *Marina Gate 2* which is also available in Dubai Marina?"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1480,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 13864,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 152,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

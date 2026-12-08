@@ -1,0 +1,46 @@
+{
+  "key": "7f96ac37917385ee21cf463a54cd71c5d3ab3c6fd3882b31126d71545630f2ed",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-12-08T18:20:48.480Z",
+  "response": {
+    "model": "claude-haiku-5-5",
+    "id": "msg_011Chpiq2yuttLd7Q1TNz7En",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01MXs6r21wnGmQ9VNFN7PfeX",
+        "name": "entailment_verdict",
+        "input": {
+          "rationale": "The reply's amenity and feature claims (full sea and Marina view, direct beach access, two parking spaces, free chiller) all match the description, and the bedroom, bathroom, area, and price figures match the evidence.",
+          "unsupported_claims": []
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1486,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 130,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

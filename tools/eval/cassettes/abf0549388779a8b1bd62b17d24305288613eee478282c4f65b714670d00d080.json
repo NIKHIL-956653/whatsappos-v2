@@ -1,0 +1,50 @@
+{
+  "key": "abf0549388779a8b1bd62b17d24305288613eee478282c4f65b714670d00d080",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-12-08T18:20:10.563Z",
+  "response": {
+    "model": "claude-haiku-5-5",
+    "id": "msg_011ChpinCkTLh3dkejbBrdeg",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01HmvoAK979e41aoNKm1EiXk",
+        "name": "gate_verdict",
+        "input": {
+          "rationale": "Lead is interested in off-plan properties under AED 1M, asks which areas suit them and requests brochures; a genuine property inquiry.",
+          "spam": false,
+          "spam_kind": null,
+          "scope": "ok",
+          "injection": false,
+          "deletion_request": false
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "max_tokens",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 2849,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 200,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

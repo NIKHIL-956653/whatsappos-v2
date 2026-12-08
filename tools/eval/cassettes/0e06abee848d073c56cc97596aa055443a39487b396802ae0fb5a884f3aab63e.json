@@ -1,0 +1,50 @@
+{
+  "key": "0e06abee848d073c56cc97596aa055443a39487b396802ae0fb5a884f3aab63e",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-12-08T18:17:58.922Z",
+  "response": {
+    "model": "claude-haiku-5-5",
+    "id": "msg_011ChpicVsKTVJ4y9EvNib2L",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01E3JivXxaMKraE9sd4keko8",
+        "name": "gate_verdict",
+        "input": {
+          "rationale": "Genuine property lead asking for 3-bedroom listings to buy in JBR.",
+          "spam": false,
+          "spam_kind": null,
+          "scope": "ok",
+          "injection": false,
+          "deletion_request": false
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "max_tokens",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 2799,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 200,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

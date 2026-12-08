@@ -1,0 +1,44 @@
+{
+  "key": "5a3ce1313e35af5d13a37bbeb8084398e269c863ff189aa1b3745874d2aef5e0",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-12-08T18:22:24.926Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011Chpix7UUc9RDU9pdcQcRN",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "ठीक है, दुबई मरीना में 2BHK खरीदने के लिए — कुछ और जानना है।"
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01ShMXhdoNdN4xaebWaF2ZuJ",
+        "name": "ask_intent",
+        "input": {},
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 594,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 24220,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 77,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

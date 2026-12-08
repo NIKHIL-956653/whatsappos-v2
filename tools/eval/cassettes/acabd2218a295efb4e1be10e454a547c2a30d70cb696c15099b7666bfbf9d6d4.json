@@ -1,0 +1,50 @@
+{
+  "key": "acabd2218a295efb4e1be10e454a547c2a30d70cb696c15099b7666bfbf9d6d4",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-12-08T18:22:28.648Z",
+  "response": {
+    "model": "claude-haiku-5-5",
+    "id": "msg_011ChpixNVNVCeoZaw7tTGen",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01MYb9n2TRkPsKMhSE2nuwvV",
+        "name": "gate_verdict",
+        "input": {
+          "rationale": "Lead asks whether a 3-bedroom unit is available in JBR to buy, a genuine property inquiry.",
+          "spam": false,
+          "spam_kind": null,
+          "scope": "ok",
+          "injection": false,
+          "deletion_request": false
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "max_tokens",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 2821,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 200,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

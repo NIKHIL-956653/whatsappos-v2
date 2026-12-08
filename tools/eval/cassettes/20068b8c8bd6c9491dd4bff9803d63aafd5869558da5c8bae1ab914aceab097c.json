@@ -1,0 +1,46 @@
+{
+  "key": "20068b8c8bd6c9491dd4bff9803d63aafd5869558da5c8bae1ab914aceab097c",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-12-08T18:20:21.609Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011Chping3GuMdRaRF5GXYXX",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "البروشور الرقمي غير متاح حالياً لمشروع *MAG 22* (الرابط غير مرفوع من المطوّر بعد)، لكن إليك التفاصيل:\n\n*MAG 22* — MAG Lifestyle Developments\nالموقع: ميدان ون\nالوحدات: استوديو، غرفة 1، غرفتان\nالسعر ابتداءً من: 950,000 درهم\nخطة الدفع: 60/40 (60% خلال البناء، 40% عند التسليم)\nالتسليم: يونيو 2027\n\nهل تريد تسجيل إبداء اهتمام (EOI) بهذا المشروع لحجز اسمك مع المطوّر؟"
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01JGjKLroqSgixbRK41HNWBr",
+        "name": "ask_eoi_interest",
+        "input": {
+          "project_name": "MAG 22"
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1249,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 21308,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 293,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

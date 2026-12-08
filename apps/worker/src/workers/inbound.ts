@@ -1,6 +1,6 @@
 import { type Database, sql } from "@whatsappos/db";
 import { type Logger, QUEUE, redisConnectionFromUrl } from "@whatsappos/shared";
-import { Worker } from "bullmq";
+import { DelayedError, Worker } from "bullmq";
 import { runAgent } from "../agent/run";
 import { maybeRefreshConversationSummary } from "../agent/summary";
 import { acquireConvLock } from "../lib/conv-lock";
@@ -26,6 +26,8 @@ export interface InboundJobData {
   brokerageId: string;
   flushBatch?: boolean;
   interactive?: InteractivePayload | null;
+  /** Times this job waited for a busy conversation (Phase 8). */
+  lockRetries?: number;
 }
 
 export interface InboundWorkerOptions {
@@ -64,11 +66,15 @@ async function isStaleInbound(
   return rows[0]?.stale === true;
 }
 
+/** A reply takes ~5–25s; 30 × 2s covers a slow one without spinning forever. */
+const LOCK_RETRY_LIMIT = 30;
+const LOCK_RETRY_DELAY_MS = 2_000;
+
 export function startInboundWorker(opts: InboundWorkerOptions): Worker<InboundJobData> {
   const connection = redisConnectionFromUrl(opts.redisUrl);
   const worker = new Worker<InboundJobData>(
     QUEUE.inbound,
-    async (job) => {
+    async (job, token) => {
       const start = performance.now();
       opts.log.info("inbound job picked up", {
         conversation_id: job.data.conversationId,
@@ -89,9 +95,23 @@ export function startInboundWorker(opts: InboundWorkerOptions): Worker<InboundJo
       // conversations still works.
       const lock = await acquireConvLock(job.data.conversationId, opts.log);
       if (!lock) {
-        opts.log.info("inbound job skipped: concurrent processing on same conversation", {
+        // Phase 8: dropping here lost messages — the running reply may not have
+        // seen this one. Wait for it and re-check staleness instead.
+        const retries = job.data.lockRetries ?? 0;
+        if (retries < LOCK_RETRY_LIMIT && token) {
+          await job.updateData({ ...job.data, lockRetries: retries + 1 });
+          await job.moveToDelayed(Date.now() + LOCK_RETRY_DELAY_MS, token);
+          opts.log.info("inbound job deferred: conversation busy", {
+            conversation_id: job.data.conversationId,
+            message_id: job.data.messageId,
+            attempt: retries + 1,
+          });
+          throw new DelayedError();
+        }
+        opts.log.warn("inbound job dropped: conversation stayed busy", {
           conversation_id: job.data.conversationId,
           message_id: job.data.messageId,
+          attempts: retries,
           elapsed_ms: Math.round(performance.now() - start),
         });
         return { kind: "silent", reason: "concurrent_processing" };

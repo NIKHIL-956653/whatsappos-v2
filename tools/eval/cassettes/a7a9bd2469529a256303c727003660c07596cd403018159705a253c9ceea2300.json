@@ -1,0 +1,35 @@
+{
+  "key": "a7a9bd2469529a256303c727003660c07596cd403018159705a253c9ceea2300",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-12-08T18:18:05.441Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011ChpicoYSf1w9r6fM187uK",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "One match in JBR:\n\n*{{listing:DSR-BAHAR-3BR-003:name}}* — {{listing:DSR-BAHAR-3BR-003:bedrooms}} bed, {{listing:DSR-BAHAR-3BR-003:bathrooms}} bath, {{listing:DSR-BAHAR-3BR-003:sqft}}, direct beach access, full sea and Marina view, 2 parking, chiller free. {{listing:DSR-BAHAR-3BR-003:price}}.\n\nWant to book a viewing, or would you like more details first?"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 788,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 13864,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 142,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

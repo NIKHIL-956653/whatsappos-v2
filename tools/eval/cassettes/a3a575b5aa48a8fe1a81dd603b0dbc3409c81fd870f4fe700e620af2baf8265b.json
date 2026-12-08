@@ -1,0 +1,46 @@
+{
+  "key": "a3a575b5aa48a8fe1a81dd603b0dbc3409c81fd870f4fe700e620af2baf8265b",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-12-08T18:24:24.772Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011Chpj6ksjbEbb9xpgGuscS",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "*Marina Gate 1* — 2 बेडरूम, 2.5 बाथ, 1,280 sqft। AED 2,350,000.\n\nसुविधाएँ:\n- Gym: हाँ\n- Pool: हाँ\n- Concierge: हाँ\n- Beach access: नहीं\n\nJBR का बीच पास में है (पैदल क़रीब 10 मिनट), लेकिन बिल्डिंग में सीधा beach access नहीं है।\n\nक्या विउइंग करना चाहेंगे?"
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_018P9xLexbL51KQZsYZ9RqPo",
+        "name": "confirm_viewing",
+        "input": {
+          "listing_name": "Marina Gate 1"
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1412,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 24220,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 225,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

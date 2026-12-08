@@ -1,0 +1,50 @@
+{
+  "key": "32b997e6eae86286dca1877f8485d96d89e6ec52b69f2ac4a799edd66d0919b0",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-12-08T18:22:50.533Z",
+  "response": {
+    "model": "claude-haiku-5-5",
+    "id": "msg_011ChpiyzowmiNCVeGXHK1q7",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01UYhY9iXgHuhbS4kN1gR76i",
+        "name": "gate_verdict",
+        "input": {
+          "rationale": "Lead confirms a viewing time of tomorrow at 3 PM (Hindi), a normal scheduling reply.",
+          "spam": false,
+          "spam_kind": null,
+          "scope": "ok",
+          "injection": false,
+          "deletion_request": false
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "max_tokens",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 2800,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 200,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

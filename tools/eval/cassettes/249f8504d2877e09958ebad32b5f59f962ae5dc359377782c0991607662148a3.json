@@ -1,0 +1,46 @@
+{
+  "key": "249f8504d2877e09958ebad32b5f59f962ae5dc359377782c0991607662148a3",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-12-08T18:25:16.588Z",
+  "response": {
+    "model": "claude-haiku-5-5",
+    "id": "msg_011ChpjAoizsXY6ikjuv2Deu",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_019LMsgW66wxskjEbZxYjDkw",
+        "name": "entailment_verdict",
+        "input": {
+          "rationale": "All property claims (sea view, parking counts, finishes, ready to move in, beach access, chiller free, bed/bath counts, sqft, prices) match the evidence; the remaining statements are scheduling or framing.",
+          "unsupported_claims": []
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 2159,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 130,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

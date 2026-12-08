@@ -1,0 +1,43 @@
+{
+  "key": "1a11d75123ed424ead662d0dcd78ecca425ae53a2ea1985eb8c7a4814de5ba5a",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-12-08T18:18:43.431Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011ChpifkrYuHzprMxiAeTxA",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01U4kbgB4w19mHbfiRunmYcC",
+        "name": "request_viewing",
+        "input": {
+          "listing_id": "DSR-MG2-2BR-002",
+          "preferred_at_iso": "2026-10-21T15:00:00+04:00"
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 625,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 13864,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 102,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

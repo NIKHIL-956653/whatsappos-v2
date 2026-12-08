@@ -34,11 +34,14 @@ import { type PostCheckResult, runPostChecks } from "./post-checks";
 import { runPreChecks } from "./pre-checks";
 import { buildMessages, buildSystemPrompt } from "./prompts";
 import { maybeRefreshConversationSummary, needsSummaryRefresh } from "./summary";
+import { hasNewerInbound } from "./superseded";
 import { dispatchTool } from "./tool-handlers";
 import { TOOLS } from "./tools";
 import {
+  STATE_LISTING_FIRST,
   TEXT_FIRST_TOOLS,
   isFinalized,
+  shouldHoldConfirmViewing,
   textBeforeTurnEndingTool,
   withTextAlreadySent,
 } from "./turn-ending";
@@ -370,6 +373,7 @@ The lead has not seen the welcome menu. Open your reply with one short line: ide
   let truncationRetries = 0;
   // Phase 3: one shot at fixing invalid placeholders before escalating.
   let placeholderRetries = 0;
+  let confirmViewingHeld = false;
   for (let iter = 0; iter < MAX_TOOL_ITERATIONS; iter++) {
     if (iter > 0) {
       // Every brain call is preceded by the caps, not just the first (F8).
@@ -532,9 +536,24 @@ The lead has not seen the welcome menu. Open your reply with one short line: ide
       // mark_qualified writes to leads, get_matching_listings reads listings,
       // propose_viewing_slots reads brokerages — none read each other's
       // outputs in the same turn. Sequential was costing 1-3s per extra tool.
+      const toolsCalledThisTurn = agentActionLog.map((a) => a.tool);
       const dispatched = await timer.tools(toolUses.length, () =>
         Promise.all(
           toolUses.map(async (tu) => {
+            if (
+              shouldHoldConfirmViewing({
+                toolName: tu.name,
+                hasLeadText: rawLeadText !== null,
+                toolsCalledThisTurn,
+                alreadyFired: confirmViewingHeld,
+              })
+            ) {
+              confirmViewingHeld = true;
+              log.info("confirm_viewing held: no listing text before the buttons", {
+                conversation_id: ctx.conversationId,
+              });
+              return { tu, out: STATE_LISTING_FIRST as unknown };
+            }
             const out = await dispatchTool(tu.name, (tu.input ?? {}) as Record<string, unknown>, {
               db,
               agentContext: ctx,
@@ -717,6 +736,16 @@ The lead has not seen the welcome menu. Open your reply with one short line: ide
   timer.mark("postchecks");
   if (!post.ok) {
     return await blockUngroundedReply(db, log, ctx, messageId, post, finalText, replyLanguage);
+  }
+
+  // Phase 8: the lead wrote again while this draft was being produced. Drop
+  // it; the newer message's job replies with both messages in context.
+  if (await hasNewerInbound(db, ctx.conversationId, messageId)) {
+    log.info("reply superseded by a newer inbound; draft dropped", {
+      conversation_id: ctx.conversationId,
+      message_id: messageId,
+    });
+    return { kind: "silent", reason: "superseded" };
   }
 
   // 9. Two-phase outbound (H4)

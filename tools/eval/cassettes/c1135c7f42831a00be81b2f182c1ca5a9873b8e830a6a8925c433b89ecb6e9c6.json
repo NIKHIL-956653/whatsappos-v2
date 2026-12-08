@@ -1,0 +1,42 @@
+{
+  "key": "c1135c7f42831a00be81b2f182c1ca5a9873b8e830a6a8925c433b89ecb6e9c6",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-12-08T18:26:06.611Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011ChpjEUsY6hjDnvZa3PHkR",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_016fGNCCheMgkftZ9EHr3eJb",
+        "name": "search_listings_semantic",
+        "input": {
+          "query": "2 bedroom ready to move in full sea view two parking spots"
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 497,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 13864,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 68,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

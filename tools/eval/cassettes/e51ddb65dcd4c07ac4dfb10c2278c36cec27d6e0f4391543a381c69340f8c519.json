@@ -1,0 +1,46 @@
+{
+  "key": "e51ddb65dcd4c07ac4dfb10c2278c36cec27d6e0f4391543a381c69340f8c519",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-12-08T18:19:28.922Z",
+  "response": {
+    "model": "claude-haiku-5-5",
+    "id": "msg_011ChpijB9sWMsWsB9RKiSch",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_011mvuTg8iEF8LEmLkvPbTAQ",
+        "name": "entailment_verdict",
+        "input": {
+          "rationale": "The reply's claims (2 bedrooms, bathroom counts, sqft, partial marina view, vacant on transfer, full sea view, upgraded finishes rendered as تشطيبات راقية) all match the evidence descriptions; price and size figures are excluded from checking.",
+          "unsupported_claims": []
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1694,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 151,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

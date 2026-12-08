@@ -6,6 +6,7 @@ import {
   TEXT_FIRST_TOOLS,
   TURN_ENDING_TOOLS,
   isFinalized,
+  shouldHoldConfirmViewing,
   textBeforeTurnEndingTool,
   withTextAlreadySent,
 } from "../src/agent/turn-ending";
@@ -115,5 +116,46 @@ describe("TURN_ENDING_TOOLS stays in step with the handlers", () => {
       if (/_finalized: true|sendPickerTemplate\(ctx|staticPicker\(/.test(block)) found.add(name);
     }
     expect([...found].sort()).toEqual([...TURN_ENDING_TOOLS].sort());
+  });
+});
+
+describe("shouldHoldConfirmViewing", () => {
+  const base = {
+    toolName: "confirm_viewing",
+    hasLeadText: false,
+    toolsCalledThisTurn: ["get_matching_listings"],
+    alreadyFired: false,
+  };
+
+  it("holds the buttons when a search ran this turn and no text goes with them", () => {
+    expect(shouldHoldConfirmViewing(base)).toBe(true);
+  });
+
+  it("holds after semantic search and listing details too", () => {
+    expect(
+      shouldHoldConfirmViewing({ ...base, toolsCalledThisTurn: ["search_listings_semantic"] }),
+    ).toBe(true);
+    expect(
+      shouldHoldConfirmViewing({ ...base, toolsCalledThisTurn: ["get_listing_details"] }),
+    ).toBe(true);
+  });
+
+  it("lets the buttons through when text goes with them", () => {
+    expect(shouldHoldConfirmViewing({ ...base, hasLeadText: true })).toBe(false);
+  });
+
+  it("lets them through when nothing was looked up this turn (lead already saw the listing)", () => {
+    expect(shouldHoldConfirmViewing({ ...base, toolsCalledThisTurn: [] })).toBe(false);
+    expect(shouldHoldConfirmViewing({ ...base, toolsCalledThisTurn: ["mark_qualified"] })).toBe(
+      false,
+    );
+  });
+
+  it("fires at most once per turn, so a stubborn model cannot loop", () => {
+    expect(shouldHoldConfirmViewing({ ...base, alreadyFired: true })).toBe(false);
+  });
+
+  it("never touches other pickers", () => {
+    expect(shouldHoldConfirmViewing({ ...base, toolName: "ask_viewing_date" })).toBe(false);
   });
 });

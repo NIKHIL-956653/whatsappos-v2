@@ -1,0 +1,46 @@
+{
+  "key": "115092c1376e856fd1cb9f5e04b4e6f38caab977d2a48f7821a3646e3b9adaaa",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-12-08T18:22:34.521Z",
+  "response": {
+    "model": "claude-haiku-5-5",
+    "id": "msg_011ChpixsKTxrdzojTquQDYu",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_017SpYhbhTsb3dJAzs9keuEq",
+        "name": "entailment_verdict",
+        "input": {
+          "rationale": "The reply's bedrooms, bathrooms, sqft, price, beach access, full sea and marina view, two parking spaces, and chiller-free claims all match the evidence; the JBR location matches the area field.",
+          "unsupported_claims": []
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1451,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 128,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "key": "78cddbea4efc4e3f5f3880bfc9eec2faabdb2aec2ac42548f0f9c62a2081669a",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-12-08T18:21:46.119Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011ChpiuFeXNbsZg9kYZzAVT",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "विउइंग के लिए बताएँ — हाँ करें, और विकल्प देखें, या किसी एजेंट से बात करें?"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1243,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 24220,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 50,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "key": "f14231b6fd9c371e8f8b49dc82f3f6149817ede1ff5ae5008a4782eb09fc2aec",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-12-08T18:19:54.481Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011ChpikxFHxxFUVFTjSyk9X",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "تود حجز معاينة لـ Marina Gate 2؟ أم تريد أن أريك الخيار الآخر (Marina Gate 1) للمقارنة؟"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1190,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 21308,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 54,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

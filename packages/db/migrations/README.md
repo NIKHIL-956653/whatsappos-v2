@@ -2,7 +2,7 @@
 
 These SQL files are applied to Supabase Postgres in numerical order via the
 Supabase MCP `apply_migration` tool. The V2 dev database (`whatsappos-v2`,
-ap-south-1) has `0000`–`0021` applied and the demo brokerage seeded (`0022` pending).
+ap-south-1) has `0000`–`0022` applied and the demo brokerage seeded.
 
 ## Files
 

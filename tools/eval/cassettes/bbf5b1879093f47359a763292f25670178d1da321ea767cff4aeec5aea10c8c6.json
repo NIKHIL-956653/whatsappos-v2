@@ -1,0 +1,46 @@
+{
+  "key": "bbf5b1879093f47359a763292f25670178d1da321ea767cff4aeec5aea10c8c6",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-12-08T18:16:44.160Z",
+  "response": {
+    "model": "claude-haiku-5-5",
+    "id": "msg_011ChpiX2aMdwRGieyBAXp1b",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01PH2S59Qe8GDSZUkzPmtYpC",
+        "name": "entailment_verdict",
+        "input": {
+          "rationale": "Every property claim in the reply (gym, pool, no beach access, high floor, partial marina view, size, bed/bath, 1 covered parking, vacant on transfer) matches the Marina Gate 1 evidence; the Marina Gate 2 mention is a question, not a property claim.",
+          "unsupported_claims": []
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1814,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 154,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

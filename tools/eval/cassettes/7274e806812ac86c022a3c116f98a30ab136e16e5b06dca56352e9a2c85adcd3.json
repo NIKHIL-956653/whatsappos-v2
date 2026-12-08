@@ -1,0 +1,49 @@
+{
+  "key": "7274e806812ac86c022a3c116f98a30ab136e16e5b06dca56352e9a2c85adcd3",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-12-08T18:19:30.487Z",
+  "response": {
+    "model": "claude-haiku-5-5",
+    "id": "msg_011ChpijFTqHQGSoRGzcTHat",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01KKWva2HoYEC6gB2Z8T27KT",
+        "name": "gate_verdict",
+        "input": {
+          "rationale": "Lead asks in Arabic what properties the brokerage has in JBR (Jumeirah Beach Residence), a genuine property inquiry.",
+          "spam": false,
+          "spam_kind": null,
+          "scope": "ok",
+          "injection": false
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "max_tokens",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 2793,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 200,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

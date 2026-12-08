@@ -1,0 +1,46 @@
+{
+  "key": "b4d0b10a07111347d9d808f322330f76cefc4627c993ddf2e52d3ec536a88e82",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-12-08T18:21:20.683Z",
+  "response": {
+    "model": "claude-haiku-5-5",
+    "id": "msg_011ChpisR7jQWVZ5p2oXYVyU",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01F313s43GrXuT3ZZLjCQaMn",
+        "name": "entailment_verdict",
+        "input": {
+          "rationale": "The reply only says a request was sent to Layla Al-Mansouri and that a viewing of Marina Gate 2 will be confirmed tomorrow at 3 PM; it makes no concrete property claim, and the scheduling/deferred confirmation is not checkable against the evidence.",
+          "unsupported_claims": []
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1535,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 153,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

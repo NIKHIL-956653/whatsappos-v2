@@ -1,0 +1,49 @@
+{
+  "key": "f4782e0505ea06579d5c158d708f03f7e08bad97d2b009599da8cc952ead32c5",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-12-08T18:18:47.540Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011ChpiftvUuqbs52zD2wVWq",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "I need to pull the listing details first to get the correct ID. One moment."
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01Ko8986R9Vk5gw9CYEjX3yC",
+        "name": "get_matching_listings",
+        "input": {
+          "transaction": "sale",
+          "area": "Dubai Marina",
+          "bedrooms": "2",
+          "budget_max": 3000000
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 775,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 13864,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 130,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

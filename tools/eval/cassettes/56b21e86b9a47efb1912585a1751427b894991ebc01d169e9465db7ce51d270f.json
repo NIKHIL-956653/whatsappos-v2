@@ -1,0 +1,50 @@
+{
+  "key": "56b21e86b9a47efb1912585a1751427b894991ebc01d169e9465db7ce51d270f",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-12-08T18:17:20.451Z",
+  "response": {
+    "model": "claude-haiku-5-5",
+    "id": "msg_011ChpiZgMmNYezS9AMuCuRn",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01EQgdbJ9YeYR1jJtZeNhtAW",
+        "name": "gate_verdict",
+        "input": {
+          "rationale": "Genuine lead stating property preferences: 2-bedroom in Dubai Marina, budget around AED 2.5M, cash purchase.",
+          "spam": false,
+          "spam_kind": null,
+          "scope": "ok",
+          "injection": false,
+          "deletion_request": false
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "max_tokens",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 2826,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 200,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

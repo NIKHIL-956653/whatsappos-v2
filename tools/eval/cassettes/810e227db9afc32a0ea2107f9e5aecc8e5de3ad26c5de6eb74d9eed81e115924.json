@@ -1,0 +1,35 @@
+{
+  "key": "810e227db9afc32a0ea2107f9e5aecc8e5de3ad26c5de6eb74d9eed81e115924",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-12-08T18:19:36.068Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011ChpijWQkfTcbw4fXTvr3A",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "ما عندنا غرفتي نوم للبيع في JBR ضمن 3,000,000 درهم حالياً.\n\nعندنا *Bahar* في JBR لكنه 3 غرف نوم بـ 4,200,000 درهم — خارج معاييرك.\n\nتحب ترجع لخياري المارينا، أو نبحث في منطقة ثانية؟"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 935,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 21308,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 128,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

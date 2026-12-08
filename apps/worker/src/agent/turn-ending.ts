@@ -72,6 +72,42 @@ export function textBeforeTurnEndingTool(
   return text.length > 0 ? text : null;
 }
 
+/** Tools that put listing facts (name, price, size) in front of the model. */
+export const LISTING_LOOKUP_TOOLS: ReadonlySet<string> = new Set([
+  "get_matching_listings",
+  "search_listings_semantic",
+  "get_listing_details",
+]);
+
+/** What confirm_viewing returns, unsent, when the guard below holds it back. */
+export const STATE_LISTING_FIRST = {
+  error: "state_listing_first",
+  message:
+    "Not sent. The buttons show only the listing name, never its price or size. Write the listing's name, price and size exactly as the search returned them, in the text of your reply, and call confirm_viewing again in that same reply.",
+} as const;
+
+/**
+ * True when confirm_viewing must be held back: the model looked listings up
+ * this turn and is about to send the viewing buttons with no text at all, so
+ * the lead would get "Want a viewing?" without ever seeing the price or size.
+ * Found in the Sonnet 5.5 Arabic run (JBR case: search → buttons, no text).
+ * A prompt rule made it rarer, not impossible; this makes it impossible.
+ * Fires at most once per turn — `alreadyFired` stops a retry loop.
+ */
+export function shouldHoldConfirmViewing(args: {
+  toolName: string;
+  hasLeadText: boolean;
+  toolsCalledThisTurn: ReadonlyArray<string>;
+  alreadyFired: boolean;
+}): boolean {
+  return (
+    args.toolName === "confirm_viewing" &&
+    !args.hasLeadText &&
+    !args.alreadyFired &&
+    args.toolsCalledThisTurn.some((t) => LISTING_LOOKUP_TOOLS.has(t))
+  );
+}
+
 /** True when a tool result ended the turn (the handler already sent the lead something). */
 export function isFinalized(out: unknown): boolean {
   return (

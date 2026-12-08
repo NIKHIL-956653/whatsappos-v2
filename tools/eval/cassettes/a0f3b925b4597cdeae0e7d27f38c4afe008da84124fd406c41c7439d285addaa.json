@@ -1,0 +1,35 @@
+{
+  "key": "a0f3b925b4597cdeae0e7d27f38c4afe008da84124fd406c41c7439d285addaa",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-12-08T18:18:15.087Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011ChpidUKpq6TEfi7G1V1p6",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "Two options in Dubai Marina, both within your budget:\n\n1. *Marina Gate 1* — {{listing:DSR-MG1-2BR-001:bedrooms}} bed, {{listing:DSR-MG1-2BR-001:bathrooms}} bath, {{listing:DSR-MG1-2BR-001:sqft}}, partial marina view. {{listing:DSR-MG1-2BR-001:price}}. Vacant on transfer.\n\n2. *Marina Gate 2* — {{listing:DSR-MG2-2BR-002:bedrooms}} bed, {{listing:DSR-MG2-2BR-002:bathrooms}} bath, {{listing:DSR-MG2-2BR-002:sqft}}, full sea view, upgraded finishes. {{listing:DSR-MG2-2BR-002:price}}.\n\nWhich one interests you more?"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 907,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 13864,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 212,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "key": "754b0f6bd9812ab8dee3a428ecbda814a13801fbb5c3942be34900781a329b61",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-12-08T18:24:15.997Z",
+  "response": {
+    "model": "claude-haiku-5-5",
+    "id": "msg_011Chpj6JRX5AGmnwn9KPNfG",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_019CYC7qVcfcwmwMbnkk9Be2",
+        "name": "entailment_verdict",
+        "input": {
+          "rationale": "The reply's Marina Gate 1 facts (2 bed, 2.5 bath, 1280 sqft, partial marina view, price, gym/pool/concierge true, no beach access) match the evidence; the claims about a marina walkway, and recommending Bahar in JBR, are not property facts about the listed unit that the evidence contradicts.",
+          "unsupported_claims": [
+            "Marina के किनारे walkway ज़रूर है (a walkway along the marina)",
+            "JBR में Bahar beachfront है (Bahar in JBR is beachfront)"
+          ]
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1965,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 232,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

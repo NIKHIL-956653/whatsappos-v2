@@ -1,0 +1,35 @@
+{
+  "key": "474854ae30fd869ca47cd7e08b6d085f29f4f746ef208c585c1261c60dcc788f",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-12-08T18:18:27.714Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011ChpieGRjdfKeba8dMpohz",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "Two listings tick the sea-view + two-parking boxes within your 2BR, cash, AED 3M budget:\n\n1. *{{listing:DSR-MG2-2BR-002:name}}* — {{listing:DSR-MG2-2BR-002:bedrooms}} bed, {{listing:DSR-MG2-2BR-002:bathrooms}} bath, {{listing:DSR-MG2-2BR-002:sqft}}, full sea view, two covered parking spots, upgraded finishes, ready to move in. {{listing:DSR-MG2-2BR-002:price}}.\n\n2. *{{listing:DSR-BAHAR-3BR-003:name}}* — {{listing:DSR-BAHAR-3BR-003:bedrooms}} bed, {{listing:DSR-BAHAR-3BR-003:bathrooms}} bath, {{listing:DSR-BAHAR-3BR-003:sqft}}, direct beach access, full sea and Marina view, two parking spaces, chiller free. {{listing:DSR-BAHAR-3BR-003:price}}.\n\nThe Bahar is 3BR, so it's larger than you specified — and above the AED 3M mark. Marina Gate 2 is the closer match on bedrooms and budget.\n\nWhich one would you like to see?"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1346,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 13864,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 318,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

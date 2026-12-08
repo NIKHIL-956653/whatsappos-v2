@@ -1,0 +1,35 @@
+{
+  "key": "7de7cc1a81161230f455c6978d2d008e91181ed018ff46c86fb6c776f535714a",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-12-08T18:25:15.620Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011ChpjAVBnH3NNTzg6oQbk9",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "Two listings match your criteria of full sea view and two parking spots:\n\n1. *{{listing:DSR-MG2-2BR-002:name}}* — {{listing:DSR-MG2-2BR-002:bedrooms}} bed, {{listing:DSR-MG2-2BR-002:bathrooms}} bath, {{listing:DSR-MG2-2BR-002:sqft}}, full sea view, two covered parking spots, upgraded finishes, ready to move in. {{listing:DSR-MG2-2BR-002:price}}.\n\n2. *{{listing:DSR-BAHAR-3BR-003:name}}* — {{listing:DSR-BAHAR-3BR-003:bedrooms}} bed, {{listing:DSR-BAHAR-3BR-003:bathrooms}} bath, {{listing:DSR-BAHAR-3BR-003:sqft}}, full sea and Marina view, direct beach access, two parking spaces, chiller free. {{listing:DSR-BAHAR-3BR-003:price}}.\n\nThe Bahar is a 3-bedroom, so slightly larger than your stated preference, but it ticks every other box. Which one would you like to take a closer look at?"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1346,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 13864,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 293,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

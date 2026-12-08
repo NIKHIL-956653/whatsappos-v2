@@ -1,0 +1,51 @@
+{
+  "key": "9191947a0afc27196addac9125b0d13bce6cd72e30e0f7ba7454ec784bf7b603",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-12-08T18:17:46.853Z",
+  "response": {
+    "model": "claude-haiku-5-5",
+    "id": "msg_011ChpibccbDL9NYfbFPXvb9",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_014pytMwwZEcPvE9P3j9An3Q",
+        "name": "gate_verdict",
+        "input": {
+          "rationale": "Genuine property inquiry from a lead looking for a Dubai property.",
+          "spam": false,
+          "spam_kind": null,
+          "scope": "ok",
+          "injection": false,
+          "deletion_request": false,
+          "opt_out": false
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 2794,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 197,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "key": "c2be47ed06f1a567aacb13098a7d27225c8cb71efcb5e2847645d0f4ae04706f",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-12-08T18:22:19.640Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011ChpiwkK1KhSqYm66RWoe6",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "खरीदना, किराया, या ऑफ-प्लान — कौन-सा विकल्प सही है आपके लिए?"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 681,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 24220,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 46,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

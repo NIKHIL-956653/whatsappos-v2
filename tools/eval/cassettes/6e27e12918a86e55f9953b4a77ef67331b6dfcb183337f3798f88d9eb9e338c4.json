@@ -1,0 +1,44 @@
+{
+  "key": "6e27e12918a86e55f9953b4a77ef67331b6dfcb183337f3798f88d9eb9e338c4",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-12-08T18:17:48.246Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011Chpibj24TwbWvWJqhCjE5",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "Welcome to Dubai Sky Realty. Let's find you something that fits."
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_011twUcHpeBbSLbMPLcMmoeR",
+        "name": "ask_transaction_type",
+        "input": {},
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 445,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 13864,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 55,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "key": "a162f2b60f121558693055544255584aa346140b46c7dafa70d842d4397352c5",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-12-08T18:17:52.213Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011Chpic1yXhf89wSFJp7GTx",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "Which area in Dubai are you looking at?"
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_015DrHzKaUAMYFu8jMnymKZp",
+        "name": "ask_bedrooms",
+        "input": {},
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 501,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 13864,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 47,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

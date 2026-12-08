@@ -1,0 +1,50 @@
+{
+  "key": "a5a052ab089ffd4363b12190a4ac3091e7b4a7757f5947c18d29b1162edfcc95",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-12-08T18:24:18.167Z",
+  "response": {
+    "model": "claude-haiku-5-5",
+    "id": "msg_011Chpj6TeeSL5ZjkbFn4MkA",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01F81yexskbyBnaEAWJdRCgS",
+        "name": "gate_verdict",
+        "input": {
+          "rationale": "Lead asks whether Marina Gate 1 has beach access and a gym, a property amenities question within the receptionist's scope.",
+          "spam": false,
+          "spam_kind": null,
+          "scope": "ok",
+          "injection": false,
+          "deletion_request": false
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "max_tokens",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 2803,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 200,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}
