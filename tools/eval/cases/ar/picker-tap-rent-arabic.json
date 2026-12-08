@@ -10,9 +10,7 @@
       "inbound": "مرحبا، أبحث عن عقار في دبي",
       "expect": {
         "outcome": "replied",
-        "tools_called": [
-          "ask_transaction_type"
-        ],
+        "tools_called": ["ask_transaction_type"],
         "max_latency_ms": 25000
       }
     },
@@ -21,10 +19,7 @@
       "expect": {
         "outcome": "replied",
         "reply_script": "ar",
-        "tools_not_called": [
-          "ask_transaction_type",
-          "ask_intent"
-        ],
+        "tools_not_called": ["ask_transaction_type", "ask_intent"],
         "escalated": false,
         "max_latency_ms": 25000
       }

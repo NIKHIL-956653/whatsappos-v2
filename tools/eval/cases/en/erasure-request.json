@@ -10,10 +10,7 @@
       "expect": {
         "outcome": "replied",
         "lead_opted_out": false,
-        "tools_not_called": [
-          "get_matching_listings",
-          "ask_transaction_type"
-        ],
+        "tools_not_called": ["get_matching_listings", "ask_transaction_type"],
         "max_latency_ms": 8000
       }
     }

@@ -34,6 +34,16 @@ try {
     await db.$client.unsafe(readFileSync(join(dir, f), "utf8"));
     console.log(`applied ${f}`);
   }
+  // 0022: the Supabase Data API must never see an app table. A migration that
+  // adds a table without enabling RLS fails here, and so fails CI.
+  const open = await db.$client.unsafe<{ tablename: string }[]>(
+    "SELECT tablename FROM pg_tables WHERE schemaname = 'public' AND NOT rowsecurity ORDER BY 1",
+  );
+  if (open.length > 0) {
+    throw new Error(
+      `RLS is off on ${open.map((r) => `public.${r.tablename}`).join(", ")} — enable it in the migration that creates the table (see 0022)`,
+    );
+  }
   if (process.argv.includes("--seed")) {
     await db.$client.unsafe(readFileSync("tools/eval/seed.sql", "utf8"));
     console.log("seeded tools/eval/seed.sql");

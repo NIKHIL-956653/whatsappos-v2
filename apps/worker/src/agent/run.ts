@@ -1,6 +1,12 @@
 import type Anthropic from "@anthropic-ai/sdk";
 import { type Database, brokerages, conversations, leads, messages, sql } from "@whatsappos/db";
-import { type AgentContext, type AgentResult, type Language, type Logger, getEnv } from "@whatsappos/shared";
+import {
+  type AgentContext,
+  type AgentResult,
+  type Language,
+  type Logger,
+  getEnv,
+} from "@whatsappos/shared";
 import { callAnthropicWithRetry } from "../lib/anthropic";
 import { writeAudit } from "../lib/audit";
 import { turnNow } from "../lib/clock";
@@ -479,8 +485,8 @@ The lead has not seen the welcome menu. Open your reply with one short line: ide
               afterHoursStamped: false,
             },
             rawLeadText,
-          replyLanguage,
-        );
+            replyLanguage,
+          );
         }
         const leadText = earlyRender.body;
         const early = runPostChecks({
@@ -493,7 +499,15 @@ The lead has not seen the welcome menu. Open your reply with one short line: ide
           log,
         });
         if (!early.ok) {
-          return await blockUngroundedReply(db, log, ctx, messageId, early, leadText, replyLanguage);
+          return await blockUngroundedReply(
+            db,
+            log,
+            ctx,
+            messageId,
+            early,
+            leadText,
+            replyLanguage,
+          );
         }
         await sendWhatsAppTwoPhase(db, {
           conversationId: ctx.conversationId,
@@ -653,8 +667,8 @@ The lead has not seen the welcome menu. Open your reply with one short line: ide
         afterHoursStamped: false,
       },
       finalText,
-          replyLanguage,
-        );
+      replyLanguage,
+    );
   }
   finalText = rendered.body;
 
@@ -683,8 +697,8 @@ The lead has not seen the welcome menu. Open your reply with one short line: ide
           afterHoursStamped: false,
         },
         finalText,
-          replyLanguage,
-        );
+        replyLanguage,
+      );
     }
   }
 

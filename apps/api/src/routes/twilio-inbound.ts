@@ -1,7 +1,10 @@
 import { type Database, conversations, leads, messages, sql } from "@whatsappos/db";
 import { type Logger, getEnv } from "@whatsappos/shared";
 import { handleAgentInbound, resolveAgentByPhone } from "@whatsappos/worker/agent/agent-actions";
+import { matchesStop } from "@whatsappos/worker/agent/keywords";
 import { Hono } from "hono";
+import type { Redis } from "ioredis";
+import { type RateLimitConfig, planInboundDispatch } from "../lib/rate-limit";
 import { verifyTwilioSignature } from "../lib/signature";
 
 /**
@@ -21,10 +24,18 @@ export interface TwilioInboundRouteDeps {
   db: Database;
   log: Logger;
   inboundQueue: InboundQueueAdapter;
+  /** Redis for the webhook rate limits. Absent → no limiting (dev/test). */
+  redis?: Redis;
   /** Override the URL used for signature verification (tests, multi-tunnel). */
   canonicalUrlOverride?: string;
   /** Override the active brokerage; defaults to env.DEMO_BROKERAGE_ID for pilot 1 single-tenant. */
   brokerageId?: string;
+  /** Override per-phone rate limit (tests). */
+  phoneLimits?: RateLimitConfig;
+  /** Override per-brokerage rate limit (tests). */
+  brokerageLimits?: RateLimitConfig;
+  /** Override how long the limiter may take before it is skipped (tests). */
+  rateLimitTimeoutMs?: number;
 }
 
 export function createTwilioInboundRoute(deps: TwilioInboundRouteDeps): Hono {
@@ -159,6 +170,30 @@ export function createTwilioInboundRoute(deps: TwilioInboundRouteDeps): Hono {
           WHERE id = ${conversationId}::uuid`,
     );
 
+    // Phase 8 limits only defer the job — the message is already saved.
+    const dispatch = await planInboundDispatch({
+      redis: deps.redis,
+      log: deps.log,
+      phone: fromPhone,
+      brokerageId,
+      isOptOut: matchesStop(body),
+      debounceMs: DEBOUNCE_MS,
+      phoneLimits: deps.phoneLimits,
+      brokerageLimits: deps.brokerageLimits,
+      timeoutMs: deps.rateLimitTimeoutMs,
+    });
+    if (dispatch.deferredBy) {
+      deps.log.info("twilio inbound deferred by rate limit", {
+        twilio_sid: messageSid,
+        message_id: messageId,
+        conversation_id: conversationId,
+        deferred_by: dispatch.deferredBy,
+        delay_ms: dispatch.delayMs,
+        current: dispatch.current,
+        limit: dispatch.limit,
+      });
+    }
+
     await deps.inboundQueue.add(
       "inbound",
       {
@@ -181,7 +216,7 @@ export function createTwilioInboundRoute(deps: TwilioInboundRouteDeps): Hono {
       },
       {
         jobId: messageId,
-        delay: DEBOUNCE_MS,
+        delay: dispatch.delayMs,
         removeOnComplete: 100,
         removeOnFail: 1000,
       },

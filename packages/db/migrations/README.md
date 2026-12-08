@@ -2,7 +2,7 @@
 
 These SQL files are applied to Supabase Postgres in numerical order via the
 Supabase MCP `apply_migration` tool. The V2 dev database (`whatsappos-v2`,
-ap-south-1) has `0000`–`0021` applied and the demo brokerage seeded.
+ap-south-1) has `0000`–`0021` applied and the demo brokerage seeded (`0022` pending).
 
 ## Files
 
@@ -20,6 +20,7 @@ ap-south-1) has `0000`–`0021` applied and the demo brokerage seeded.
 | `0019_hybrid_retrieval_trgm.sql` | hand-written | GIN trigram indexes on listings title/description/area/building for the trigram leg of Phase 4B hybrid retrieval (vector leg uses the 0001 ivfflat index). |
 | `0020_message_translations.sql` | hand-written | `messages.translations` jsonb — per-message cache for the operator live-translation view (Phase 7): `{"en": "...", "ar": "..."}`. |
 | `0021_audit_log_fk_set_null.sql` | hand-written | `audit_log` target FKs re-created `ON DELETE SET NULL`, matching schema.ts (0000 made them NO ACTION — drift surfaced by the erasure eval cases). |
+| `0022_lock_down_data_api.sql` | hand-written | Closes the Supabase Data API: RLS on every public table (no policies), anon/authenticated grants and defaults revoked, `search_path` pinned on our functions. The app connects as `postgres` (owner, bypasses RLS) and is unaffected. **Every new table must `ENABLE ROW LEVEL SECURITY` in the migration that creates it** — `tools/apply-migrations.ts` fails otherwise. |
 
 ## Re-generating from schema
 

@@ -147,7 +147,15 @@ export const GATE_TOOL: Tool = {
           "The lead explicitly and unambiguously asks to stop receiving messages from us.",
       },
     },
-    required: ["rationale", "spam", "spam_kind", "scope", "injection", "deletion_request", "opt_out"],
+    required: [
+      "rationale",
+      "spam",
+      "spam_kind",
+      "scope",
+      "injection",
+      "deletion_request",
+      "opt_out",
+    ],
   },
 };
 

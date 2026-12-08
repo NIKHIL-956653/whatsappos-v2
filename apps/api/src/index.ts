@@ -4,6 +4,7 @@ import { QUEUE, createLogger, getEnv, redisConnectionFromUrl } from "@whatsappos
 import { Queue } from "bullmq";
 import { Hono } from "hono";
 import { logger as honoLogger } from "hono/logger";
+import IORedis from "ioredis";
 import { dashboardAuth, tenancyGuard } from "./lib/auth-middleware";
 import { createChatRoute } from "./routes/chat";
 import { createDashboardRoute } from "./routes/dashboard";
@@ -54,10 +55,20 @@ function createPortalInboundQueue(): Queue {
   return new Queue(QUEUE.portalInbound, { connection });
 }
 
+/** Client for the webhook rate limits, on the same Upstash instance BullMQ uses. */
+function createRateLimitRedis(): IORedis {
+  return new IORedis(env.REDIS_URL, {
+    maxRetriesPerRequest: 3,
+    enableReadyCheck: true,
+    tls: env.REDIS_URL.startsWith("rediss://") ? {} : undefined,
+  });
+}
+
 export function buildApp(opts: { inboundQueue?: Queue; portalInboundQueue?: Queue } = {}) {
   const inboundQueue = opts.inboundQueue ?? createInboundQueue();
   const portalInboundQueue = opts.portalInboundQueue ?? createPortalInboundQueue();
   const db = createDb({ connectionString: env.DATABASE_URL, max: 4 });
+  const redis = createRateLimitRedis();
 
   const app = new Hono();
   app.use(
@@ -73,6 +84,7 @@ export function buildApp(opts: { inboundQueue?: Queue; portalInboundQueue?: Queu
       db,
       log,
       inboundQueue,
+      redis,
     }),
   );
   app.route(
