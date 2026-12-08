@@ -14,9 +14,7 @@
         "name": "entailment_verdict",
         "input": {
           "rationale": "Reply's property claims for Marina Gate 2 (2 bedrooms, 3 bathrooms, 1,410 sqft, full sea view, two covered parking spots, upgraded finishes, ready to move in) match the evidence; the Marina Gate 1 claim of partial marina view and one parking spot is contradicted, since the evidence says covered parking (count not stated) and no parking_spaces count is given.",
-          "unsupported_claims": [
-            "Marina Gate 1 has only one parking space (\"وموقف واحد\")"
-          ]
+          "unsupported_claims": ["Marina Gate 1 has only one parking space (\"وموقف واحد\")"]
         },
         "caller": {
           "type": "direct"

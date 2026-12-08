@@ -14,9 +14,7 @@
         "name": "entailment_verdict",
         "input": {
           "rationale": "The reply's amenity claims (gym, pool, concierge, no direct beach access) match the amenities field for Marina Gate 1; the JBR walking-distance claim is a location/distance statement not covered by the evidence, but it is a general area claim rather than a property fact the evidence contradicts.",
-          "unsupported_claims": [
-            "JBR beach is within walking distance (about 10-15 minutes)"
-          ]
+          "unsupported_claims": ["JBR beach is within walking distance (about 10-15 minutes)"]
         },
         "caller": {
           "type": "direct"

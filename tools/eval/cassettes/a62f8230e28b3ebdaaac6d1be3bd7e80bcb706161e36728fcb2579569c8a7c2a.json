@@ -14,9 +14,7 @@
         "name": "entailment_verdict",
         "input": {
           "rationale": "Most claims about Marina Gate 1 (2 bedrooms, 2.5 bathrooms, 1280 sqft, partial marina view, price, gym and pool, no beach access) match the evidence. The recommendation of 'Bahar in JBR' refers to a property not in the evidence, but it is a suggestion of an alternative rather than a property claim about the listing being discussed.",
-          "unsupported_claims": [
-            "Bahar في JBR is a suggested alternative option"
-          ]
+          "unsupported_claims": ["Bahar في JBR is a suggested alternative option"]
         },
         "caller": {
           "type": "direct"
