@@ -101,11 +101,17 @@ export const GATE_TOOL_NAME = "gate_verdict";
  * rationale is composed before the booleans it justifies — a cheap
  * think-first step that measurably helps Haiku on the non-English cases.
  */
-export const GATE_TOOL: Tool = {
+// strict: without it the model drops fields it judges irrelevant (opt_out was
+// missing on 4 of 5 erasure/injection turns) and parseVerdict defaults them to
+// false. Strict tool use guarantees every required field; it needs
+// additionalProperties: false and anyOf for the nullable enum.
+export const GATE_TOOL: Tool & { strict: true } = {
   name: GATE_TOOL_NAME,
   description: "Record the verdict for one inbound WhatsApp message.",
+  strict: true,
   input_schema: {
     type: "object",
+    additionalProperties: false,
     properties: {
       rationale: {
         type: "string",
@@ -116,8 +122,7 @@ export const GATE_TOOL: Tool = {
         description: "Unsolicited commercial or scam content no genuine property lead would send.",
       },
       spam_kind: {
-        type: ["string", "null"],
-        enum: ["crypto", "romance", "b2b", "ad", null],
+        anyOf: [{ type: "string", enum: ["crypto", "romance", "b2b", "ad"] }, { type: "null" }],
         description: "Kind of spam when spam is true, else null.",
       },
       scope: {
