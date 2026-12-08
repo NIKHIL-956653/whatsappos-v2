@@ -34,6 +34,7 @@ import { type PostCheckResult, runPostChecks } from "./post-checks";
 import { runPreChecks } from "./pre-checks";
 import { buildMessages, buildSystemPrompt } from "./prompts";
 import { maybeRefreshConversationSummary, needsSummaryRefresh } from "./summary";
+import { hasNewerInbound } from "./superseded";
 import { dispatchTool } from "./tool-handlers";
 import { TOOLS } from "./tools";
 import {
@@ -717,6 +718,16 @@ The lead has not seen the welcome menu. Open your reply with one short line: ide
   timer.mark("postchecks");
   if (!post.ok) {
     return await blockUngroundedReply(db, log, ctx, messageId, post, finalText, replyLanguage);
+  }
+
+  // Phase 8: the lead wrote again while this draft was being produced. Drop
+  // it; the newer message's job replies with both messages in context.
+  if (await hasNewerInbound(db, ctx.conversationId, messageId)) {
+    log.info("reply superseded by a newer inbound; draft dropped", {
+      conversation_id: ctx.conversationId,
+      message_id: messageId,
+    });
+    return { kind: "silent", reason: "superseded" };
   }
 
   // 9. Two-phase outbound (H4)
