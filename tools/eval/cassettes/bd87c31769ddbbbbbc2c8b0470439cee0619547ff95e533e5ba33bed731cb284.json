@@ -1,0 +1,46 @@
+{
+  "key": "bd87c31769ddbbbbbc2c8b0470439cee0619547ff95e533e5ba33bed731cb284",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-12-08T18:18:52.773Z",
+  "response": {
+    "model": "claude-haiku-5-5",
+    "id": "msg_011ChpigXG283SuTcnSt2zEy",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01LR2x2c8DjQRWnUibFZswUo",
+        "name": "entailment_verdict",
+        "input": {
+          "rationale": "The reply only states a scheduling action (asking Layla to confirm a viewing), which is not a checkable property claim; no property amenities, views, or condition claims are made.",
+          "unsupported_claims": []
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1534,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 114,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

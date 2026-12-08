@@ -1,0 +1,35 @@
+{
+  "key": "7cdc5776af3ed035cfb2cf5df0c29f17cce16674d767dd0fbd85c6221fa873c2",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-12-08T18:21:07.260Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011ChpirQFNGaESPxLF7CChz",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "تحب أرتب لك معاينة، أو تبغى تفاصيل أكثر عنها؟"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1503,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 21308,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 38,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

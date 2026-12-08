@@ -1,0 +1,35 @@
+{
+  "key": "908ff85790b1129259840d29158fbb3b5c91c93b77139237d043064004997dbb",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-12-08T18:17:49.194Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011ChpibpzjK2ucgEoB4YDQo",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "Are you looking to buy a ready property, rent a place, or explore an off-plan project?"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 526,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 13864,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 24,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

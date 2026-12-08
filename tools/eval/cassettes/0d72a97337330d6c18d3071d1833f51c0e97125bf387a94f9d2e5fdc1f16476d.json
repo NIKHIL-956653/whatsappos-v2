@@ -1,0 +1,44 @@
+{
+  "key": "0d72a97337330d6c18d3071d1833f51c0e97125bf387a94f9d2e5fdc1f16476d",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-12-08T18:20:27.391Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011ChpioQJ1VhezAnCLFtgEh",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "مرحباً. يسعدني مساعدتك في إيجاد العقار المناسب."
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01LyTGWbR7E7LjFmi8DbiZgm",
+        "name": "ask_transaction_type",
+        "input": {},
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 518,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 21308,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 70,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

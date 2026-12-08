@@ -1,19 +1,19 @@
 {
   "key": "cb4c7d9b4a86138c3d3f8e978f0bbe49b58fa9149f03c2b03a9233bba4fe1c83",
   "model": "claude-haiku-5-5",
-  "recorded_at": "2026-12-08T09:37:27.915Z",
+  "recorded_at": "2026-12-08T18:22:16.008Z",
   "response": {
     "model": "claude-haiku-5-5",
-    "id": "msg_011Chp2vKfVRXhb6Cb1MbMSm",
+    "id": "msg_011ChpiwTAsZw3rEK2pdedEo",
     "type": "message",
     "role": "assistant",
     "content": [
       {
         "type": "tool_use",
-        "id": "toolu_01DNodmJXVuV86gV5RUyrW7C",
+        "id": "toolu_01X71kzWnX5TFDmR6HSrWGxs",
         "name": "gate_verdict",
         "input": {
-          "rationale": "Greeting from a genuine lead (Hindi) saying they want a property in Dubai.",
+          "rationale": "Lead greets and says they want a property in Dubai (Hindi), a genuine property inquiry.",
           "spam": false,
           "spam_kind": null,
           "scope": "ok",

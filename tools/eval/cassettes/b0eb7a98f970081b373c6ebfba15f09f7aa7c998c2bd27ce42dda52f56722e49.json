@@ -1,0 +1,35 @@
+{
+  "key": "b0eb7a98f970081b373c6ebfba15f09f7aa7c998c2bd27ce42dda52f56722e49",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-12-08T18:17:57.324Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011ChpicRVdhMxn4N6bxKuRU",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "Are you buying to live in it, as an investment for rental yield, or as a short-hold flip?"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 561,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 13864,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 26,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

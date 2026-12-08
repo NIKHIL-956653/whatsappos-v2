@@ -1,0 +1,46 @@
+{
+  "key": "608829a3ab7fe833f91a5193bab930ea2bca719f906146d9672c00c854d49d4b",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-12-08T18:18:16.063Z",
+  "response": {
+    "model": "claude-haiku-5-5",
+    "id": "msg_011ChpidoobRiThRwwtHVqX2",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01NZnXY9rAZkmcrdkzbJRStU",
+        "name": "entailment_verdict",
+        "input": {
+          "rationale": "All listed property facts (bedrooms, bathrooms, sqft, prices, partial marina view, full sea view, upgraded finishes, vacant on transfer) match the evidence; \"within your budget\" is a budget claim not about a checkable property fact and the question is a permitted question.",
+          "unsupported_claims": []
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1615,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 151,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

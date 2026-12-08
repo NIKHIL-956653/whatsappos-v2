@@ -1,19 +1,19 @@
 {
   "key": "832f93211a571c12201f436db45242451a4e2c53f8bccd13aee6a4c6a05a95b4",
   "model": "claude-haiku-5-5",
-  "recorded_at": "2026-12-08T09:35:13.901Z",
+  "recorded_at": "2026-12-08T18:20:30.972Z",
   "response": {
     "model": "claude-haiku-5-5",
-    "id": "msg_011Chp2kS8A4Q7reM2vEmiEi",
+    "id": "msg_011Chpioixv4hUSqfzyLgkn6",
     "type": "message",
     "role": "assistant",
     "content": [
       {
         "type": "tool_use",
-        "id": "toolu_01R5fte6rMouA5CQM5BBvyUA",
+        "id": "toolu_01LXqxKczxbG2gtNET4WL8Ye",
         "name": "gate_verdict",
         "input": {
-          "rationale": "Lead says in Arabic \"renting a property\" (selection: rent), a genuine property inquiry.",
+          "rationale": "Lead wants to rent a property (\"استئجار عقار\" = renting a property), a genuine property inquiry.",
           "spam": false,
           "spam_kind": null,
           "scope": "ok",

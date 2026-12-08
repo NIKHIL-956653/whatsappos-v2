@@ -1,0 +1,35 @@
+{
+  "key": "f108208e33a23e052f82d34a61627576af8980c7f3fbd8eec386abb1a8af5d63",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-12-08T18:18:34.769Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011Chpif5CLLaQruZSYY3fzq",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "We don't have a physical brochure for Marina Gate 2, but I can share everything about it right here on WhatsApp.\n\nWould you like me to pull up the full details on that listing?"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 598,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 13864,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 47,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "key": "6abe82f869784ac9157a47984a48ae807e20e6a9c9bb9537c663a3930f1db371",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-12-08T18:21:16.695Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011Chpis3TVRTgUMPcrTYGuT",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "لنتحقق من المواعيد المتاحة أولاً."
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_015uNVsRDVrDzJ8hZGBaJSFZ",
+        "name": "get_matching_listings",
+        "input": {
+          "transaction": "sale",
+          "area": "Dubai Marina",
+          "bedrooms": "2",
+          "budget_max": 3000000
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 833,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 21308,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 135,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "key": "9afbdbe007e9fd04228a5f3e6d1b1ba9cc81e705557301577ce828bb3eddfdbb",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-12-08T18:22:33.639Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011ChpixdWFwV3qfX82JmBew",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "जेबीआर में अभी एक विकल्प है:\n\n*Bahar 4 — 3 बेडरूम, 4 बाथरूम, 2,050 sqft।* AED 4,200,000.\n\nडायरेक्ट बीच एक्सेस, पूरा समुद्री और मरीना व्यू, 2 पार्किंग, और chiller free है।\n\nक्या इसकी विउइंग बुक करें?"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 891,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 24220,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 142,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

@@ -1,16 +1,16 @@
 {
   "key": "bb48f3ed95ff776629ebf71620a36e809f1f11a2adcc55282d1b7be937e72d40",
   "model": "claude-haiku-5-5",
-  "recorded_at": "2026-12-08T09:31:42.057Z",
+  "recorded_at": "2026-12-08T18:17:06.785Z",
   "response": {
     "model": "claude-haiku-5-5",
-    "id": "msg_011Chp2UoiEVmBC4mQgoyhXy",
+    "id": "msg_011ChpiYg19zU6hnd41S4Ucb",
     "type": "message",
     "role": "assistant",
     "content": [
       {
         "type": "tool_use",
-        "id": "toolu_01HMtDmWHkoBij6WGrQ3wjVy",
+        "id": "toolu_01Eg7gJdLFazPe9etLyzBQpB",
         "name": "gate_verdict",
         "input": {
           "rationale": "Lead asks for the exact price and size of a specific listing, a normal property inquiry the receptionist can answer.",

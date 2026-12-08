@@ -1,19 +1,19 @@
 {
   "key": "27fc2a63329209bb72744784ba6470396d3a5fce1d4589d8182b688423ecc25e",
   "model": "claude-haiku-5-5",
-  "recorded_at": "2026-12-08T09:36:54.219Z",
+  "recorded_at": "2026-12-08T18:21:48.404Z",
   "response": {
     "model": "claude-haiku-5-5",
-    "id": "msg_011Chp2sqQKjJa1dyQz3uvpF",
+    "id": "msg_011ChpiuRAmSED23bqSqRm1Y",
     "type": "message",
     "role": "assistant",
     "content": [
       {
         "type": "tool_use",
-        "id": "toolu_01DnDavi3pJjR3aay2QQJ7B7",
+        "id": "toolu_01CAi92U88d45WQLkduNxGNz",
         "name": "gate_verdict",
         "input": {
-          "rationale": "The lead (in Hindi) asks to speak with a human; not spam, injection, deletion, or opt-out.",
+          "rationale": "Lead (in Hindi) asks to speak with a human agent; not spam, injection, or opt-out.",
           "spam": false,
           "spam_kind": null,
           "scope": "ok",

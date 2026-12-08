@@ -1,19 +1,19 @@
 {
   "key": "7972aa13689dc9acd0d77ee5e202738224d9e91ed8c6d737219190c5ece0693b",
   "model": "claude-haiku-5-5",
-  "recorded_at": "2026-12-08T09:35:19.726Z",
+  "recorded_at": "2026-12-08T18:20:34.431Z",
   "response": {
     "model": "claude-haiku-5-5",
-    "id": "msg_011Chp2kr8HUPaYWrRqcbjzS",
+    "id": "msg_011ChpioyqdGyicFbyqUw91k",
     "type": "message",
     "role": "assistant",
     "content": [
       {
         "type": "tool_use",
-        "id": "toolu_0133wbKZvCvmA773ENZbhdTy",
+        "id": "toolu_01ACXQt5dT43gcyDPhX6CzLs",
         "name": "gate_verdict",
         "input": {
-          "rationale": "Genuine buyer asking for a 2-bedroom flat in Dubai Marina around AED 2M, ready to buy within two months.",
+          "rationale": "Genuine property lead stating a 2-bedroom Marina apartment search, budget around AED 2M, and a two-month buying timeline.",
           "spam": false,
           "spam_kind": null,
           "scope": "ok",

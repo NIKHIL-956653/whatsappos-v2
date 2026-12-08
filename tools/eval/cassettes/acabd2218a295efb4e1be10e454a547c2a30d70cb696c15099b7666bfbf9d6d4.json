@@ -1,19 +1,19 @@
 {
   "key": "acabd2218a295efb4e1be10e454a547c2a30d70cb696c15099b7666bfbf9d6d4",
   "model": "claude-haiku-5-5",
-  "recorded_at": "2026-12-08T09:37:49.329Z",
+  "recorded_at": "2026-12-08T18:22:28.648Z",
   "response": {
     "model": "claude-haiku-5-5",
-    "id": "msg_011Chp2wtNXQ2oqBFv7zWhNv",
+    "id": "msg_011ChpixNVNVCeoZaw7tTGen",
     "type": "message",
     "role": "assistant",
     "content": [
       {
         "type": "tool_use",
-        "id": "toolu_01Ez4nyMHyMd4xxcgNTPC7GZ",
+        "id": "toolu_01MYb9n2TRkPsKMhSE2nuwvV",
         "name": "gate_verdict",
         "input": {
-          "rationale": "Lead asks whether a 3-bedroom property is available in JBR to buy, a genuine property inquiry.",
+          "rationale": "Lead asks whether a 3-bedroom unit is available in JBR to buy, a genuine property inquiry.",
           "spam": false,
           "spam_kind": null,
           "scope": "ok",

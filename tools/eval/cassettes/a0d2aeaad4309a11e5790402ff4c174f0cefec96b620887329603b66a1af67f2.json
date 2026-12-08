@@ -1,0 +1,44 @@
+{
+  "key": "a0d2aeaad4309a11e5790402ff4c174f0cefec96b620887329603b66a1af67f2",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-12-08T18:18:32.236Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011Chpiew3wjGR9hdpStfggT",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "Let me pull up our brokerage info for you."
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01YWXBnPHsr7fD2SGmqKfgNt",
+        "name": "get_brokerage_info",
+        "input": {},
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 486,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 13864,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 53,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

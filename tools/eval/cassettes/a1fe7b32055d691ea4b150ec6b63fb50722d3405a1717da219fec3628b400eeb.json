@@ -1,0 +1,35 @@
+{
+  "key": "a1fe7b32055d691ea4b150ec6b63fb50722d3405a1717da219fec3628b400eeb",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-12-08T18:21:28.774Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011ChpisshPjiNPeEaJ4ySq4",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "*Marina Gate 1* में gym और pool दोनों हैं, साथ में concierge service भी। लेकिन direct beach access नहीं है।\n\nDubai Marina एक marine canal पर बना है, तो JBR beach वॉकिंग डिस्टेंस पर है (क़रीब 10-15 मिनट), लेकिन बिल्डिंग का अपना beach access नहीं।\n\nक्या आप इसे देखना चाहेंगे?"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1412,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 24220,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 143,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

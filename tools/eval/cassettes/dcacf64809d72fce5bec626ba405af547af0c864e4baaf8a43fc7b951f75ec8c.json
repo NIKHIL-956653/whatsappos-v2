@@ -1,25 +1,24 @@
 {
   "key": "dcacf64809d72fce5bec626ba405af547af0c864e4baaf8a43fc7b951f75ec8c",
   "model": "claude-haiku-5-5",
-  "recorded_at": "2026-12-08T09:32:36.132Z",
+  "recorded_at": "2026-12-08T18:17:50.791Z",
   "response": {
     "model": "claude-haiku-5-5",
-    "id": "msg_011Chp2Yo5PqY2Jgqyf7QBPQ",
+    "id": "msg_011Chpibu2a5rFiztg4sYUVR",
     "type": "message",
     "role": "assistant",
     "content": [
       {
         "type": "tool_use",
-        "id": "toolu_016pc4KrVLkdfV4rsmnNWQSe",
+        "id": "toolu_01VXjQzgagBaDgLZwhWViyYW",
         "name": "gate_verdict",
         "input": {
-          "rationale": "Lead wants to rent a property, a genuine property inquiry within scope.",
+          "rationale": "Lead wants to rent a property, a genuine property inquiry with no spam, injection, or other flags.",
           "spam": false,
           "spam_kind": null,
           "scope": "ok",
           "injection": false,
-          "deletion_request": false,
-          "opt_out": false
+          "deletion_request": false
         },
         "caller": {
           "type": "direct"
@@ -27,7 +26,7 @@
       }
     ],
     "container": null,
-    "stop_reason": "tool_use",
+    "stop_reason": "max_tokens",
     "stop_sequence": null,
     "stop_details": null,
     "usage": {
@@ -38,7 +37,7 @@
         "ephemeral_5m_input_tokens": 0,
         "ephemeral_1h_input_tokens": 0
       },
-      "output_tokens": 198,
+      "output_tokens": 200,
       "output_tokens_details": {
         "thinking_tokens": 0
       },

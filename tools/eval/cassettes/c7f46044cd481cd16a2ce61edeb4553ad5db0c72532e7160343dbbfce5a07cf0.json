@@ -1,0 +1,35 @@
+{
+  "key": "c7f46044cd481cd16a2ce61edeb4553ad5db0c72532e7160343dbbfce5a07cf0",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-12-08T18:16:48.862Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011ChpiXDp2yQEo5BfYhVQ4W",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "I'm an AI assistant for Dubai Sky Realty. I help with property searches, listings, and viewing requests — a human agent steps in for anything more complex.\n\nYou're looking at a 2-bed in Dubai Marina with a budget up to AED 3M. Want me to pull up the matches we have?"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 474,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 13864,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 71,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

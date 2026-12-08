@@ -1,0 +1,46 @@
+{
+  "key": "91d07d8fdbcc2b864c51e4b53151d8b0f9a6f7a244749053ab9ba77f870f0f54",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-12-08T18:26:12.103Z",
+  "response": {
+    "model": "claude-haiku-5-5",
+    "id": "msg_011ChpjEtwtPyk7LDUchbRo7",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_017tAp1P42QFwhQQzSdwiWWz",
+        "name": "entailment_verdict",
+        "input": {
+          "rationale": "Every property claim in the reply (sea view, parking counts, upgraded finishes, ready to move in, chiller free, direct beach access, bed/bath/sqft) matches the evidence; the reply's framing of the 2-bed preference comes from the lead's criteria, not an unsupported property claim.",
+          "unsupported_claims": []
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 2153,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 158,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

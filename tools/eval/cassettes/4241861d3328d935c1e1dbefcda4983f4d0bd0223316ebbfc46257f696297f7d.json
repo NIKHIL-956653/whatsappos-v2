@@ -1,0 +1,46 @@
+{
+  "key": "4241861d3328d935c1e1dbefcda4983f4d0bd0223316ebbfc46257f696297f7d",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-12-08T18:26:34.925Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011ChpjGE4cc8dAXyXyQ5vNZ",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "اللي يناسبك هو *Marina Gate 2* في دبي مارينا — الوحيدة عندنا بإطلالة بحرية كاملة وموقفين مغطّيين.\n\nالتفاصيل:\n*Marina Gate 2 — غرفتي نوم*\n{{listing:DSR-MG2-2BR-002:price}} | {{listing:DSR-MG2-2BR-002:sqft}} | {{listing:DSR-MG2-2BR-002:bathrooms}} حمامات\nإطلالة بحرية كاملة، تشطيبات مطوّرة، موقفان مغطّيان، جاهزة للسكن فوراً.\n\nتحب ترتّب معاينة؟"
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_012F6NzdWFF5tQ562kAoNDt9",
+        "name": "confirm_viewing",
+        "input": {
+          "listing_name": "Marina Gate 2 — 2 Bedroom (Sea View)"
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1277,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 21308,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 283,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

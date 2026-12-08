@@ -1,0 +1,35 @@
+{
+  "key": "fa59144f5e8b6c7755732dc92e1f09d30a025dea6676dd141f9080b450a10583",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-12-08T18:20:08.978Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011Chpin5fJyxY19JiP5ttLW",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "هل تبحث عن شراء عقار جاهز، إيجار، أو مشروع على الخارطة؟"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 657,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 13864,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 41,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

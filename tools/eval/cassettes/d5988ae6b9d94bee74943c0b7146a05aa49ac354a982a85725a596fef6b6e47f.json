@@ -1,0 +1,35 @@
+{
+  "key": "d5988ae6b9d94bee74943c0b7146a05aa49ac354a982a85725a596fef6b6e47f",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-12-08T18:17:53.217Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011Chpic7vhsZjJBxohcG7Gi",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "How many bedrooms do you need? (Studio / 1BR / 2BR / 3BR / 4BR / 5+)"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 574,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 13864,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 34,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

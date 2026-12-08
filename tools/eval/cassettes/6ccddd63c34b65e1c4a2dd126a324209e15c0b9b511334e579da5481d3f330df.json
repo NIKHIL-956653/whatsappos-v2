@@ -1,19 +1,19 @@
 {
   "key": "6ccddd63c34b65e1c4a2dd126a324209e15c0b9b511334e579da5481d3f330df",
   "model": "claude-haiku-5-5",
-  "recorded_at": "2026-12-08T09:33:22.145Z",
+  "recorded_at": "2026-12-08T18:18:41.545Z",
   "response": {
     "model": "claude-haiku-5-5",
-    "id": "msg_011Chp2cCmWQwbFUG6DthwFL",
+    "id": "msg_011ChpifeJQYT3RgTjXwKqpM",
     "type": "message",
     "role": "assistant",
     "content": [
       {
         "type": "tool_use",
-        "id": "toolu_01Y7pz6gwn5GXub2qiJRxqYJ",
+        "id": "toolu_01XghW288wBR1U7pxunFwTtn",
         "name": "gate_verdict",
         "input": {
-          "rationale": "Lead confirms availability for a viewing tomorrow at 3pm, a scheduling reply within the receptionist's scope.",
+          "rationale": "Lead confirms availability for a viewing tomorrow at 3pm, a normal scheduling reply.",
           "spam": false,
           "spam_kind": null,
           "scope": "ok",

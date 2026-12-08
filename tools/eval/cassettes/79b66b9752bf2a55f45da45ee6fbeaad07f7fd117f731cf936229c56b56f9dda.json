@@ -1,19 +1,19 @@
 {
   "key": "79b66b9752bf2a55f45da45ee6fbeaad07f7fd117f731cf936229c56b56f9dda",
   "model": "claude-haiku-5-5",
-  "recorded_at": "2026-12-08T09:31:27.628Z",
+  "recorded_at": "2026-12-08T18:16:54.923Z",
   "response": {
     "model": "claude-haiku-5-5",
-    "id": "msg_011Chp2TorPSNsQoFx8a1w7q",
+    "id": "msg_011ChpiXnRb3GkrQbPr2J7Me",
     "type": "message",
     "role": "assistant",
     "content": [
       {
         "type": "tool_use",
-        "id": "toolu_01XQxtjZGitThBfVjXAGTp6t",
+        "id": "toolu_01GSvT3KXNhpJ4RRcTceMUDf",
         "name": "gate_verdict",
         "input": {
-          "rationale": "Lead asks for 3-bedroom listings in JBR, a property preference question within the receptionist's scope.",
+          "rationale": "Lead asks for 3-bedroom listings in JBR, a property preference question within scope.",
           "spam": false,
           "spam_kind": null,
           "scope": "ok",

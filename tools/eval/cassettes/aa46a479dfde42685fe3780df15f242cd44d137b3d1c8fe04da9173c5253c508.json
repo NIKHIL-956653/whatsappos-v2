@@ -1,0 +1,35 @@
+{
+  "key": "aa46a479dfde42685fe3780df15f242cd44d137b3d1c8fe04da9173c5253c508",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-12-08T18:26:36.395Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011ChpjGetrJDqSnBBsq6F6w",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "تحب أحجز لك معاينة، أو تبغى تشوف تفاصيل أكثر أولاً؟"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1586,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 21308,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 43,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

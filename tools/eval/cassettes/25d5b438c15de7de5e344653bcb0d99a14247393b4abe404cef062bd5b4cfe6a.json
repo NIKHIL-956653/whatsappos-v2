@@ -1,19 +1,19 @@
 {
   "key": "25d5b438c15de7de5e344653bcb0d99a14247393b4abe404cef062bd5b4cfe6a",
   "model": "claude-haiku-5-5",
-  "recorded_at": "2026-12-08T09:32:38.863Z",
+  "recorded_at": "2026-12-08T18:17:54.584Z",
   "response": {
     "model": "claude-haiku-5-5",
-    "id": "msg_011Chp2Z29T8Lf5K4fbAw8k4",
+    "id": "msg_011ChpicCBSfQSHY5N2pJrht",
     "type": "message",
     "role": "assistant",
     "content": [
       {
         "type": "tool_use",
-        "id": "toolu_01N87wQQmK3Sjo8HtuYg1gee",
+        "id": "toolu_01WL4vTt8XBtWUostxcc8w5d",
         "name": "gate_verdict",
         "input": {
-          "rationale": "Lead is looking for a 2-bedroom apartment in Dubai Marina with a budget of about AED 2M and a purchase timeline of a couple of months, which is qualification.",
+          "rationale": "Genuine lead stating preferences: 2-bedroom apartment in Dubai Marina, budget around AED 2M, buying within a couple of months.",
           "spam": false,
           "spam_kind": null,
           "scope": "ok",

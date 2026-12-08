@@ -1,0 +1,46 @@
+{
+  "key": "c3ec41b72ebc7fdf295e5a519ef94e02e322b2e60bd5b483a7a94735552a843f",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-12-08T18:17:42.451Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011Chpib9RE9JSJddRv8YaYa",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "The brochure file isn't attached to that project yet, so the PDF didn't send. That's on our end and I'll flag it.\n\nHere's what we have matching your criteria:\n\n*MAG 22* by MAG Lifestyle Developments, Meydan. Studios, 1BR, and 2BR starting from AED 950,000. Payment plan is 60/40 (60% during construction, 40% on handover). Handover June 2027."
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01BPfBPLn1RDGGVf1xMdB9Bh",
+        "name": "ask_eoi_interest",
+        "input": {
+          "project_name": "MAG 22"
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 936,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 13864,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 171,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

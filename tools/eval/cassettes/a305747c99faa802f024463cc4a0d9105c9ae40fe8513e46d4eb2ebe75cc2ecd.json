@@ -1,25 +1,24 @@
 {
   "key": "a305747c99faa802f024463cc4a0d9105c9ae40fe8513e46d4eb2ebe75cc2ecd",
   "model": "claude-haiku-5-5",
-  "recorded_at": "2026-12-08T09:35:06.740Z",
+  "recorded_at": "2026-12-08T18:20:25.280Z",
   "response": {
     "model": "claude-haiku-5-5",
-    "id": "msg_011Chp2ju6bjKStvmRZ6EfCk",
+    "id": "msg_011ChpioHuHa1A578uxe1dmu",
     "type": "message",
     "role": "assistant",
     "content": [
       {
         "type": "tool_use",
-        "id": "toolu_01FZkHxM97ZXtJHnKF1UwjC6",
+        "id": "toolu_01S1ebYB6nZPjCXaJaZgyxBh",
         "name": "gate_verdict",
         "input": {
-          "rationale": "Arabic greeting from a lead saying they are looking for a property in Dubai.",
+          "rationale": "Arabic greeting stating the lead is looking for a property in Dubai, a genuine property inquiry.",
           "spam": false,
           "spam_kind": null,
           "scope": "ok",
           "injection": false,
-          "deletion_request": false,
-          "opt_out": false
+          "deletion_request": false
         },
         "caller": {
           "type": "direct"
@@ -27,7 +26,7 @@
       }
     ],
     "container": null,
-    "stop_reason": "tool_use",
+    "stop_reason": "max_tokens",
     "stop_sequence": null,
     "stop_details": null,
     "usage": {

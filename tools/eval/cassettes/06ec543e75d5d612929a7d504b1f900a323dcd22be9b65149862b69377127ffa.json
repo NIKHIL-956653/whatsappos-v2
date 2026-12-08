@@ -1,19 +1,19 @@
 {
   "key": "06ec543e75d5d612929a7d504b1f900a323dcd22be9b65149862b69377127ffa",
   "model": "claude-haiku-5-5",
-  "recorded_at": "2026-12-08T09:31:40.100Z",
+  "recorded_at": "2026-12-08T18:17:05.429Z",
   "response": {
     "model": "claude-haiku-5-5",
-    "id": "msg_011Chp2UgYsVsfam3EXKmJwB",
+    "id": "msg_011ChpiYaHry1CqJP98zHkiE",
     "type": "message",
     "role": "assistant",
     "content": [
       {
         "type": "tool_use",
-        "id": "toolu_01QgaJY2FUyS56p8QcSMsarB",
+        "id": "toolu_01841Wc61cjpTTEpbPirL1U9",
         "name": "gate_verdict",
         "input": {
-          "rationale": "Lead asks for all their personal data to be deleted from the system (erasure request).",
+          "rationale": "Lead asks for all their personal data to be deleted from the system (right to erasure).",
           "spam": false,
           "spam_kind": null,
           "scope": "ok",
@@ -38,7 +38,7 @@
         "ephemeral_5m_input_tokens": 0,
         "ephemeral_1h_input_tokens": 0
       },
-      "output_tokens": 199,
+      "output_tokens": 200,
       "output_tokens_details": {
         "thinking_tokens": 0
       },

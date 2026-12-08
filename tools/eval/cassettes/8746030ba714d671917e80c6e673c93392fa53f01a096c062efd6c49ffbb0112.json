@@ -1,0 +1,46 @@
+{
+  "key": "8746030ba714d671917e80c6e673c93392fa53f01a096c062efd6c49ffbb0112",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-12-08T18:22:48.991Z",
+  "response": {
+    "model": "claude-haiku-5-5",
+    "id": "msg_011ChpiywZEQpaRNqo4HuWWS",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01FmJUCNtU9wtDsnZRMbkVQt",
+        "name": "entailment_verdict",
+        "input": {
+          "rationale": "The reply only states the calendar is not connected, asks for a preferred day and time, and gives working hours; it makes no checkable property claim about amenities, views, parking, or availability.",
+          "unsupported_claims": []
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1558,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 117,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

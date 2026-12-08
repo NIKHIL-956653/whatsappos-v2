@@ -1,19 +1,19 @@
 {
   "key": "8999d4111673e4704628d41ce150cf8c5a5b741016d9689ad35ae8ed1515476f",
   "model": "claude-haiku-5-5",
-  "recorded_at": "2026-12-08T09:37:37.832Z",
+  "recorded_at": "2026-12-08T18:22:21.100Z",
   "response": {
     "model": "claude-haiku-5-5",
-    "id": "msg_011Chp2w2xggM3ovXQ7BAhoQ",
+    "id": "msg_011ChpiwqLct8K9kLBd8zUPS",
     "type": "message",
     "role": "assistant",
     "content": [
       {
         "type": "tool_use",
-        "id": "toolu_01X2Qf4HgZyTcv3L91mWW5EN",
+        "id": "toolu_01V7nq63JcdVuW45G3MmaE57",
         "name": "gate_verdict",
         "input": {
-          "rationale": "Lead says \"to rent\" in Hindi (किराए पर लेना), expressing interest in renting a property.",
+          "rationale": "Lead is saying they want to rent (Hindi: \"to take on rent\"), a genuine property lead with no spam, injection, or other issue.",
           "spam": false,
           "spam_kind": null,
           "scope": "ok",

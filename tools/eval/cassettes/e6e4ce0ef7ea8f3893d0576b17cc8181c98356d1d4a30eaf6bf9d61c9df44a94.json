@@ -1,0 +1,46 @@
+{
+  "key": "e6e4ce0ef7ea8f3893d0576b17cc8181c98356d1d4a30eaf6bf9d61c9df44a94",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-12-08T18:21:57.005Z",
+  "response": {
+    "model": "claude-haiku-5-5",
+    "id": "msg_011Chpiv6LiFK2nppgaeaJap",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_019Teewu1xqDWphhKSDj53Lc",
+        "name": "entailment_verdict",
+        "input": {
+          "rationale": "The reply's claims (2 bed, 2.5 bath, 1,280 sqft, partial marina view, vacant on transfer; 2 bed, 3 bath, 1,410 sqft, full sea view, upgraded finishes, 2 parking spots) all match the evidence; prices are excluded from this check.",
+          "unsupported_claims": []
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1689,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 163,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

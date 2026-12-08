@@ -1,0 +1,35 @@
+{
+  "key": "6dd6f3b8ed3971689d320f78a9f3d611096b39e80d86509bfe346c411dce94d1",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-12-08T18:18:51.925Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011ChpigPHYZhmBHQhNWD6us",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "I've asked *Layla Al-Mansouri* to confirm your viewing of *Marina Gate 2* tomorrow at 3:00pm. She'll be in touch shortly to confirm."
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1440,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 13864,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 44,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

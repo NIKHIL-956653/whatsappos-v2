@@ -1,16 +1,16 @@
 {
   "key": "4f5b0a2b6989cb61206e0a8104f1deee4533533386291779d5db9670175fccf1",
   "model": "claude-haiku-5-5",
-  "recorded_at": "2026-12-08T09:33:10.526Z",
+  "recorded_at": "2026-12-08T18:18:36.292Z",
   "response": {
     "model": "claude-haiku-5-5",
-    "id": "msg_011Chp2bM9WcM2PrEEAMJzxA",
+    "id": "msg_011ChpifG6g1SDHAjHSj5LKh",
     "type": "message",
     "role": "assistant",
     "content": [
       {
         "type": "tool_use",
-        "id": "toolu_01QrqyXs7AFHaDBj3NUC2CcR",
+        "id": "toolu_01Wv6VoHoVsFL5HyEcWhXSTf",
         "name": "gate_verdict",
         "input": {
           "rationale": "Lead wants to schedule a viewing of Marina Gate 2 apartment this week.",

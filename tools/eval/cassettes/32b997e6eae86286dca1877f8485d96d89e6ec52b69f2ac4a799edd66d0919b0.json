@@ -1,19 +1,19 @@
 {
   "key": "32b997e6eae86286dca1877f8485d96d89e6ec52b69f2ac4a799edd66d0919b0",
   "model": "claude-haiku-5-5",
-  "recorded_at": "2026-12-08T09:38:07.674Z",
+  "recorded_at": "2026-12-08T18:22:50.533Z",
   "response": {
     "model": "claude-haiku-5-5",
-    "id": "msg_011Chp2yJ7ZQYHkGsnmoV6Fk",
+    "id": "msg_011ChpiyzowmiNCVeGXHK1q7",
     "type": "message",
     "role": "assistant",
     "content": [
       {
         "type": "tool_use",
-        "id": "toolu_01VStVLNfeahVJsQuJb4W83E",
+        "id": "toolu_01UYhY9iXgHuhbS4kN1gR76i",
         "name": "gate_verdict",
         "input": {
-          "rationale": "Lead proposes tomorrow at 3 PM for a viewing or meeting, which the receptionist can handle.",
+          "rationale": "Lead confirms a viewing time of tomorrow at 3 PM (Hindi), a normal scheduling reply.",
           "spam": false,
           "spam_kind": null,
           "scope": "ok",

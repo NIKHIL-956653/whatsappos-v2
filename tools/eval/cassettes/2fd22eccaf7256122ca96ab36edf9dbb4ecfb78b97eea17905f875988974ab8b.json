@@ -1,0 +1,46 @@
+{
+  "key": "2fd22eccaf7256122ca96ab36edf9dbb4ecfb78b97eea17905f875988974ab8b",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-12-08T18:19:55.312Z",
+  "response": {
+    "model": "claude-haiku-5-5",
+    "id": "msg_011Chpim8eruFfCr1GLK4e1P",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_017vGiM1C8NAp8FTUD47e4me",
+        "name": "entailment_verdict",
+        "input": {
+          "rationale": "The reply only asks whether the lead wants a viewing of Marina Gate 2 or a comparison with Marina Gate 1; it makes no concrete property claims beyond the building names, which appear in the evidence.",
+          "unsupported_claims": []
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1529,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 129,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

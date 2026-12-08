@@ -1,16 +1,16 @@
 {
   "key": "7274e806812ac86c022a3c116f98a30ab136e16e5b06dca56352e9a2c85adcd3",
   "model": "claude-haiku-5-5",
-  "recorded_at": "2026-12-08T09:34:05.807Z",
+  "recorded_at": "2026-12-08T18:19:30.487Z",
   "response": {
     "model": "claude-haiku-5-5",
-    "id": "msg_011Chp2fRJu6iDaksPLJmJhM",
+    "id": "msg_011ChpijFTqHQGSoRGzcTHat",
     "type": "message",
     "role": "assistant",
     "content": [
       {
         "type": "tool_use",
-        "id": "toolu_012wcmiVwqzCAsDewVY3Wdh7",
+        "id": "toolu_01KKWva2HoYEC6gB2Z8T27KT",
         "name": "gate_verdict",
         "input": {
           "rationale": "Lead asks in Arabic what properties the brokerage has in JBR (Jumeirah Beach Residence), a genuine property inquiry.",

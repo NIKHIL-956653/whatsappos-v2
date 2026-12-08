@@ -1,0 +1,44 @@
+{
+  "key": "e994555a2dd100f5b72086199092cbe4bfdad8b041095a2056b9d9901dcd0e38",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-12-08T18:19:40.384Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011ChpijwwQwEpjQgkD25cjk",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "ممتاز. بداية، ماذا تبحث عن بالضبط؟"
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01AaaxWGCfMcE1Uxhz7mHGYj",
+        "name": "ask_transaction_type",
+        "input": {},
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 804,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 21308,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 66,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

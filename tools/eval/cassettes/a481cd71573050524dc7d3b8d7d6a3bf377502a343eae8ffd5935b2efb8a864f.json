@@ -1,0 +1,46 @@
+{
+  "key": "a481cd71573050524dc7d3b8d7d6a3bf377502a343eae8ffd5935b2efb8a864f",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-12-08T18:26:48.625Z",
+  "response": {
+    "model": "claude-haiku-5-5",
+    "id": "msg_011ChpjHbDNewFH33MbAL2UD",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01R7wN4veeQpbwXtrdUu92Ek",
+        "name": "entailment_verdict",
+        "input": {
+          "rationale": "The reply only offers to book a viewing, show options, or connect with an agent, and asks a question; it makes no concrete property claims about amenities, views, parking, or condition.",
+          "unsupported_claims": []
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1832,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 115,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

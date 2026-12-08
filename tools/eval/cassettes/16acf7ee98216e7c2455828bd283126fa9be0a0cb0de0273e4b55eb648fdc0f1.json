@@ -1,0 +1,35 @@
+{
+  "key": "16acf7ee98216e7c2455828bd283126fa9be0a0cb0de0273e4b55eb648fdc0f1",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-12-08T18:16:53.296Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011ChpiXZumMJHpjJ7j7L6ZA",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "على رحبة. أي الشقتين تريد أن تشوفها؟"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 608,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 13864,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 28,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

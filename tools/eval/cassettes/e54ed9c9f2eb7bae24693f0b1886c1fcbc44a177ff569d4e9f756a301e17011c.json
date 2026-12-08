@@ -1,0 +1,35 @@
+{
+  "key": "e54ed9c9f2eb7bae24693f0b1886c1fcbc44a177ff569d4e9f756a301e17011c",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-12-08T18:19:12.963Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011ChpihYG4vrKYrWd7WTexx",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "بناءً على بيانات القائمة:\n\n*Marina Gate 1* — غرفتا نوم، 2.5 حمام، {{listing:DSR-MG1-2BR-001:sqft}}، إطلالة جزئية على المارينا. {{listing:DSR-MG1-2BR-001:price}}.\n\n- *النادي الرياضي:* نعم، يوجد صالة رياضية ومسبح في المبنى.\n- *الوصول المباشر للشاطئ:* لا، لا يوجد وصول مباشر للشاطئ.\n\nإن كان الوصول للشاطئ ضرورياً، *Marina Gate 2* أو *Bahar في JBR* قد تكون خيارات أفضل — أود أن أرتب لك معاينة للخيار الذي يناسبك؟"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1462,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 21308,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 257,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

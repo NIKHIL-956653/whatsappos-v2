@@ -1,0 +1,44 @@
+{
+  "key": "7c3740f7daad15022775f833d87ab375059cd7d75bb232e4a7a5dd0a09877f63",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-12-08T18:21:34.017Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011ChpitK48n2LeACA44WS1A",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "बताइए, आप खरीदना चाहते हैं, किराये पर लेना चाहते हैं, या ऑफ-प्लान प्रोजेक्ट देखना चाहते हैं?"
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_01SMWXUHds2zmmMut9y6dRy3",
+        "name": "ask_transaction_type",
+        "input": {},
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 929,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 24220,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 107,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

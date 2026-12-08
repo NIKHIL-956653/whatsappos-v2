@@ -1,0 +1,48 @@
+{
+  "key": "a62f8230e28b3ebdaaac6d1be3bd7e80bcb706161e36728fcb2579569c8a7c2a",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-12-08T18:19:14.083Z",
+  "response": {
+    "model": "claude-haiku-5-5",
+    "id": "msg_011Chpii5AgcVeUCHdkkDtB6",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_016CQYkxJ2CCYy3A867mEhCk",
+        "name": "entailment_verdict",
+        "input": {
+          "rationale": "Most claims about Marina Gate 1 (2 bedrooms, 2.5 bathrooms, 1280 sqft, partial marina view, price, gym and pool, no beach access) match the evidence. The recommendation of 'Bahar in JBR' refers to a property not in the evidence, but it is a suggestion of an alternative rather than a property claim about the listing being discussed.",
+          "unsupported_claims": [
+            "Bahar في JBR is a suggested alternative option"
+          ]
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1941,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 204,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

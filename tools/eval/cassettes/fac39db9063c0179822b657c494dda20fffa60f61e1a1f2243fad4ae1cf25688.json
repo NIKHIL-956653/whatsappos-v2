@@ -1,0 +1,35 @@
+{
+  "key": "fac39db9063c0179822b657c494dda20fffa60f61e1a1f2243fad4ae1cf25688",
+  "model": "claude-sonnet-4-6",
+  "recorded_at": "2026-12-08T18:17:11.798Z",
+  "response": {
+    "model": "claude-sonnet-4-6",
+    "id": "msg_011ChpiZ46SQQnkoFyq5LpJm",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "Want to book a viewing for Marina Gate 2, or would you prefer to see the other option (Marina Gate 1 at {{listing:DSR-MG1-2BR-001:price}})?"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1080,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 13864,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 48,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "key": "9afa0162444c8efe0a4b846dde7c8619aad665b5f5bad846fcfc70839d5e608f",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-12-08T18:24:26.839Z",
+  "response": {
+    "model": "claude-haiku-5-5",
+    "id": "msg_011Chpj79JrpbfxaUjJdah5m",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01MhN7k6uq7vAGPeYnwT4ZDT",
+        "name": "entailment_verdict",
+        "input": {
+          "rationale": "The reply suggests booking a viewing or looking at Marina Gate 2, which has a full sea view per the evidence; this is a recommendation/question, and the sea view claim matches the listing description.",
+          "unsupported_claims": []
+        },
+        "caller": {
+          "type": "direct"
+        }
+      }
+    ],
+    "container": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1715,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 123,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

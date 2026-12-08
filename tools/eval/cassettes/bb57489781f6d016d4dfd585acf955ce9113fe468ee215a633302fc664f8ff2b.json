@@ -1,19 +1,19 @@
 {
   "key": "bb57489781f6d016d4dfd585acf955ce9113fe468ee215a633302fc664f8ff2b",
   "model": "claude-haiku-5-5",
-  "recorded_at": "2026-12-08T09:33:31.501Z",
+  "recorded_at": "2026-12-08T18:23:53.992Z",
   "response": {
     "model": "claude-haiku-5-5",
-    "id": "msg_011Chp2ctwESy61Fps64uE99",
+    "id": "msg_011Chpj4gJ6iKCfCBirFeYn7",
     "type": "message",
     "role": "assistant",
     "content": [
       {
         "type": "tool_use",
-        "id": "toolu_01DJ6SY7ARCf5vmBJtxMJvK8",
+        "id": "toolu_01Mdksv5h6k5CgMqq9NbkMwt",
         "name": "gate_verdict",
         "input": {
-          "rationale": "Lead asks whether Marina Gate 1 has direct beach access and a sports club, a property question within the receptionist's scope.",
+          "rationale": "Lead asks whether Marina Gate 1 has direct beach access and a gym/sports club, a property-amenity question.",
           "spam": false,
           "spam_kind": null,
           "scope": "ok",

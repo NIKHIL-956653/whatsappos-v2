@@ -1,19 +1,19 @@
 {
   "key": "ebfdf1c7b4141ab796c195f35c05117445e94a9dc790ac215ed030b55438bc20",
   "model": "claude-haiku-5-5",
-  "recorded_at": "2026-12-08T09:36:08.202Z",
+  "recorded_at": "2026-12-08T18:21:14.644Z",
   "response": {
     "model": "claude-haiku-5-5",
-    "id": "msg_011Chp2pR51hE668yemndPpr",
+    "id": "msg_011ChpirvfDBDS4jDcURWcth",
     "type": "message",
     "role": "assistant",
     "content": [
       {
         "type": "tool_use",
-        "id": "toolu_01HbFxxKKLituPW35wYyxXkB",
+        "id": "toolu_01VVp2nD5ue4uZRP9QkGjXwq",
         "name": "gate_verdict",
         "input": {
-          "rationale": "Lead confirms availability for tomorrow at 3 PM, a viewing-time reply.",
+          "rationale": "Lead confirms availability for a viewing tomorrow at 3 PM, a genuine property scheduling message.",
           "spam": false,
           "spam_kind": null,
           "scope": "ok",
